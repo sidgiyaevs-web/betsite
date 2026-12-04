@@ -1,281 +1,845 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Gravitas — a gravity sandbox in your browser</title>
-<meta name="description" content="Fling planets, collide galaxies, solve the three-body problem. A zero-dependency N-body gravity sandbox in one HTML file.">
-<meta property="og:title" content="Gravitas — gravity sandbox">
-<meta property="og:description" content="Fling planets, collide galaxies, solve the three-body problem. One HTML file, zero dependencies.">
-<meta name="theme-color" content="#05061a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2222%22 fill=%22%23ffc857%22/><circle cx=%2284%22 cy=%2232%22 r=%2210%22 fill=%22%236ee7f2%22/></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SPORTS PLATFORM PRO — DEMO</title>
 <style>
-:root{--bg:#05061a;--ink:#eceaff;--mute:#8f8bc4;--panel:rgba(18,16,58,.72);--line:rgba(236,234,255,.16);--hot:#ff5c8a;--sun:#ffc857;--ice:#6ee7f2;
---font:'Avenir Next','Segoe UI',system-ui,-apple-system,Roboto,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#ui{pointer-events:none}
-.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(16px,env(safe-area-inset-top)) 18px 0;gap:12px;pointer-events:none}
-.brand h1{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
-.brand h1 span{background:linear-gradient(100deg,var(--hot),var(--sun),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand p{color:var(--mute);font-size:.85rem;margin-top:2px}
-.star{pointer-events:auto;text-decoration:none;color:var(--ink);background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);padding:9px 16px;border-radius:99px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:border-color .2s,transform .2s}
-.star:hover{border-color:var(--sun);transform:translateY(-2px)}
-.star b{color:var(--sun)}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(960px,calc(100% - 20px));background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.dock button{font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:rgba(236,234,255,.07);border:1px solid var(--line);padding:9px 14px;border-radius:12px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
-.dock button:hover{background:rgba(236,234,255,.16);transform:translateY(-1px)}
-.dock button.on{border-color:var(--ice);color:var(--ice)}
-.dock button:focus-visible,.star:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.sep{width:1px;height:26px;background:var(--line)}
-.mass{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mute);font-weight:700}
-.mass input{width:110px;accent-color:var(--hot)}
-.mass output{min-width:44px;color:var(--ink);text-align:left}
-.hud{position:fixed;left:18px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 118px);color:var(--mute);font-size:.8rem;pointer-events:none;line-height:1.5}
-.hint{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;color:var(--ink);pointer-events:none;transition:opacity 1s;font-size:1.05rem;text-shadow:0 2px 20px #000}
-.hint small{display:block;color:var(--mute);margin-top:6px;font-size:.85rem}
-@media(max-width:640px){.brand p{display:none}.hud{display:none}.sep{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg0:#101113;--bg1:#15171A;--bg2:#1C1F23;--card:#202328;--card2:#25292F;--card3:#2A2E35;--accent:#FFD400;--text:#E8EAED;--muted:#8B9099;--line:#2A2E35;--green:#2ECC71;--red:#FF4D4D;--blue:#3B82F6;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg0);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.4;overflow-x:hidden;padding-bottom:70px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.header{position:sticky;top:0;z-index:100;background:rgba(16,17,19,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-top{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1400px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;flex-shrink:0}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#FF8A00);display:grid;place-items:center;color:#101113;font-size:14px;font-weight:900}
+.logo span{color:var(--accent)}
+.search-wrap{flex:1;max-width:420px;position:relative}
+.search-wrap input{width:100%;padding:8px 12px}
+.search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card2);border:1px solid var(--line);border-radius:8px;max-height:300px;overflow-y:auto;z-index:200;display:none}
+.search-results.on{display:block}
+.search-results div{padding:10px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line)}
+.search-results div:hover{background:var(--card3)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+.clock b{color:var(--accent);font-weight:700}
+.icon-btn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--card);color:var(--muted);transition:.2s;font-size:14px}
+.icon-btn:hover{background:var(--card2);color:var(--accent)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;max-width:1400px;margin:0 auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);white-space:nowrap;transition:.2s}
+.nav button.active{background:var(--accent);color:#101113}
+.nav button:hover:not(.active){background:var(--card2);color:var(--text)}
+.container{max-width:1400px;margin:0 auto;padding:16px 14px}
+.section{margin-bottom:24px}
+.section-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin-bottom:12px}
+.section-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+.section-title .meta{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}
+.pop-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pop-strip::-webkit-scrollbar{display:none}
+.pop-card{min-width:240px;background:var(--card);border-radius:var(--r);padding:12px;border:1px solid var(--line);transition:.2s;cursor:pointer;flex-shrink:0}
+.pop-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pop-league{font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.pop-teams{font-size:13px;font-weight:700;margin-bottom:8px}
+.pop-odds{display:flex;gap:6px}
+.pop-odds div{flex:1;background:var(--card2);padding:5px;border-radius:6px;text-align:center;font-size:12px;font-weight:700;color:var(--accent)}
+.match-list{display:flex;flex-direction:column;gap:8px}
+.match{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;transition:.2s;cursor:pointer}
+.match:hover{border-color:#3A3F48}
+.match-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg2);font-size:11px;color:var(--muted)}
+.match-head .live{color:var(--red);font-weight:700;display:flex;align-items:center;gap:4px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.demo-badge{margin-left:auto;font-size:9px;font-weight:800;color:#101113;background:var(--accent);padding:2px 6px;border-radius:4px;letter-spacing:.5px}
+.match-body{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px;align-items:center}
+.teams{display:flex;flex-direction:column;gap:8px}
+.team{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.team-logo{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:#333;overflow:hidden}
+.team-logo svg{width:100%;height:100%}
+.score{color:var(--accent);font-weight:800;margin-left:auto;font-variant-numeric:tabular-nums}
+.odds-grid{display:flex;gap:4px;flex-shrink:0}
+.odd-btn{background:var(--card2);padding:8px 12px;border-radius:8px;display:flex;flex-direction:column;align-items:center;min-width:56px;transition:.2s;border:1px solid transparent}
+.odd-btn:hover{border-color:var(--accent);background:var(--card3)}
+.odd-btn .lbl{font-size:9px;color:var(--muted);font-weight:600}
+.odd-btn .val{font-size:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.odd-btn .val.up{color:var(--green);animation:flashUp .7s}
+.odd-btn .val.down{color:var(--red);animation:flashDown .7s}
+@keyframes flashUp{0%{background:rgba(46,204,113,.35)}100%{background:transparent}}
+@keyframes flashDown{0%{background:rgba(255,77,77,.35)}100%{background:transparent}}
+.ufc-card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;cursor:pointer;transition:.2s}
+.ufc-card:hover{border-color:#3A3F48}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.fighter-photo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--card3),#3A3F48);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--accent);border:2px solid var(--accent)}
+.fighter-name{font-size:12px;font-weight:700;line-height:1.2}
+.fighter-country{font-size:10px;color:var(--muted)}
+.vs{font-size:12px;font-weight:800;color:var(--accent)}
+.ufc-meta{font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
+.ufc-odds{grid-column:1/-1;display:flex;gap:6px;margin-top:8px}
+.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(16,17,19,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--muted);font-weight:600;padding:4px 8px;border-radius:8px;transition:.2s}
+.mobile-nav button.active{color:var(--accent)}
+.mobile-nav .ic{font-size:16px}
+.loading{text-align:center;padding:40px 0;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.skeleton{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:var(--r);height:80px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);background:var(--card);white-space:nowrap}
+.chips button.active{background:var(--accent);color:#101113}
+.detail{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:16px;margin-bottom:16px}
+.detail-head{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.detail-team{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.detail-logo{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--card3)}
+.detail-logo svg{width:100%;height:100%}
+.detail-name{font-size:13px;font-weight:700}
+.detail-score{font-size:26px;font-weight:900;color:var(--accent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+.market-group{margin-bottom:16px}
+.market-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.market-odds{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.market-odd{background:var(--card2);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;transition:.2s;cursor:pointer;border:1px solid transparent}
+.market-odd:hover{border-color:var(--accent);background:var(--card3)}
+.market-odd .l{color:var(--muted)}
+.market-odd .v{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.fav-btn{position:absolute;top:10px;right:10px;font-size:16px;color:var(--muted);z-index:5}
+.fav-btn.on{color:var(--accent)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty h3{font-size:16px;color:var(--text);margin-bottom:6px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.admin-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.admin-card label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;margin-top:8px;font-weight:600}
+.admin-card input,.admin-card select,.admin-card textarea{width:100%}
+.btn{background:var(--accent);color:#101113;font-weight:700;padding:9px 16px;border-radius:8px;font-size:13px;transition:.2s}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:var(--card2);color:var(--text)}
+.btn.ghost:hover{background:var(--card3)}
+.btn.danger{background:var(--red);color:#fff}
+.profile-card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:20px;margin-bottom:16px}
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#FF8A00);display:grid;place-items:center;font-size:24px;font-weight:900;color:#101113}
+.profile-name{font-size:18px;font-weight:800}
+.profile-sub{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row:last-child{border-bottom:none}
+.switch{width:40px;height:22px;border-radius:11px;background:var(--card3);position:relative;cursor:pointer;transition:.2s}
+.switch.on{background:var(--accent)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on::after{left:20px}
+.margin-box{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.margin-box b{color:var(--accent)}
+.history{font-size:11px;color:var(--muted);margin-top:6px}
+.history span{color:var(--accent);font-weight:700}
+.live-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat-row{background:var(--card2);padding:6px 10px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between}
+.stat-row .v{color:var(--accent);font-weight:700}
+@media(max-width:640px){
+  .odds-grid{display:none}
+  .match-body{grid-template-columns:1fr}
+  .logo span{display:none}
+  .clock{font-size:11px}
+  .search-wrap{max-width:none}
+  .header-right .icon-btn:nth-child(2){display:none}
+  .ufc-card{padding:10px}
+  .fighter-photo{width:44px;height:44px;font-size:14px}
+}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<canvas id="ui"></canvas>
 
-<div class="top">
-  <div class="brand"><h1><span>Gravitas</span></h1><p>Drag anywhere to launch a body</p></div>
-  <a class="star" href="https://github.com/YOUR_NAME/gravitas" target="_blank" rel="noopener"><b>★</b> Star on GitHub</a>
-</div>
+<header class="header">
+  <div class="header-top">
+    <div class="logo" onclick="go('football')"><div class="logo-mark">S</div><div>SPORTS<span>PRO</span></div></div>
+    <div class="search-wrap">
+      <input id="searchInput" placeholder="Поиск команд, бойцов, турниров…" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="header-right">
+      <div class="clock" id="clock">—</div>
+      <button class="icon-btn" onclick="go('favorites')" title="Избранное">★</button>
+      <button class="icon-btn" onclick="go('profile')" title="Профиль">👤</button>
+      <button class="icon-btn" onclick="go('admin')" title="Админ">⚙</button>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-s="football" class="active">⚽ Футбол</button>
+    <button data-s="hockey">🏒 Хоккей</button>
+    <button data-s="ufc">🥊 UFC/MMA</button>
+    <button data-s="live">🔴 LIVE</button>
+    <button data-s="results">📊 Результаты</button>
+    <button data-s="favorites">★ Избранное</button>
+    <button data-s="admin">⚙ Админ</button>
+  </nav>
+</header>
 
-<div class="hint" id="hint">Click and drag to fling a planet<small>The longer the drag, the faster it flies</small></div>
-<div class="hud" id="hud"></div>
+<main class="container" id="app"></main>
 
-<div class="dock" role="toolbar" aria-label="Controls">
-  <button data-p="solar" class="on">Solar system</button>
-  <button data-p="fig8">Figure-8</button>
-  <button data-p="galaxy">Galaxy</button>
-  <button data-p="collide">Collision</button>
-  <span class="sep"></span>
-  <button id="pause">Pause</button>
-  <button id="trails" class="on">Trails</button>
-  <button id="speed">1×</button>
-  <button id="clear">Clear</button>
-  <button id="shot">Save PNG</button>
-  <span class="sep"></span>
-  <label class="mass">Mass <input id="ms" type="range" min="0" max="100" value="33"><output id="mo"></output></label>
-</div>
+<nav class="mobile-nav" id="mnav">
+  <button data-s="football" class="active"><span class="ic">⚽</span>Футбол</button>
+  <button data-s="hockey"><span class="ic">🏒</span>Хоккей</button>
+  <button data-s="ufc"><span class="ic">🥊</span>UFC</button>
+  <button data-s="live"><span class="ic">🔴</span>LIVE</button>
+  <button data-s="favorites"><span class="ic">★</span>Избранное</button>
+</nav>
 
 <script>
-(function(){
-'use strict';
-var cv=document.getElementById('c'),ctx=cv.getContext('2d'),uc=document.getElementById('ui'),uctx=uc.getContext('2d');
-var DPR=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
-var G=1,k=4,dt=.02,eps2=.01,rk=.3,vf=.2,speed=1,paused=false,trails=true,preset='solar';
-var B=[];           // bodies
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ================================================================
+   SPORTS PLATFORM PRO — DEMO (все данные искусственные)
+   ================================================================ */
 
-function resize(){
-  W=innerWidth;H=innerHeight;
-  [cv,uc].forEach(function(c){c.width=W*DPR;c.height=H*DPR});
-  ctx.setTransform(DPR,0,0,DPR,0,0);uctx.setTransform(DPR,0,0,DPR,0,0);
-  wipe();
-}
-function wipe(){ctx.globalCompositeOperation='source-over';ctx.fillStyle='#05061a';ctx.fillRect(0,0,W,H)}
-addEventListener('resize',resize);
+// ---------------- УТИЛИТЫ ----------------
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const randInt=(a,b)=>Math.floor(rand(a,b+1));
+const pick=a=>a[randInt(0,a.length-1)];
+const pad=n=>String(n).padStart(2,'0');
+const fmtOdd=v=>v.toFixed(2);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- bodies ---------- */
-function mk(x,y,vx,vy,m){
-  var heavy=m>=.5;
-  return {x:x,y:y,vx:vx,vy:vy,m:m,h:heavy,r:heavy?rk*Math.cbrt(m):0,hue:heavy?Math.random()*360:0,dead:false};
+// ---------------- МСК ВРЕМЯ ----------------
+const MSK_FMT={time:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),
+  date:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric'}),
+  hm:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false})};
+const mskClock=()=>MSK_FMT.time.format(new Date());
+const mskDate=d=>MSK_FMT.date.format(d);
+const mskTime=d=>MSK_FMT.hm.format(d);
+const mskDateTime=d=>`${mskDate(d)} ${mskTime(d)} МСК`;
+
+// таймер до старта
+function timeUntil(d){
+  const diff=d.getTime()-Date.now();
+  if(diff<=0) return null;
+  const h=Math.floor(diff/3600e3), m=Math.floor((diff%3600e3)/60e3), s=Math.floor((diff%60e3)/1000);
+  if(h>0) return `через ${h}ч ${pad(m)}м`;
+  if(m>0) return `через ${m}м ${pad(s)}с`;
+  return `через ${s}с`;
 }
-function addDisk(cx,cy,bvx,bvy,M,n,r0,r1,dir){
-  for(var i=0;i<n;i++){
-    var r=r0+(r1-r0)*Math.sqrt(Math.random()),a=Math.random()*6.2832;
-    var v=Math.sqrt(G*M/r)*(.96+Math.random()*.08)*dir;
-    B.push(mk(cx+Math.cos(a)*r,cy+Math.sin(a)*r,bvx-Math.sin(a)*v,bvy+Math.cos(a)*v,.01));
+
+// ---------------- ЛОГОТИПЫ ----------------
+const LC=['#C8102E','#004170','#1D428A','#FDBB30','#E30613','#0057B8','#DA291C','#6CABDD','#132257','#EC1C24','#004D98','#A50044','#006400','#FF6B00','#1A1A1A'];
+function logoFor(name){
+  const init=name.split(/[\s\-–]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;
+  const color=LC[h%LC.length];
+  const svg=`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="19" fill="${color}"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="Arial">${init}</text></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+
+// ---------------- ДАННЫЕ ----------------
+const FOOTBALL_TEAMS={'Реал Мадрид':'Ла Лига','Барселона':'Ла Лига','Атлетико Мадрид':'Ла Лига','Манчестер Сити':'АПЛ','Манчестер Юнайтед':'АПЛ','Ливерпуль':'АПЛ','Арсенал':'АПЛ','Челси':'АПЛ','Тоттенхэм':'АПЛ','Бавария':'Бундеслига','Боруссия Дортмунд':'Бундеслига','ПСЖ':'Лига 1','Интер':'Серия А','Милан':'Серия А','Ювентус':'Серия А','Наполи':'Серия А','Аякс':'Эредивизи','Бенфика':'Примейра','Порту':'Примейра','Селтик':'Шотландия'};
+const FOOTBALL_LEAGUES=['АПЛ','Ла Лига','Бундеслига','Серия А','Лига 1','Лига чемпионов','Лига Европы'];
+const HOCKEY_TEAMS={'Vegas Golden Knights':'NHL','Edmonton Oilers':'NHL','Florida Panthers':'NHL','Tampa Bay Lightning':'NHL','Toronto Maple Leafs':'NHL','Colorado Avalanche':'NHL','Boston Bruins':'NHL','New York Rangers':'NHL','Montréal Canadiens':'NHL','Washington Capitals':'NHL','Pittsburgh Penguins':'NHL','Carolina Hurricanes':'NHL','Dallas Stars':'NHL','New Jersey Devils':'NHL','Los Angeles Kings':'NHL','Winnipeg Jets':'NHL','ЦСКА':'KHL','СКА':'KHL','Динамо Москва':'KHL','Спартак':'KHL','Ак Барс':'KHL','Металлург Магнитогорск':'KHL','Авангард':'KHL','Локомотив':'KHL','Трактор':'KHL','Салават Юлаев':'KHL','Автомобилист':'KHL','Северсталь':'KHL'};
+const HOCKEY_LEAGUES=['NHL','KHL','AHL','Международные'];
+const UFC_FIGHTERS=[
+ {name:'Ислам Махачев',country:'Россия',weight:'Лёгкий',record:'26-1-0',age:32,height:'178 см'},
+ {name:'Алекс Перейра',country:'Бразилия',weight:'Полутяжёлый',record:'11-2-0',age:36,height:'193 см'},
+ {name:'Джон Джонс',country:'США',weight:'Тяжёлый',record:'27-1-0',age:37,height:'193 см'},
+ {name:'Том Аспиналл',country:'Англия',weight:'Тяжёлый',record:'15-3-0',age:31,height:'196 см'},
+ {name:'Александр Волкановски',country:'Австралия',weight:'Полулёгкий',record:'26-4-0',age:35,height:'168 см'},
+ {name:"Шон О'Мэлли",country:'США',weight:'Легчайший',record:'18-1-0',age:29,height:'180 см'},
+ {name:'Хамзат Чимаев',country:'ОАЭ',weight:'Средний',record:'14-0-0',age:30,height:'188 см'},
+ {name:'Макс Холлоуэй',country:'США',weight:'Полулёгкий',record:'26-7-0',age:32,height:'180 см'},
+ {name:'Чарльз Оливейра',country:'Бразилия',weight:'Лёгкий',record:'34-10-0',age:34,height:'178 см'},
+ {name:'Леон Эдвардс',country:'Англия',weight:'Полусредний',record:'21-4-0',age:32,height:'183 см'},
+ {name:'Дастин Порье',country:'США',weight:'Лёгкий',record:'30-9-0',age:35,height:'175 см'},
+ {name:'Джастин Гейджи',country:'США',weight:'Лёгкий',record:'25-5-0',age:35,height:'180 см'}
+];
+
+// ---------------- ГЕНЕРАЦИЯ КОЭФФИЦИЕНТОВ ----------------
+function genOdds3(margin=0.05){
+  let p1=rand(0.20,0.55),p2=rand(0.15,0.35),p3=1-p1-p2;
+  if(p3<0.10){p3=0.10;const s=p1+p2+p3;p1/=s;p2/=s;p3/=s;}
+  return [p1*(1+margin),p2*(1+margin),p3*(1+margin)].map(p=>Math.max(1.01,+(1/p).toFixed(2)));
+}
+function genOdds2(margin=0.045){
+  let p1=rand(0.30,0.70),p2=1-p1;
+  return [p1*(1+margin),p2*(1+margin)].map(p=>Math.max(1.01,+(1/p).toFixed(2)));
+}
+function calcMargin(odds){
+  const sum=odds.reduce((s,o)=>s+1/o,0);
+  return {sum, margin:(sum-1)*100};
+}
+
+// ---------------- ГЕНЕРАЦИЯ СОБЫТИЙ ----------------
+function futureDate(minH=-2,maxH=72){
+  return new Date(Date.now()+rand(minH*3600e3,maxH*3600e3));
+}
+function makeFootball(id){
+  const ts=Object.keys(FOOTBALL_TEAMS);
+  let t1=pick(ts),t2=pick(ts);while(t2===t1)t2=pick(ts);
+  const league=FOOTBALL_TEAMS[t1]===FOOTBALL_TEAMS[t2]?FOOTBALL_TEAMS[t1]:pick(FOOTBALL_LEAGUES);
+  const start=futureDate();
+  const started=start.getTime()<Date.now();
+  return {
+    id,sport:'football',league,team1:t1,team2:t2,start,started,
+    minute:started?randInt(1,90):0,
+    score:started?[randInt(0,3),randInt(0,3)]:[0,0],
+    odds:genOdds3(0.05),prevOdds:null,oddsHistory:[],
+    markets:buildFootballMarkets(),
+    stats:started?{
+      shots:[randInt(3,18),randInt(3,18)],
+      corners:[randInt(1,10),randInt(1,10)],
+      possession:[randInt(40,65),0],
+      cards:[randInt(0,4),randInt(0,4)]
+    }:null,
+    events:started?genFootballEvents():[]
+  };
+}
+function buildFootballMarkets(){
+  return {
+    'Исход матча':{'П1':0,'X':1,'П2':2},
+    'Двойной шанс':{'1X':+rand(1.2,1.6).toFixed(2),'12':+rand(1.3,1.8).toFixed(2),'X2':+rand(1.4,2.0).toFixed(2)},
+    'Тотал голов':{'ТБ 0.5':+rand(1.05,1.15).toFixed(2),'ТБ 1.5':+rand(1.3,1.6).toFixed(2),'ТБ 2.5':+rand(1.7,2.2).toFixed(2),'ТБ 3.5':+rand(2.3,3.2).toFixed(2),'ТМ 2.5':+rand(1.6,2.0).toFixed(2),'ТМ 3.5':+rand(1.3,1.6).toFixed(2)},
+    'Обе забьют':{'Да':+rand(1.5,2.0).toFixed(2),'Нет':+rand(1.7,2.2).toFixed(2)},
+    'Фора':{'Ф1 -1':+rand(1.6,2.4).toFixed(2),'Ф1 +1':+rand(1.4,1.8).toFixed(2),'Ф2 -1':+rand(1.8,2.8).toFixed(2),'Ф2 +1':+rand(1.3,1.7).toFixed(2)},
+    'Точный счёт':{'1:0':+rand(6,9).toFixed(2),'1:1':+rand(5,8).toFixed(2),'2:0':+rand(7,11).toFixed(2),'2:1':+rand(6,10).toFixed(2),'0:0':+rand(7,10).toFixed(2),'0:1':+rand(7,11).toFixed(2)},
+    'Угловые':{'ТБ 8.5':+rand(1.7,2.1).toFixed(2),'ТБ 9.5':+rand(1.9,2.4).toFixed(2),'ТМ 9.5':+rand(1.5,1.9).toFixed(2)},
+    'Карточки':{'ТБ 3.5':+rand(1.6,2.2).toFixed(2),'ТБ 4.5':+rand(2.0,2.8).toFixed(2),'ТМ 4.5':+rand(1.4,1.8).toFixed(2)},
+    'Первый гол':{'Хозяева':+rand(1.5,2.0).toFixed(2),'Гости':+rand(1.6,2.2).toFixed(2),'Без голов':+rand(7,11).toFixed(2)},
+    'Последний гол':{'Хозяева':+rand(1.5,2.0).toFixed(2),'Гости':+rand(1.6,2.2).toFixed(2),'Без голов':+rand(7,11).toFixed(2)}
+  };
+}
+function genFootballEvents(){
+  const types=['Гол','Жёлтая карточка','Красная карточка','Замена','Угловой'];
+  const n=randInt(1,5);const arr=[];
+  for(let i=0;i<n;i++){
+    arr.push({minute:randInt(1,90),type:pick(types),team:randInt(1,2)===1?'t1':'t2'});
   }
+  return arr.sort((a,b)=>a.minute-b.minute);
 }
-var PRESETS={
-solar:function(){
-  G=1;k=4;dt=.02;eps2=.01;rk=.3;vf=.2;
-  B=[mk(0,0,0,0,1000)];B[0].hue=45;
-  var R=[14,22,32,45,66,88,112],M=[.5,.8,1,.6,12,9,4];
-  R.forEach(function(r,i){var a=Math.random()*6.2832,v=Math.sqrt(1000/r);
-    B.push(mk(Math.cos(a)*r,Math.sin(a)*r,-Math.sin(a)*v,Math.cos(a)*v,M[i]))});
-  addDisk(0,0,0,0,1000,160,50,59,1);
-},
-fig8:function(){
-  G=1;k=170;dt=.004;eps2=1e-6;rk=.03;vf=1.4;
-  var a=mk(.97000436,-.24308753,.466203685,.43236573,1),
-      b=mk(-.97000436,.24308753,.466203685,.43236573,1),
-      c=mk(0,0,-.93240737,-.86473146,1);
-  a.hue=340;b.hue=190;c.hue=48;B=[a,b,c];
-},
-galaxy:function(){
-  G=1;k=3.2;dt=.02;eps2=2;rk=.12;vf=.2;
-  B=[mk(0,0,0,0,3000)];B[0].hue=45;
-  addDisk(0,0,0,0,3000,1100,10,125,1);
-},
-collide:function(){
-  G=1;k=2.6;dt=.02;eps2=2;rk=.12;vf=.2;
-  var a=mk(-95,-25,3.2,.9,1600),b=mk(95,25,-3.2,-.9,1600);a.hue=330;b.hue=190;B=[a,b];
-  addDisk(-95,-25,3.2,.9,1600,600,8,75,1);
-  addDisk(95,25,-3.2,-.9,1600,600,8,75,-1);
-}};
-function load(name){
-  preset=name;PRESETS[name]();
-  document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p===name)});
-  wipe();
+function makeHockey(id){
+  const ts=Object.keys(HOCKEY_TEAMS);
+  let t1=pick(ts),t2=pick(ts);while(t2===t1)t2=pick(ts);
+  const league=HOCKEY_TEAMS[t1]===HOCKEY_TEAMS[t2]?HOCKEY_TEAMS[t1]:pick(HOCKEY_LEAGUES);
+  const start=futureDate();
+  const started=start.getTime()<Date.now();
+  return {
+    id,sport:'hockey',league,team1:t1,team2:t2,start,started,
+    period:started?randInt(1,3):0,
+    score:started?[randInt(0,5),randInt(0,5)]:[0,0],
+    odds:genOdds3(0.055),prevOdds:null,oddsHistory:[],
+    markets:buildHockeyMarkets(),
+    stats:started?{
+      shots:[randInt(10,40),randInt(10,40)],
+      penalties:[randInt(0,6),randInt(0,6)],
+      powerplay:[randInt(0,4),randInt(0,4)]
+    }:null
+  };
+}
+function buildHockeyMarkets(){
+  return {
+    'Победитель':{'П1':0,'X':1,'П2':2},
+    'С учётом ОТ':{'П1':+rand(1.8,2.5).toFixed(2),'П2':+rand(1.8,2.5).toFixed(2)},
+    'Тотал шайб':{'ТБ 4.5':+rand(1.5,2.0).toFixed(2),'ТБ 5.5':+rand(1.8,2.4).toFixed(2),'ТМ 5.5':+rand(1.5,1.9).toFixed(2)},
+    'Фора':{'Ф1 -1.5':+rand(2.0,3.0).toFixed(2),'Ф2 +1.5':+rand(1.3,1.7).toFixed(2),'Ф1 +1.5':+rand(1.2,1.6).toFixed(2)},
+    '1-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
+    '2-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
+    '3-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
+    'Результат периода':{'П1':+rand(1.8,2.5).toFixed(2),'X':+rand(3,4).toFixed(2),'П2':+rand(1.8,2.5).toFixed(2)},
+    'Удаления':{'ТБ 8.5':+rand(1.7,2.2).toFixed(2),'ТМ 8.5':+rand(1.5,1.9).toFixed(2)}
+  };
+}
+function makeUFC(id){
+  let a=pick(UFC_FIGHTERS),b=pick(UFC_FIGHTERS);while(b.name===a.name)b=pick(UFC_FIGHTERS);
+  const start=futureDate();
+  const started=start.getTime()<Date.now();
+  return {
+    id,sport:'ufc',league:'UFC',fighter1:a,fighter2:b,start,started,
+    round:started?randInt(1,5):0,
+    score:[0,0],
+    odds:genOdds2(0.045),prevOdds:null,oddsHistory:[],
+    markets:buildUFCMarkets(),
+    stats:null
+  };
+}
+function buildUFCMarkets(){
+  return {
+    'Победитель':{},
+    'Способ победы':{'KO/TKO':+rand(1.8,3).toFixed(2),'Сабмишн':+rand(2.5,4.5).toFixed(2),'Решение':+rand(1.6,2.6).toFixed(2)},
+    'Продолжительность':{'До 1:30':+rand(3,5).toFixed(2),'До 2:30':+rand(2,3.5).toFixed(2),'Полный бой':+rand(1.5,2.5).toFixed(2)},
+    'Количество раундов':{'3 раунда':+rand(1.3,1.6).toFixed(2),'5 раундов':+rand(2,3).toFixed(2)},
+    'Решение судей':{'Да':+rand(1.6,2.4).toFixed(2),'Нет':+rand(1.5,2.0).toFixed(2)}
+  };
 }
 
-/* ---------- physics ---------- */
-function step(h){
-  var Hv=[],i,j,b,o;
-  for(i=0;i<B.length;i++)if(B[i].h&&!B[i].dead)Hv.push(B[i]);
-  for(i=0;i<B.length;i++){
-    b=B[i];var ax=0,ay=0;
-    for(j=0;j<Hv.length;j++){
-      o=Hv[j];if(o===b)continue;
-      var dx=o.x-b.x,dy=o.y-b.y,d2=dx*dx+dy*dy+eps2,f=G*o.m/(d2*Math.sqrt(d2));
-      ax+=dx*f;ay+=dy*f;
+// ---------------- ХРАНИЛИЩЕ ----------------
+let matches=[];let nextId=1;
+function initMatches(){
+  for(let i=0;i<50;i++)matches.push(makeFootball(nextId++));
+  for(let i=0;i<35;i++)matches.push(makeHockey(nextId++));
+  for(let i=0;i<15;i++)matches.push(makeUFC(nextId++));
+}
+initMatches();
+
+// ---------------- ИЗБРАННОЕ ----------------
+const FAV_KEY='sportpro_favs';
+function getFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch{return[]}}
+function setFavs(a){localStorage.setItem(FAV_KEY,JSON.stringify(a))}
+function toggleFav(id){
+  const f=getFavs();const i=f.indexOf(id);
+  if(i>=0)f.splice(i,1);else f.push(id);
+  setFavs(f);renderCurrent();
+}
+function isFav(id){return getFavs().includes(id)}
+
+// ---------------- СОСТОЯНИЕ ----------------
+let state={view:'football',league:null,matchId:null,detailTab:'overview'};
+
+// ---------------- ОБНОВЛЕНИЕ КОЭФФИЦИЕНТОВ ----------------
+function tickOdds(){
+  matches.forEach(m=>{
+    if(Math.random()>0.4)return;
+    const old=[...m.odds];
+    const next=m.sport==='ufc'?genOdds2():genOdds3(m.sport==='football'?0.05:0.055);
+    m.prevOdds=old;m.odds=next;
+    m.oddsHistory.unshift({ts:Date.now(),odds:next,prev:old});
+    if(m.oddsHistory.length>20)m.oddsHistory.pop();
+  });
+  renderCurrent();
+}
+setInterval(tickOdds,6000);
+
+// ---------------- ЧАСЫ ----------------
+setInterval(()=>document.getElementById('clock').innerHTML=mskClock()+' <b>МСК</b>',1000);
+document.getElementById('clock').innerHTML=mskClock()+' <b>МСК</b>';
+
+// ---------------- LIVE-СИМУЛЯЦИЯ ----------------
+function tickLive(){
+  matches.forEach(m=>{
+    if(!m.started)return;
+    if(m.sport==='football'){
+      if(m.minute<90){if(Math.random()>0.85)m.minute=Math.min(90,m.minute+randInt(1,3));}
+      if(m.stats){
+        if(Math.random()>0.9){const s=randInt(0,1);m.stats.shots[s]++;}
+        if(Math.random()>0.95){const s=randInt(0,1);m.stats.corners[s]++;}
+      }
+    }else if(m.sport==='hockey'){
+      if(m.stats&&Math.random()>0.92){const s=randInt(0,1);m.stats.shots[s]++;}
+      if(m.period<3&&Math.random()>0.95)m.period++;
+    }else if(m.sport==='ufc'){
+      if(m.round<5&&Math.random()>0.97)m.round++;
     }
-    b.vx+=ax*h;b.vy+=ay*h;
-  }
-  for(i=0;i<B.length;i++){b=B[i];b.x+=b.vx*h;b.y+=b.vy*h}
+  });
+  if(state.view==='live')renderCurrent();
 }
-function collide(){
-  var i,j,a,b;
-  for(i=0;i<B.length;i++){
-    a=B[i];if(!a.h||a.dead)continue;
-    for(j=0;j<B.length;j++){
-      b=B[j];if(b===a||b.dead)continue;
-      if(b.h&&j<i)continue;
-      var dx=a.x-b.x,dy=a.y-b.y,rr=a.r+(b.h?b.r:0);
-      if(dx*dx+dy*dy<rr*rr){
-        if(b.h){ // merge: conserve momentum, keep the heavier hue
-          var m=a.m+b.m;
-          if(b.m>a.m)a.hue=b.hue;
-          a.vx=(a.vx*a.m+b.vx*b.m)/m;a.vy=(a.vy*a.m+b.vy*b.m)/m;
-          a.x=(a.x*a.m+b.x*b.m)/m;a.y=(a.y*a.m+b.y*b.m)/m;
-          a.m=m;a.r=rk*Math.cbrt(m);
-        }else{a.m+=b.m;a.r=rk*Math.cbrt(a.m)}
-        b.dead=true;
+setInterval(tickLive,4000);
+
+// ---------------- УТИЛИТЫ ОТОБРАЖЕНИЯ ----------------
+function oddClass(m,i){
+  if(!m.prevOdds||m.prevOdds[i]===undefined)return '';
+  if(m.odds[i]>m.prevOdds[i])return 'up';
+  if(m.odds[i]<m.prevOdds[i])return 'down';
+  return '';
+}
+function renderMatchCard(m){
+  if(m.sport==='ufc'){
+    const f1=m.fighter1,f2=m.fighter2;
+    return `<div class="ufc-card" onclick="openMatch(${m.id})" style="position:relative">
+      <div class="fav-btn ${isFav(m.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${m.id})">★</div>
+      <div class="fighter">
+        <div class="fighter-photo">${f1.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="fighter-name">${escapeHtml(f1.name)}</div>
+        <div class="fighter-country">${escapeHtml(f1.country)} · ${escapeHtml(f1.weight)}</div>
+      </div>
+      <div style="text-align:center">
+        <div class="vs">VS</div>
+        <div class="ufc-meta">${mskDateTime(m.start)}<br>${timeUntil(m.start)||'LIVE'}</div>
+      </div>
+      <div class="fighter">
+        <div class="fighter-photo">${f2.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="fighter-name">${escapeHtml(f2.name)}</div>
+        <div class="fighter-country">${escapeHtml(f2.country)} · ${escapeHtml(f2.weight)}</div>
+      </div>
+      <div class="ufc-odds">
+        <div class="odd-btn" style="flex:1"><span class="lbl">${escapeHtml(f1.name.split(' ')[0])}</span><span class="val ${oddClass(m,0)}">${fmtOdd(m.odds[0])}</span></div>
+        <div class="odd-btn" style="flex:1"><span class="lbl">${escapeHtml(f2.name.split(' ')[0])}</span><span class="val ${oddClass(m,1)}">${fmtOdd(m.odds[1])}</span></div>
+      </div>
+    </div>`;
+  }
+  const status=m.started
+    ?`<span class="live"><span class="live-dot"></span>LIVE ${m.sport==='football'?m.minute+"'":m.period+"-й период"}</span>`
+    :`<span>${timeUntil(m.start)||'скоро'} · ${mskTime(m.start)} МСК</span>`;
+  return `<div class="match" onclick="openMatch(${m.id})" style="position:relative">
+    <div class="fav-btn ${isFav(m.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${m.id})">★</div>
+    <div class="match-head">
+      <span>${escapeHtml(m.league)}</span><span>·</span>${status}
+      <span class="demo-badge">ДЕМО</span>
+    </div>
+    <div class="match-body">
+      <div class="teams">
+        <div class="team">
+          <img class="team-logo" src="${logoFor(m.team1)}" alt="" loading="lazy">
+          <span>${escapeHtml(m.team1)}</span>
+          ${m.started?`<span class="score">${m.score[0]}</span>`:''}
+        </div>
+        <div class="team">
+          <img class="team-logo" src="${logoFor(m.team2)}" alt="" loading="lazy">
+          <span>${escapeHtml(m.team2)}</span>
+          ${m.started?`<span class="score">${m.score[1]}</span>`:''}
+        </div>
+      </div>
+      <div class="odds-grid">
+        <div class="odd-btn"><span class="lbl">П1</span><span class="val ${oddClass(m,0)}">${fmtOdd(m.odds[0])}</span></div>
+        <div class="odd-btn"><span class="lbl">X</span><span class="val ${oddClass(m,1)}">${fmtOdd(m.odds[1])}</span></div>
+        <div class="odd-btn"><span class="lbl">П2</span><span class="val ${oddClass(m,2)}">${fmtOdd(m.odds[2])}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------------- POPULAR ----------------
+function renderPopular(){
+  const pops=matches.filter(m=>m.sport===state.view).slice(0,6);
+  if(!pops.length)return '';
+  return `<div class="section">
+    <div class="section-title">Популярное</div>
+    <div class="pop-strip">
+      ${pops.map(m=>{
+        if(m.sport==='ufc')return `<div class="pop-card" onclick="openMatch(${m.id})">
+          <div class="pop-league">UFC</div>
+          <div class="pop-teams">${escapeHtml(m.fighter1.name.split(' ')[0])} — ${escapeHtml(m.fighter2.name.split(' ')[0])}</div>
+          <div class="pop-odds"><div>${fmtOdd(m.odds[0])}</div><div>${fmtOdd(m.odds[1])}</div></div>
+        </div>`;
+        return `<div class="pop-card" onclick="openMatch(${m.id})">
+          <div class="pop-league">${escapeHtml(m.league)}</div>
+          <div class="pop-teams">${escapeHtml(m.team1)} — ${escapeHtml(m.team2)}</div>
+          <div class="pop-odds"><div>${fmtOdd(m.odds[0])}</div><div>${fmtOdd(m.odds[1])}</div><div>${fmtOdd(m.odds[2])}</div></div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// ---------------- СПИСОК ЛИГ ----------------
+function renderLeagueChips(){
+  const leagues=state.view==='football'?FOOTBALL_LEAGUES:state.view==='hockey'?HOCKEY_LEAGUES:['UFC'];
+  return `<div class="chips" style="margin-bottom:12px">
+    <button class="${!state.league?'active':''}" onclick="setLeague(null)">Все</button>
+    ${leagues.map(l=>`<button class="${state.league===l?'active':''}" onclick="setLeague('${l}')">${escapeHtml(l)}</button>`).join('')}
+  </div>`;
+}
+
+// ---------------- ГЛАВНЫЙ РЕНДЕР ----------------
+function renderMain(){
+  const app=document.getElementById('app');
+
+  // страница матча
+  if(state.matchId){
+    app.innerHTML=renderMatchDetail(state.matchId);
+    return;
+  }
+  // избранное
+  if(state.view==='favorites'){
+    const favs=matches.filter(m=>isFav(m.id));
+    app.innerHTML=`<div class="section"><div class="section-title">Избранное <span class="meta">${favs.length}</span></div>
+      ${favs.length?`<div class="match-list">${favs.map(renderMatchCard).join('')}</div>`
+      :`<div class="empty"><h3>Пусто</h3><p>Нажми ★ на карточке события</p></div>`}</div>`;
+    return;
+  }
+  // админ
+  if(state.view==='admin'){
+    app.innerHTML=renderAdmin();
+    return;
+  }
+  // профиль
+  if(state.view==='profile'){
+    app.innerHTML=renderProfile();
+    return;
+  }
+  // live
+  if(state.view==='live'){
+    const live=matches.filter(m=>m.started);
+    app.innerHTML=`<div class="section"><div class="section-title">LIVE-симуляция <span class="meta">${live.length} событий</span></div>
+      ${live.length?`<div class="match-list">${live.map(renderMatchCard).join('')}</div>`
+      :`<div class="empty"><h3>Событий нет</h3><p>Все матчи в статусе «скоро»</p></div>`}</div>`;
+    return;
+  }
+  // результаты
+  if(state.view==='results'){
+    const done=matches.filter(m=>m.started).slice(0,25);
+    app.innerHTML=`<div class="section"><div class="section-title">Последние результаты</div>
+      ${done.length?`<div class="match-list">${done.map(renderMatchCard).join('')}</div>`
+      :`<div class="empty"><h3>Завершённых нет</h3></div>`}</div>`;
+    return;
+  }
+  // спортивные линии
+  let list=matches.filter(m=>m.sport===state.view);
+  if(state.league)list=list.filter(m=>m.league===state.league);
+  list=list.slice(0,40);
+  app.innerHTML=renderPopular()+renderLeagueChips()+
+    `<div class="section">
+      <div class="section-title">Спортивная линия <span class="meta">${list.length} событий · ДЕМО</span></div>
+      <div class="match-list">${list.map(renderMatchCard).join('')}</div>
+    </div>`;
+}
+
+function renderCurrent(){
+  const y=window.scrollY;
+  renderMain();
+  window.scrollTo(0,y);
+}
+
+// ---------------- ДЕТАЛИ МАТЧА ----------------
+function renderMatchDetail(id){
+  const m=matches.find(x=>x.id===id);
+  if(!m)return `<div class="empty"><h3>Матч не найден</h3></div>`;
+  const isUFC=m.sport==='ufc';
+  const head=isUFC?`
+    <div class="detail-head" style="grid-template-columns:1fr auto 1fr">
+      <div class="detail-team">
+        <div class="fighter-photo" style="width:64px;height:64px">${m.fighter1.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="detail-name">${escapeHtml(m.fighter1.name)}</div>
+        <div style="font-size:11px;color:var(--muted)">${escapeHtml(m.fighter1.country)} · ${escapeHtml(m.fighter1.record)}</div>
+      </div>
+      <div style="text-align:center">
+        <div class="detail-score">VS</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">${mskDateTime(m.start)}</div>
+        <div style="font-size:11px;color:var(--accent);margin-top:4px">${m.started?'LIVE · раунд '+m.round:(timeUntil(m.start)||'скоро')}</div>
+      </div>
+      <div class="detail-team">
+        <div class="fighter-photo" style="width:64px;height:64px">${m.fighter2.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div class="detail-name">${escapeHtml(m.fighter2.name)}</div>
+        <div style="font-size:11px;color:var(--muted)">${escapeHtml(m.fighter2.country)} · ${escapeHtml(m.fighter2.record)}</div>
+      </div>
+    </div>`:`
+    <div class="detail-head">
+      <div class="detail-team">
+        <div class="detail-logo"><img src="${logoFor(m.team1)}" style="width:100%;height:100%"></div>
+        <div class="detail-name">${escapeHtml(m.team1)}</div>
+      </div>
+      <div style="text-align:center">
+        <div class="detail-score">${m.started?m.score[0]+' : '+m.score[1]:'— : —'}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">${mskDateTime(m.start)}</div>
+        <div style="font-size:11px;color:${m.started?'var(--red)':'var(--accent)'};margin-top:4px">${m.started?(m.sport==='football'?`LIVE · ${m.minute}'`:`LIVE · ${m.period}-й период`):(timeUntil(m.start)||'скоро')}</div>
+      </div>
+      <div class="detail-team">
+        <div class="detail-logo"><img src="${logoFor(m.team2)}" style="width:100%;height:100%"></div>
+        <div class="detail-name">${escapeHtml(m.team2)}</div>
+      </div>
+    </div>`;
+
+  const tabs=['overview','stats','events','markets','history'];
+  const tabNames={overview:'Обзор',stats:'Статистика',events:'События',markets:'Рынки',history:'История'};
+  let body='';
+
+  if(state.detailTab==='overview'){
+    body=renderMarketsGroup(m,'Основные исходы',true)+
+      `<div class="margin-box">
+        Сумма вероятностей: <b>${calcMargin(m.odds).sum.toFixed(4)}</b><br>
+        Маржа: <b>${calcMargin(m.odds).margin.toFixed(2)}%</b><br>
+        Последнее обновление: ${mskClock()}
+      </div>`;
+  } else if(state.detailTab==='stats'){
+    if(m.stats){
+      if(m.sport==='football'){
+        body=`<div class="live-stats">
+          <div class="stat-row"><span>Удары</span><span class="v">${m.stats.shots[0]} - ${m.stats.shots[1]}</span></div>
+          <div class="stat-row"><span>Угловые</span><span class="v">${m.stats.corners[0]} - ${m.stats.corners[1]}</span></div>
+          <div class="stat-row"><span>Владение</span><span class="v">${m.stats.possession[0]}% - ${100-m.stats.possession[0]}%</span></div>
+          <div class="stat-row"><span>Карточки</span><span class="v">${m.stats.cards[0]} - ${m.stats.cards[1]}</span></div>
+        </div>`;
+      }else{
+        body=`<div class="live-stats">
+          <div class="stat-row"><span>Броски</span><span class="v">${m.stats.shots[0]} - ${m.stats.shots[1]}</span></div>
+          <div class="stat-row"><span>Удаления</span><span class="v">${m.stats.penalties[0]} - ${m.stats.penalties[1]}</span></div>
+          <div class="stat-row"><span>Большинство</span><span class="v">${m.stats.powerplay[0]} - ${m.stats.powerplay[1]}</span></div>
+          <div class="stat-row"><span>Период</span><span class="v">${m.period}</span></div>
+        </div>`;
+      }
+    }else body=`<div class="empty">Матч ещё не начался</div>`;
+  } else if(state.detailTab==='events'){
+    if(m.events&&m.events.length){
+      body=`<div style="display:flex;flex-direction:column;gap:6px">${m.events.map(e=>
+        `<div class="stat-row"><span>${e.minute}' — ${escapeHtml(e.type)}</span><span class="v">${e.team==='t1'?escapeHtml(m.team1):escapeHtml(m.team2)}</span></div>`
+      ).join('')}</div>`;
+    }else body=`<div class="empty">Событий пока нет</div>`;
+  } else if(state.detailTab==='markets'){
+    body=Object.entries(m.markets).map(([name,odds])=>renderMarketsGroup(m,name)).join('');
+  } else if(state.detailTab==='history'){
+    if(m.oddsHistory&&m.oddsHistory.length){
+      body=`<div style="display:flex;flex-direction:column;gap:4px">${m.oddsHistory.slice(0,10).map((h,i)=>{
+        const prev=h.prev.map(o=>o.toFixed(2)).join(' / ');
+        const cur=h.odds.map(o=>o.toFixed(2)).join(' / ');
+        const t=new Date(h.ts);const tStr=mskTime(t)+':'+pad(t.getSeconds());
+        return `<div class="history">[${tStr}] <span>${prev}</span> → ${cur}</div>`;
+      }).join('')}</div>`;
+    }else body=`<div class="empty">История пуста</div>`;
+  }
+
+  return `<div style="margin-bottom:10px">
+    <button class="btn ghost" onclick="closeMatch()">← Назад к линии</button>
+  </div>
+  <div class="detail">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">${escapeHtml(m.league)} · ДЕМО</div>
+    ${head}
+    <div class="tabs" style="margin-top:14px">
+      ${tabs.map(t=>`<button class="${state.detailTab===t?'active':''}" onclick="setTab('${t}')">${tabNames[t]}</button>`).join('')}
+    </div>
+    ${body}
+  </div>`;
+}
+
+function renderMarketsGroup(m,name,main=false){
+  const group=m.markets[name];
+  if(!group)return '';
+  const entries=Object.entries(group);
+  if(!entries.length)return '';
+  return `<div class="market-group">
+    <div class="market-title">${escapeHtml(name)}</div>
+    <div class="market-odds">
+      ${entries.map(([lbl,val])=>{
+        let v=val;
+        if(main&&typeof val==='number')v=m.odds[val];
+        return `<div class="market-odd"><span class="l">${escapeHtml(lbl)}</span><span class="v">${fmtOdd(v)}</span></div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// ---------------- АДМИН ----------------
+function renderAdmin(){
+  return `<div class="section">
+    <div class="section-title">Админ-панель (демо)</div>
+    <div class="admin-grid">
+      <div class="admin-card">
+        <div style="font-weight:700;margin-bottom:8px">Новое событие</div>
+        <label>Вид спорта</label>
+        <select id="admSport"><option value="football">Футбол</option><option value="hockey">Хоккей</option><option value="ufc">UFC</option></select>
+        <label>Лига</label>
+        <input id="admLeague" placeholder="АПЛ / NHL / UFC">
+        <label>Команда 1 / Боец 1</label>
+        <input id="admT1">
+        <label>Команда 2 / Боец 2</label>
+        <input id="admT2">
+        <label>Через (часов)</label>
+        <input id="admHours" type="number" value="3" min="0" max="72">
+        <button class="btn" style="width:100%;margin-top:12px" onclick="adminAdd()">Добавить</button>
+      </div>
+      <div class="admin-card">
+        <div style="font-weight:700;margin-bottom:8px">Настройки генератора</div>
+        <label>Маржа футбола (%)</label>
+        <input id="admMarginF" type="number" value="5" min="1" max="15" step="0.5">
+        <label>Маржа хоккея (%)</label>
+        <input id="admMarginH" type="number" value="5.5" min="1" max="15" step="0.5">
+        <label>Интервал обновления кэфов (сек)</label>
+        <input id="admInterval" type="number" value="6" min="2" max="60">
+        <button class="btn" style="width:100%;margin-top:12px" onclick="adminSaveSettings()">Сохранить</button>
+      </div>
+      <div class="admin-card">
+        <div style="font-weight:700;margin-bottom:8px">Статистика</div>
+        <div class="row"><span>Всего событий</span><b>${matches.length}</b></div>
+        <div class="row"><span>Футбол</span><b>${matches.filter(m=>m.sport==='football').length}</b></div>
+        <div class="row"><span>Хоккей</span><b>${matches.filter(m=>m.sport==='hockey').length}</b></div>
+        <div class="row"><span>UFC</span><b>${matches.filter(m=>m.sport==='ufc').length}</b></div>
+        <div class="row"><span>LIVE</span><b>${matches.filter(m=>m.started).length}</b></div>
+        <button class="btn danger" style="width:100%;margin-top:12px" onclick="adminReset()">Сбросить всё</button>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top:16px">Последние 10 событий</div>
+    <div class="match-list">${matches.slice(-10).map(renderMatchCard).join('')}</div>
+  </div>`;
+}
+function adminAdd(){
+  const sport=document.getElementById('admSport').value;
+  const league=document.getElementById('admLeague').value||'DEMO';
+  const t1=document.getElementById('admT1').value||'Команда 1';
+  const t2=document.getElementById('admT2').value||'Команда 2';
+  const hours=+document.getElementById('admHours').value||3;
+  const start=new Date(Date.now()+hours*3600e3);
+  if(sport==='ufc'){
+    matches.push({id:nextId++,sport:'ufc',league,start,started:false,
+      fighter1:{name:t1,country:'—',weight:'—',record:'0-0-0'},
+      fighter2:{name:t2,country:'—',weight:'—',record:'0-0-0'},
+      round:0,score:[0,0],odds:genOdds2(),prevOdds:null,oddsHistory:[],markets:buildUFCMarkets()});
+  }else{
+    matches.push({id:nextId++,sport,league,team1:t1,team2:t2,start,started:false,
+      minute:0,period:0,score:[0,0],odds:genOdds3(),prevOdds:null,oddsHistory:[],
+      markets:sport==='football'?buildFootballMarkets():buildHockeyMarkets(),stats:null,events:[]});
+  }
+  renderCurrent();alert('Событие добавлено');
+}
+function adminSaveSettings(){alert('Настройки сохранены (демо)')}
+function adminReset(){if(confirm('Сбросить все события?')){matches=[];nextId=1;initMatches();renderCurrent()}}
+
+// ---------------- ПРОФИЛЬ ----------------
+function renderProfile(){
+  return `<div class="section">
+    <div class="section-title">Профиль</div>
+    <div class="profile-card">
+      <div class="profile-head">
+        <div class="avatar">U</div>
+        <div>
+          <div class="profile-name">Демо-пользователь</div>
+          <div class="profile-sub">SPORTS PLATFORM PRO · демо-режим</div>
+        </div>
+      </div>
+      <div class="row"><span>Часовой пояс</span><b>Europe/Moscow (МСК)</b></div>
+      <div class="row"><span>Избранных</span><b>${getFavs().length}</b></div>
+      <div class="row"><span>Всего событий</span><b>${matches.length}</b></div>
+      <div class="row"><span>Тема</span><b>Тёмная</b></div>
+      <div class="row"><span>Баланс</span><b>Демо-режим</b></div>
+    </div>
+    <div class="profile-card">
+      <div style="font-weight:700;margin-bottom:12px">Настройки интерфейса</div>
+      <div class="row"><span>Уведомления</span><div class="switch on"></div></div>
+      <div class="row"><span>Показывать LIVE-статистику</span><div class="switch on"></div></div>
+      <div class="row"><span>Автообновление кэфов</span><div class="switch on"></div></div>
+    </div>
+  </div>`;
+}
+
+// ---------------- ПОИСК ----------------
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+searchInput.oninput=()=>{
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){searchResults.classList.remove('on');return}
+  const found=[];
+  matches.forEach(m=>{
+    if(m.sport==='ufc'){
+      if(m.fighter1.name.toLowerCase().includes(q)||m.fighter2.name.toLowerCase().includes(q)){
+        found.push({label:`${m.fighter1.name} — ${m.fighter2.name}`,id:m.id});
+      }
+    }else{
+      if(m.team1.toLowerCase().includes(q)||m.team2.toLowerCase().includes(q)||m.league.toLowerCase().includes(q)){
+        found.push({label:`${m.team1} — ${m.team2} (${m.league})`,id:m.id});
       }
     }
-  }
-  var out=[];
-  for(i=0;i<B.length;i++){b=B[i];
-    if(!b.dead&&Math.abs(b.x)<4000&&Math.abs(b.y)<4000)out.push(b)}
-  B=out;
-}
-
-/* ---------- render ---------- */
-function draw(){
-  ctx.globalCompositeOperation='source-over';
-  ctx.fillStyle=trails?'rgba(5,6,26,.14)':'#05061a';
-  ctx.fillRect(0,0,W,H);
-  ctx.globalCompositeOperation='lighter';
-  var cx=W/2,cy=H/2,i,b,heavy=[];
-  for(i=0;i<B.length;i++){
-    b=B[i];var sx=cx+b.x*k,sy=cy+b.y*k;
-    if(sx<-20||sy<-20||sx>W+20||sy>H+20)continue;
-    if(b.h){heavy.push(b);continue}
-    var sp=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
-    ctx.fillStyle='hsl('+(215-Math.min(sp*14,175))+',100%,'+(55+Math.min(sp*3,25))+'%)';
-    ctx.fillRect(sx,sy,1.6,1.6);
-  }
-  for(i=0;i<heavy.length;i++){
-    b=heavy[i];
-    var x=cx+b.x*k,y=cy+b.y*k,r=Math.max(2.2,b.r*k);
-    var g=ctx.createRadialGradient(x,y,0,x,y,r*3.4);
-    g.addColorStop(0,'hsla('+b.hue+',100%,72%,.9)');
-    g.addColorStop(.35,'hsla('+b.hue+',100%,60%,.28)');
-    g.addColorStop(1,'hsla('+b.hue+',100%,50%,0)');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.4,0,6.2832);ctx.fill();
-    ctx.fillStyle='hsl('+b.hue+',100%,88%)';ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
-  }
-  ctx.globalCompositeOperation='source-over';
-}
-
-/* ---------- input: sling-shot ---------- */
-var drag=null,massEl=document.getElementById('ms'),moEl=document.getElementById('mo');
-function curMass(){return .3*Math.pow(10,massEl.value/33.3)}
-function updMass(){var m=curMass();moEl.textContent=(m<10?m.toFixed(1):Math.round(m))}
-massEl.addEventListener('input',updMass);updMass();
-
-function ui(){
-  uctx.clearRect(0,0,W,H);
-  if(!drag)return;
-  uctx.strokeStyle='rgba(110,231,242,.9)';uctx.lineWidth=2;uctx.setLineDash([6,6]);
-  uctx.beginPath();uctx.moveTo(drag.x0,drag.y0);uctx.lineTo(drag.x1,drag.y1);uctx.stroke();
-  uctx.setLineDash([]);uctx.fillStyle='#ffc857';
-  uctx.beginPath();uctx.arc(drag.x0,drag.y0,Math.max(3,rk*Math.cbrt(curMass())*k),0,6.2832);uctx.fill();
-}
-uc.style.pointerEvents='none';
-cv.addEventListener('pointerdown',function(e){
-  cv.setPointerCapture(e.pointerId);
-  drag={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY};hideHint();
-});
-cv.addEventListener('pointermove',function(e){if(drag){drag.x1=e.clientX;drag.y1=e.clientY;ui()}});
-function release(e){
-  if(!drag)return;
-  var wx=(drag.x0-W/2)/k,wy=(drag.y0-H/2)/k;
-  // drag direction = launch direction
-  var b=mk(wx,wy,(drag.x1-drag.x0)/k*vf,(drag.y1-drag.y0)/k*vf,curMass());
-  B.push(b);drag=null;ui();
-}
-cv.addEventListener('pointerup',release);
-cv.addEventListener('pointercancel',function(){drag=null;ui()});
-cv.addEventListener('wheel',function(e){
-  e.preventDefault();k*=e.deltaY<0?1.1:1/1.1;k=Math.max(.3,Math.min(k,600));wipe();
-},{passive:false});
-
-/* ---------- controls ---------- */
-var hint=document.getElementById('hint');
-function hideHint(){hint.style.opacity=0}
-setTimeout(hideHint,9000);
-document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){load(b.dataset.p)})});
-var pb=document.getElementById('pause'),tb=document.getElementById('trails'),sb=document.getElementById('speed');
-function togglePause(){paused=!paused;pb.textContent=paused?'Play':'Pause'}
-function toggleTrails(){trails=!trails;tb.classList.toggle('on',trails);wipe()}
-function cycleSpeed(){var s=[.25,.5,1,2,4],i=(s.indexOf(speed)+1)%s.length;speed=s[i];sb.textContent=speed+'×'}
-function clearAll(){B=[];wipe()}
-function save(){
-  cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='gravitas.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
-}
-pb.onclick=togglePause;tb.onclick=toggleTrails;sb.onclick=cycleSpeed;
-document.getElementById('clear').onclick=clearAll;document.getElementById('shot').onclick=save;
-addEventListener('keydown',function(e){
-  if(e.target.tagName==='INPUT')return;
-  var key=e.key.toLowerCase();
-  if(key===' '){e.preventDefault();togglePause()}
-  else if(key==='c')clearAll();
-  else if(key==='t')toggleTrails();
-  else if(key==='s')save();
-  else if(key==='r')load(preset);
-  else if(key==='1')load('solar');
-  else if(key==='2')load('fig8');
-  else if(key==='3')load('galaxy');
-  else if(key==='4')load('collide');
+  });
+  if(!found.length){searchResults.innerHTML=`<div style="color:var(--muted)">Ничего не найдено</div>`;searchResults.classList.add('on');return}
+  searchResults.innerHTML=found.slice(0,8).map(f=>`<div onclick="openMatch(${f.id});document.getElementById('searchInput').value='';document.getElementById('searchResults').classList.remove('on')">${escapeHtml(f.label)}</div>`).join('');
+  searchResults.classList.add('on');
+};
+document.addEventListener('click',e=>{
+  if(!searchInput.contains(e.target)&&!searchResults.contains(e.target))
+    searchResults.classList.remove('on');
 });
 
-/* ---------- loop ---------- */
-var hud=document.getElementById('hud'),last=performance.now(),acc=0,frames=0,fps=60,tHud=0;
-function loop(t){
-  var d=t-last;last=t;frames++;
-  if(t-tHud>500){fps=Math.round(frames*1000/(t-tHud));frames=0;tHud=t;
-    hud.innerHTML=B.length+' bodies · '+fps+' fps<br>Wheel: zoom · Space: pause · 1–4: presets · R: reset';}
-  if(!paused){
-    var n=Math.max(1,Math.round(3*speed)),h=dt*3*speed/n;
-    for(var i=0;i<n;i++)step(h);
-    collide();
-  }
-  draw();
-  requestAnimationFrame(loop);
+// ---------------- НАВИГАЦИЯ ----------------
+function go(view){
+  state.view=view;state.matchId=null;state.league=null;state.detailTab='overview';
+  document.querySelectorAll('#nav button,#mnav button').forEach(b=>b.classList.toggle('active',b.dataset.s===view));
+  renderMain();window.scrollTo(0,0);
 }
-resize();load('solar');requestAnimationFrame(loop);
-})();
+function setLeague(l){state.league=l;renderCurrent()}
+function openMatch(id){
+  state.matchId=id;state.detailTab='overview';
+  renderMain();window.scrollTo(0,0);
+}
+function closeMatch(){state.matchId=null;renderMain();window.scrollTo(0,0)}
+function setTab(t){state.detailTab=t;renderCurrent()}
+document.querySelectorAll('#nav button,#mnav button').forEach(b=>{
+  b.onclick=()=>go(b.dataset.s);
+});
+
+// ---------------- СТАРТ ----------------
+document.getElementById('app').innerHTML='<div class="skeleton"></div><div class="skeleton" style="margin-top:10px"></div><div class="skeleton" style="margin-top:10px"></div>';
+setTimeout(renderMain,500);
+
 </script>
 </body>
 </html>
