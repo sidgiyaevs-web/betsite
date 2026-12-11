@@ -3,381 +3,213 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Курьер Олег — City Delivery Simulator</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Курьер Олег | City Simulator</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 *{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;background:#101820;
- font-family:Inter,Arial,sans-serif;color:white;
- user-select:none;
-}
+body{margin:0;overflow:hidden;background:#18232c;color:white;font-family:Arial,sans-serif}
 canvas{display:block}
-#game{position:fixed;inset:0}
-
-:root{
- --yellow:#ffcc32;
- --dark:rgba(15,22,29,.91);
- --border:rgba(255,255,255,.13);
-}
-
-.panel{
- background:var(--dark);
- border:1px solid var(--border);
- border-radius:15px;
- backdrop-filter:blur(16px);
- box-shadow:0 10px 35px #0005;
-}
-
-#topbar{
- position:absolute;top:17px;left:20px;right:20px;
- display:flex;justify-content:space-between;align-items:flex-start;
- pointer-events:none;
-}
-.logo{padding:13px 18px;font-size:17px;font-weight:900;letter-spacing:-.5px}
-.logo span{color:var(--yellow)}
-.stats{display:flex;gap:9px}
-.stat{padding:12px 15px;min-width:110px}
-.stat small{display:block;color:#9eabb7;font-size:10px;margin-bottom:5px}
-.stat strong{font-size:15px}
-
-#leftpanel{
- position:absolute;top:88px;left:20px;width:300px;
- padding:17px;
-}
-.section-title{
- font-size:11px;color:#929eaa;font-weight:800;
- letter-spacing:1.5px;margin-bottom:13px;
-}
-#orderTitle{font-size:17px;font-weight:800;margin-bottom:7px}
-#orderText{font-size:12px;line-height:1.7;color:#bdc7d0}
-.progress{
- height:5px;background:#303b45;border-radius:8px;
- margin-top:14px;overflow:hidden
-}
-#progressBar{height:100%;width:0;background:var(--yellow)}
-
-#minimap{
- position:absolute;right:20px;top:105px;
- width:205px;height:205px;border-radius:17px;
- border:2px solid #ffffff2a;
- box-shadow:0 8px 30px #0008;
-}
-#mapCanvas{width:100%;height:100%;border-radius:15px}
-
-#bottom{
- position:absolute;bottom:20px;left:50%;
- transform:translateX(-50%);
- display:flex;gap:10px;align-items:center;
-}
-.action{
- min-width:155px;padding:13px 19px;
- text-align:center;font-size:12px;font-weight:800;
- background:var(--yellow);color:#171717;
- border-radius:12px;box-shadow:0 5px 20px #0005;
-}
-.action small{display:block;font-size:9px;margin-top:3px;opacity:.65}
-#speedPanel{
- position:absolute;bottom:22px;right:20px;
- padding:14px 18px;width:145px;text-align:center
-}
-#speed{font-size:30px;font-weight:900}
-#speedPanel small{color:#9eabb7;font-size:10px}
-
-#notification{
- position:absolute;top:50%;left:50%;
- transform:translate(-50%,-50%);
- padding:17px 25px;border-radius:14px;
- font-size:14px;font-weight:700;
- opacity:0;transition:.25s;pointer-events:none;
-}
-#notification.show{opacity:1}
-
-#interaction{
- position:absolute;bottom:100px;left:50%;
- transform:translateX(-50%);
- padding:12px 18px;text-align:center;
- font-size:12px;display:none;
-}
-#interaction b{color:var(--yellow)}
-
-#phone{
- position:absolute;right:20px;bottom:115px;
- width:195px;padding:15px;
-}
-.phone-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800}
-.phone-time{font-size:22px;font-weight:900;margin:13px 0 4px}
-.phone-sub{font-size:10px;color:#9eabb7}
-.phone-line{height:1px;background:#ffffff20;margin:12px 0}
-.phone-row{display:flex;justify-content:space-between;font-size:11px;margin:9px 0}
-
-#modal{
- position:absolute;inset:0;background:#000a;
- display:none;align-items:center;justify-content:center;
- pointer-events:auto;
-}
-.modal-card{
- width:min(440px,92vw);padding:25px;
-}
-.modal-card h2{margin:0 0 10px;font-size:23px}
-.modal-card p{color:#b9c5cf;font-size:13px;line-height:1.7}
-.modal-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-button{
- border:0;border-radius:10px;padding:13px 17px;
- font-weight:800;cursor:pointer;background:var(--yellow);
- color:#161616;
-}
-button.secondary{background:#34424f;color:white}
-
-#startScreen{
- position:absolute;inset:0;background:
- linear-gradient(90deg,#101820ed,#10182080),
- url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85') center/cover;
- display:flex;align-items:center;justify-content:center;
- z-index:20;
-}
-.start-card{width:min(520px,92vw);padding:35px}
-.start-card h1{font-size:42px;line-height:1.05;margin:0}
-.start-card h1 span{color:var(--yellow)}
-.start-card p{color:#c3ccd4;font-size:13px;line-height:1.8}
-.start-button{width:100%;margin-top:20px;font-size:15px}
-.start-meta{margin-top:18px;color:#8998a5;font-size:10px}
-
-#controls{
- position:absolute;left:20px;bottom:22px;
- padding:13px 16px;font-size:10px;color:#c2cbd3;
- line-height:1.9;
-}
-kbd{
- background:#ffffff19;padding:3px 6px;
- border-radius:4px;color:white;font-weight:800
-}
-#mobileControls{display:none;position:absolute;bottom:20px;left:20px}
-.mobile-key{
- width:52px;height:52px;margin:3px;
- background:#15232fdd;color:white;border:1px solid #ffffff30;
- font-size:18px;touch-action:none;
-}
-@media(max-width:750px){
- #topbar{left:8px;right:8px;top:8px}
- .logo{font-size:12px;padding:10px}
- .stats{gap:4px}
- .stat{min-width:65px;padding:8px}
- .stat strong{font-size:11px}
- .stat small{font-size:8px}
- #leftpanel{top:65px;left:8px;width:205px;padding:12px}
- #minimap{width:125px;height:125px;right:8px;top:70px}
- #phone{display:none}
+#ui{position:fixed;inset:0;pointer-events:none}
+.panel{background:#101a25eF;border:1px solid #ffffff24;border-radius:14px;padding:14px;backdrop-filter:blur(12px)}
+#logo{position:absolute;top:15px;left:15px;font-weight:900;font-size:19px}
+#logo span{color:#ffcb35}
+#stats{position:absolute;right:15px;top:15px;display:flex;gap:8px}
+.stat{min-width:90px}
+.stat small{display:block;color:#aab8c5;font-size:10px;margin-bottom:6px}
+.stat b{font-size:15px}
+#mission{position:absolute;top:85px;left:15px;width:275px;line-height:1.6;font-size:13px}
+#map{position:absolute;right:15px;top:105px;width:175px;height:175px}
+#map canvas{width:100%;height:100%;border-radius:8px}
+#controls{position:absolute;bottom:15px;left:15px;font-size:11px;line-height:1.9}
+#action{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#ffcb35;color:#171717;padding:14px 28px;border-radius:12px;font-weight:900;pointer-events:auto;cursor:pointer}
+#speed{position:absolute;bottom:20px;right:15px;text-align:center;font-size:25px;font-weight:900}
+#speed small{display:block;font-size:10px;color:#b9c5cf}
+#message{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);display:none;text-align:center;font-weight:bold}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;pointer-events:auto}
+.modalbox{width:min(420px,92vw);padding:25px}
+.modalbox h2{margin-top:0}
+.modalbox p{color:#bbc6cf;line-height:1.6;font-size:13px}
+button{border:0;background:#ffcb35;padding:12px 17px;border-radius:9px;font-weight:bold;margin:5px;cursor:pointer}
+button.alt{background:#344452;color:white}
+#start{position:fixed;inset:0;background:linear-gradient(90deg,#101820f5,#10182080),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600') center/cover;display:flex;align-items:center;justify-content:center;z-index:10}
+.startbox{width:min(500px,92vw);padding:35px}
+.startbox h1{font-size:44px;margin:12px 0}
+.startbox h1 span{color:#ffcb35}
+.startbox p{color:#c3cdd5;line-height:1.7}
+#startButton{width:100%;font-size:16px;margin:20px 0 0}
+#error{display:none;position:fixed;inset:0;background:#161c25;color:white;padding:30px;z-index:99;overflow:auto}
+#error pre{white-space:pre-wrap;color:#ff9999}
+#mobile{display:none;position:absolute;bottom:90px;left:10px;pointer-events:auto}
+#mobile button{width:45px;height:45px;background:#263a4b;color:white;padding:0}
+@media(max-width:700px){
+ #mission{width:190px;font-size:11px;top:70px;left:8px}
+ #map{width:115px;height:115px;right:8px;top:75px}
+ #stats{right:8px;top:8px;gap:3px}
+ .stat{min-width:60px;padding:8px}
+ .stat b{font-size:11px}
+ #logo{top:8px;left:8px;font-size:14px}
  #controls{display:none}
- #speedPanel{right:8px;bottom:15px;width:105px}
- #speed{font-size:23px}
- #mobileControls{display:block}
- #bottom{bottom:15px}
- .action{min-width:115px;padding:11px;font-size:10px}
+ #mobile{display:block}
+ #action{bottom:15px;font-size:11px;padding:12px 18px}
+ #speed{bottom:15px;right:8px;font-size:20px}
 }
 </style>
 </head>
-
 <body>
-<div id="game"></div>
-
-<div id="startScreen">
- <div class="start-card panel">
-  <div style="font-size:11px;color:#ffcc32;font-weight:900;letter-spacing:3px;margin-bottom:20px">
-   OPEN WORLD DELIVERY SIMULATOR
-  </div>
+<div id="start">
+ <div class="startbox panel">
+  <div style="color:#ffcb35;font-weight:900;letter-spacing:3px">OPEN WORLD SIMULATOR</div>
   <h1>КУРЬЕР<br><span>ОЛЕГ.</span></h1>
-  <p>
-   Твой город. Твоя смена. Твои правила.<br>
-   Забирай заказы, передвигайся по городу,
-   доставляй посылки и развивай свою карьеру.
-  </p>
-  <button class="start-button" id="startButton">НАЧАТЬ СМЕНУ →</button>
-  <div class="start-meta">CITY DELIVERY SIMULATOR · VERSION 2.0</div>
+  <p>Большой город. Реальные магазины. Заказы, клиенты, велосипеды и собственная курьерская карьера.</p>
+  <button id="startButton">НАЧАТЬ СМЕНУ →</button>
+  <div style="font-size:10px;color:#9daab5;margin-top:12px">Версия 3.0 · City Delivery Simulator</div>
  </div>
 </div>
 
-<div id="topbar">
- <div class="logo panel">🟡 КУРЬЕР <span>ОЛЕГ</span></div>
- <div class="stats">
-  <div class="stat panel"><small>БАЛАНС</small><strong id="money">0 ₽</strong></div>
-  <div class="stat panel"><small>РЕЙТИНГ</small><strong id="rating">4.8 ★</strong></div>
-  <div class="stat panel"><small>ЗАКАЗЫ</small><strong id="orders">0</strong></div>
+<div id="ui">
+ <div id="logo" class="panel">🟡 КУРЬЕР <span>ОЛЕГ</span></div>
+ <div id="stats">
+  <div class="stat panel"><small>БАЛАНС</small><b id="money">0 ₽</b></div>
+  <div class="stat panel"><small>РЕЙТИНГ</small><b id="rating">4.8 ★</b></div>
+  <div class="stat panel"><small>ЗАКАЗЫ</small><b id="orders">0</b></div>
+ </div>
+ <div id="mission" class="panel">
+  <b>ТВОЯ СМЕНА</b><br>Найди магазин или кафе и подойди к входу. Нажми E.
+ </div>
+ <div id="map" class="panel"><canvas id="mapCanvas" width="300" height="300"></canvas></div>
+ <div id="controls" class="panel">
+  WASD — движение<br>
+  Мышь — камера<br>
+  SHIFT — бег<br>
+  E — взаимодействие<br>
+  B — велосипед<br>
+  ESC — освободить мышь
+ </div>
+ <div id="action">E · ВЗАИМОДЕЙСТВИЕ</div>
+ <div id="speed">0<small>КМ/Ч</small></div>
+ <div id="message" class="panel"></div>
+ <div id="mobile">
+  <button data-k="w">▲</button><br>
+  <button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button>
  </div>
 </div>
-
-<div id="leftpanel" class="panel">
- <div class="section-title">ТЕКУЩАЯ СМЕНА</div>
- <div id="orderTitle">Ожидание заказов</div>
- <div id="orderText">Подойди к магазину или ресторану, чтобы получить первый заказ.</div>
- <div class="progress"><div id="progressBar"></div></div>
-</div>
-
-<div id="minimap">
- <canvas id="mapCanvas" width="300" height="300"></canvas>
-</div>
-
-<div id="phone" class="panel">
- <div class="phone-head"><span>📱 ОЛЕГ DELIVERY</span><span>● ONLINE</span></div>
- <div class="phone-time" id="clock">09:00</div>
- <div class="phone-sub">Городская курьерская служба</div>
- <div class="phone-line"></div>
- <div class="phone-row"><span>Транспорт</span><b id="transport">Пешком</b></div>
- <div class="phone-row"><span>Состояние</span><b>На смене</b></div>
- <div class="phone-row"><span>Заряд</span><b id="battery">100%</b></div>
- <div class="phone-line"></div>
- <div class="phone-sub">Приложение курьера · v2.0</div>
-</div>
-
-<div id="interaction" class="panel"></div>
-<div id="bottom">
- <div class="action" id="actionButton">E · ДЕЙСТВИЕ<small>Взаимодействовать</small></div>
-</div>
-<div id="speedPanel" class="panel">
- <div id="speed">0</div><small>КМ/Ч · СКОРОСТЬ</small>
-</div>
-<div id="controls" class="panel">
- <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> движение<br>
- <kbd>МЫШЬ</kbd> камера · <kbd>SHIFT</kbd> бег<br>
- <kbd>E</kbd> взаимодействие · <kbd>B</kbd> велосипед<br>
- <kbd>ESC</kbd> освободить мышь
-</div>
-<div id="mobileControls">
- <div><button class="mobile-key" data-key="w">▲</button></div>
- <div><button class="mobile-key" data-key="a">◀</button>
- <button class="mobile-key" data-key="s">▼</button>
- <button class="mobile-key" data-key="d">▶</button></div>
-</div>
-<div id="notification" class="panel"></div>
 
 <div id="modal">
- <div class="modal-card panel">
+ <div class="modalbox panel">
   <h2 id="modalTitle">Заказ</h2>
   <p id="modalText"></p>
-  <div class="modal-buttons" id="modalButtons"></div>
+  <div id="modalButtons"></div>
  </div>
 </div>
 
-<script type="importmap">
-{
- "imports":{
-  "three":"https://unpkg.com/three@0.160.0/build/three.module.js"
- }
-}
-</script>
+<div id="error">
+ <h2>Ошибка запуска</h2>
+ <p>Не удалось загрузить 3D-движок. Проверь подключение к интернету и обнови страницу.</p>
+ <pre id="errorText"></pre>
+ <button onclick="location.reload()">ПОВТОРИТЬ</button>
+</div>
 
 <script type="module">
-import * as THREE from 'three';
+const errorScreen=document.getElementById('error');
+const errorText=document.getElementById('errorText');
 
-/* ==============================
-   ОСНОВА ИГРОВОГО МИРА
-============================== */
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9ab8c9);
-scene.fog = new THREE.Fog(0x9ab8c9,90,280);
-
-const camera = new THREE.PerspectiveCamera(
- 70,innerWidth/innerHeight,.1,600
-);
-
-const renderer = new THREE.WebGLRenderer({
- antialias:true,
- powerPreference:'high-performance'
+function fatalError(e){
+ errorScreen.style.display='block';
+ errorText.textContent=String(e?.stack||e);
+}
+window.addEventListener('error',e=>{
+ if(e.error)fatalError(e.error);
 });
+window.addEventListener('unhandledrejection',e=>fatalError(e.reason));
+
+async function startGame(){
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+ initialize(THREE);
+}
+document.getElementById('startButton').addEventListener('click',async()=>{
+ const button=document.getElementById('startButton');
+ button.disabled=true;
+ button.textContent='ЗАГРУЗКА ГОРОДА...';
+ try{
+  await startGame();
+  document.getElementById('start').style.display='none';
+ }catch(e){
+  fatalError(e);
+ }
+});
+
+function initialize(THREE){
+
+/* ==================================
+   СЦЕНА
+================================== */
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9ab8c9);
+scene.fog=new THREE.Fog(0x9ab8c9,90,260);
+
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,600);
+const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
-document.getElementById('game').appendChild(renderer.domElement);
+document.getElementById('game')?.remove();
+document.body.insertBefore(renderer.domElement,document.getElementById('ui'));
+renderer.domElement.style.position='fixed';
+renderer.domElement.style.inset='0';
+renderer.domElement.style.zIndex='0';
 
-scene.add(new THREE.HemisphereLight(0xdceeff,0x59604a,2.1));
-
-const sun=new THREE.DirectionalLight(0xffedcf,2.7);
-sun.position.set(-80,110,60);
+scene.add(new THREE.HemisphereLight(0xe4f2ff,0x59604b,2.1));
+const sun=new THREE.DirectionalLight(0xffedcf,2.5);
+sun.position.set(-60,100,60);
 sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-120;
-sun.shadow.camera.right=120;
-sun.shadow.camera.top=120;
-sun.shadow.camera.bottom=-120;
 scene.add(sun);
 
-const mat=(color,roughness=.85,metalness=0)=>
- new THREE.MeshStandardMaterial({color,roughness,metalness});
-
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const M={
- asphalt:mat(0x33383e),
- asphalt2:mat(0x42464a),
- sidewalk:mat(0xb9b8b0),
- curb:mat(0x777b7b),
- grass:mat(0x637b50),
- concrete:mat(0xb8b6ae),
- white:mat(0xf1eee6),
- yellow:mat(0xffd34d),
- dark:mat(0x252a30),
- glass:mat(0x7197a8,.22,.25),
- metal:mat(0x58636b,.35,.7),
- tree:mat(0x3f7144),
- leaf:mat(0x568b50),
- red:mat(0xc74438),
- blue:mat(0x477da4)
+ road:mat(0x343a40),line:mat(0xf4eee2),yellow:mat(0xffcf3c),
+ pavement:mat(0xb9b8b0),grass:mat(0x667c53),
+ dark:mat(0x242a30),glass:mat(0x83aebe,.2,.2),
+ metal:mat(0x68747b,.4,.7),wood:mat(0x936d4b),
+ white:mat(0xe9e9e3),green:mat(0x4c8051)
 };
 
-function addBox(parent,x,y,z,w,h,d,material,shadow=true){
- const o=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),material
- );
+function box(parent,x,y,z,w,h,d,material,shadow=true){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
  o.position.set(x,y,z);
  o.castShadow=shadow;
  o.receiveShadow=true;
  parent.add(o);
  return o;
 }
-
-function addCylinder(parent,x,y,z,r1,r2,h,material){
- const o=new THREE.Mesh(
-  new THREE.CylinderGeometry(r1,r2,h,12),material
- );
+function cylinder(parent,x,y,z,r,h,material){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),material);
  o.position.set(x,y,z);
  o.castShadow=true;
  parent.add(o);
  return o;
 }
 
-/* ==============================
-   ДОРОГИ И РАЗМЕТКА
-============================== */
+/* ==================================
+   ГОРОДСКАЯ СЕТЬ ДОРОГ
+================================== */
 
-const ground=addBox(scene,0,-.35,0,350,.4,350,M.grass,false);
+box(scene,0,-.4,0,350,.5,350,M.grass,false);
 
 function road(x,z,w,d){
- addBox(scene,x,0,z,w,.16,d,M.asphalt,false);
- const horizontal=w>d;
-
- if(horizontal){
-  for(let a=x-w/2+5;a<x+w/2-3;a+=8){
-   addBox(scene,a,.095,z,4,.025,.13,M.yellow,false);
-  }
-  for(const side of [-1,1]){
-   addBox(scene,x,.09,z+side*(d/2-1),w,.025,.12,M.white,false);
-  }
+ box(scene,x,0,z,w,.16,d,M.road,false);
+ if(w>d){
+  for(let a=x-w/2+5;a<x+w/2;a+=8)
+   box(scene,a,.095,z,4,.02,.14,M.line,false);
  }else{
-  for(let a=z-d/2+5;a<z+d/2-3;a+=8){
-   addBox(scene,x,.095,a,.13,.025,4,M.yellow,false);
-  }
-  for(const side of [-1,1]){
-   addBox(scene,x+side*(w/2-1),.09,z,.12,.025,d,M.white,false);
-  }
+  for(let a=z-d/2+5;a<z+d/2;a+=8)
+   box(scene,x,.095,a,.14,.02,4,M.line,false);
  }
 }
-
 road(0,0,320,18);
 road(0,0,18,320);
 road(-90,0,18,320);
@@ -385,583 +217,523 @@ road(90,0,18,320);
 road(0,-90,320,18);
 road(0,90,320,18);
 
-/* Тротуары и бордюры */
-
-for(const x of [-101,-79,-11,11,79,101]){
- addBox(scene,x,.04,0,3,.18,320,M.side,false);
-}
-for(const z of [-101,-79,-11,11,79,101]){
- addBox(scene,0,.04,z,320,.18,3,M.side,false);
-}
-
-/* Пешеходные переходы */
+for(const x of [-101,-79,-11,11,79,101])
+ box(scene,x,.05,0,3,.2,320,M.pavement,false);
+for(const z of [-101,-79,-11,11,79,101])
+ box(scene,0,.05,z,320,.2,3,M.pavement,false);
 
 function zebra(x,z,vertical=false){
- for(let i=-5;i<=5;i++){
-  addBox(
-   scene,
-   x+(vertical?0:i*1.35),
-   .115,
-   z+(vertical?i*1.35:0),
-   vertical?2.7:.85,
-   .025,
-   vertical?.85:2.7,
-   M.white,false
-  );
+ for(let i=-5;i<=5;i++)
+ box(scene,x+(vertical?0:i*1.25),.12,z+(vertical?i*1.25:0),
+ vertical?2.5:.75,.025,vertical?.75:2.5,M.line,false);
+}
+for(const x of [-90,0,90])for(const z of [-90,0,90]){
+ zebra(x+11,z);zebra(x-11,z);
+ zebra(x,z+11,true);zebra(x,z-11,true);
+}
+
+/* ==================================
+   ФОНАРИ, ДЕРЕВЬЯ, ГОРОД
+================================== */
+
+function tree(x,z){
+ const g=new THREE.Group();
+ g.position.set(x,0,z);scene.add(g);
+ cylinder(g,0,1.3,0,.22,2.6,mat(0x705038));
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1.7,10,9),M.green);
+ crown.position.y=3.1;g.add(crown);
+}
+for(let i=0;i<100;i++){
+ const x=(Math.random()-.5)*290,z=(Math.random()-.5)*290;
+ if(Math.abs(x%90)<15||Math.abs(z%90)<15)continue;
+ tree(x,z);
+}
+for(let x=-140;x<=140;x+=28){
+ for(const z of [-14,14]){
+  cylinder(scene,x,2.6,z,.09,5.2,M.dark);
+  box(scene,x+.6,5.3,z,1.4,.15,.4,M.metal);
  }
 }
-for(const x of [-90,0,90]){
- for(const z of [-90,0,90]){
-  zebra(x+11,z,false);
-  zebra(x-11,z,false);
-  zebra(x,z+11,true);
-  zebra(x,z-11,true);
- }
-}
 
-/* Люки, решётки и дорожные заплатки */
+/* ==================================
+   МАГАЗИНЫ И ИХ ИНТЕРЬЕРЫ
+================================== */
 
-for(let i=0;i<55;i++){
- const x=(Math.random()-.5)*190;
- const z=(Math.random()-.5)*190;
- if(Math.abs(x%90)<12||Math.abs(z%90)<12)continue;
- const cover=addCylinder(scene,x,.09,z,.65,.65,.035,M.metal);
- cover.rotation.x=Math.PI/2;
-}
-
-for(let i=0;i<80;i++){
- const x=(Math.random()-.5)*250;
- const z=(Math.random()-.5)*250;
- if(Math.abs(x)<12||Math.abs(z)<12)continue;
- addBox(scene,x,.087,z,1+Math.random()*3,.015,.1,M.asphalt2,false);
-}
-
-/* ==============================
-   ГОРОДСКИЕ ЗДАНИЯ
-============================== */
-
-const buildings=[];
-const storefronts=[];
-
-const shopData=[
- {name:'ПЯТЁРОЧКА',x:-34,z:-32,color:0xb8b2a1,type:'grocery'},
- {name:'ПЕРЕКРЁСТОК',x:34,z:-32,color:0xd3cfc2,type:'grocery'},
- {name:'OZON',x:-34,z:34,color:0x9cb8c9,type:'parcel'},
- {name:'WILDBERRIES',x:34,z:34,color:0xc2a5b8,type:'parcel'},
- {name:'BURGER KING',x:-125,z:-30,color:0xb58d78,type:'food'},
- {name:'КАФЕ',x:125,z:30,color:0xb8a68e,type:'food'},
- {name:'ТОРГОВЫЙ ЦЕНТР',x:125,z:-125,color:0xb3b9c0,type:'mall'}
+const stores=[
+ {name:'Пятёрочка',x:-34,z:-32,type:'grocery',color:0x238a4b},
+ {name:'Перекрёсток',x:34,z:-32,type:'grocery',color:0xb32c31},
+ {name:'Ozon',x:-34,z:34,type:'parcel',color:0x2765b7},
+ {name:'Wildberries',x:34,z:34,type:'parcel',color:0x843d9c},
+ {name:'Burger King',x:-125,z:-30,type:'food',color:0xb83329},
+ {name:'Кафе',x:125,z:30,type:'food',color:0x8c633d},
+ {name:'Большой ТЦ',x:125,z:-125,type:'mall',color:0x506b83}
 ];
 
-function createBuilding(x,z,w,d,h,color,type='house',name=''){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- scene.add(g);
+const storeObjects=[];
+const storeEntrances=[];
 
- const body=addBox(g,0,h/2,0,w,h,d,mat(color));
- addBox(g,0,h+.25,0,w+.8,.5,d+.8,M.dark);
+function createInterior(store,index){
+ const root=new THREE.Group();
+ scene.add(root);
 
- // Фасадные окна
- const rows=Math.floor((h-2)/3.2);
- const cols=Math.floor((w-2)/3.2);
+ // Каждый интерьер размещён в отдельной игровой зоне.
+ // Координаты не пересекаются с городом.
+ const baseX=500+index*75;
+ const baseZ=0;
+ root.position.set(baseX,0,baseZ);
+ root.visible=false;
 
- for(let row=0;row<rows;row++){
-  for(let col=0;col<cols;col++){
-   const wx=-w/2+1.5+col*3.2;
-   const wy=2.3+row*3.2;
-   addBox(g,wx,wy,-d/2-.055,1.7,1.8,.1,M.glass,false);
-   addBox(g,wx,wy,-d/2-.12,.08,1.9,.1,M.metal,false);
-   addBox(g,wx,wy,-d/2-.12,1.8,.08,.1,M.metal,false);
-  }
- }
+ const width=26,depth=22,height=7;
 
- // Цоколь и вход
- addBox(g,0,.6,-d/2-.15,w,.5,.3,M.dark);
- addBox(g,0,1.2,-d/2-.3,2.1,2.4,.15,M.glass);
+ // Пол
+ box(root,0,-.15,0,width,.3,depth,mat(0xb8b8b2));
 
- // Вывеска
- if(type!=='house'){
-  addBox(g,0,h*.48,-d/2-.22,w*.8,.85,.25,M.dark);
-  const sign=addBox(g,0,h*.48+.15,-d/2-.38,w*.75,.58,.08,
-   mat(type==='parcel'?0x7d36b1:type==='food'?0xb8392f:0x238b51)
+ // Стены и потолок
+ box(root,0,height/2,-depth/2,width,height,.35,mat(0xe2dfd5));
+ box(root,-width/2,height/2,0,.35,height,depth,mat(0xe2dfd5));
+ box(root,width/2,height/2,0,.35,height,depth,mat(0xe2dfd5));
+ box(root,0,height,0,width,.2,depth,mat(0xd6d6d1));
+
+ // Освещение
+ const light=new THREE.PointLight(0xffefcf,40,45);
+ light.position.set(0,5,0);
+ root.add(light);
+ for(let x=-9;x<=9;x+=6){
+  const lamp= new THREE.Mesh(
+   new THREE.BoxGeometry(2,.12,.6),
+   new THREE.MeshBasicMaterial({color:0xfff1cc})
   );
-  storefronts.push({
-   mesh:sign,x,z,name,type,
-   entrance:new THREE.Vector3(x,z-d/2-3)
-  });
+  lamp.position.set(x,6.8,0);
+  root.add(lamp);
  }
- // Балконы
- if(type==='house'){
-  for(let row=0;row<Math.min(rows,5);row++){
-   for(let col=0;col<Math.min(cols,4);col++){
-    const bx=-w/2+2+col*3.2;
-    const by=3+row*3.2;
-    addBox(g,bx,by,-d/2-.65,2.1,.12,.9,M.concrete);
-    addBox(g,bx,by+.55,-d/2-1.05,2,.9,.07,M.metal,false);
+
+ // Входная дверь
+ box(root,0,1.5,-depth/2+.3,3,3,.15,M.glass);
+
+ // Стеллажи, полки и оборудование
+ function shelf(x,z,w=2.2){
+  box(root,x,1.5,z,w,3,.75,M.wood);
+  for(let y=.6;y<3;y+=.8){
+   box(root,x,y,z-.42,w,.09,.9,M.metal);
+   for(let j=0;j<Math.floor(w*2);j++){
+    const colors=[0xd64c3c,0x4a9b70,0xd4a23d,0x467ab1,0x9a6caf];
+    box(root,x-w/2+.25+j*.45,y+.23,z-.5,.25,.4,.3,
+     mat(colors[(j+Math.floor(y))%colors.length]),false);
    }
   }
  }
 
- buildings.push({x,z,w,d,h,type,name});
- return g;
-}
-
-// Кварталы
-for(let bx=-150;bx<=150;bx+=90){
- for(let bz=-150;bz<=150;bz+=90){
-  if(Math.abs(bx)<60&&Math.abs(bz)<60)continue;
-  const w=24+Math.random()*12;
-  const d=23+Math.random()*12;
-  const h=12+Math.random()*35;
-  const colors=[0xc4b8a7,0xaab8c2,0xb7aa9c,0x9caaa8,0xc8c2b5];
-  createBuilding(bx,bz,w,d,h,colors[Math.floor(Math.random()*colors.length)]);
+ if(store.type==='grocery'){
+  // Торговые проходы
+  for(const x of [-8,-3,3,8])shelf(x,1,2.2);
+  // Холодильники
+  for(const x of [-8,-4,0,4,8]){
+   box(root,x,1.7,8,2,3.4,.8,mat(0x8dabb6,.3));
+   box(root,x,1.7,7.55,1.7,2.8,.08,M.glass);
+   box(root,x,3.3,7.45,1.8,.1,.1,M.metal);
+  }
+  // Кассы
+  for(const x of [-5,0,5]){
+   box(root,x,1,-8,3,1.8,1.5,mat(0x555f60));
+   box(root,x,2,-8,1.2,.15,.7,M.dark);
+  }
+  // Корзины
+  for(let i=0;i<5;i++){
+   box(root,-10+i*5,.35,-5,.9,.7,.8,mat(0x70858a));
+  }
+ }else if(store.type==='parcel'){
+  // ПВЗ: полки с посылками
+  for(const x of [-9,-5,0,5,9]){
+   shelf(x,1.5,2);
+   shelf(x,7,2);
+  }
+  // Стойка выдачи
+  box(root,0,1.1,-8,13,2,1.6,mat(0x393e48));
+  box(root,0,2.2,-8,8,.15,1,M.metal);
+  // Зона примерки
+  for(const x of [-9,9]){
+   box(root,x,1.5,-6,2.5,3,.15,mat(0x777e84));
+  }
+  // Посылки
+  for(let i=0;i<15;i++){
+   const x=-9+(i%5)*4.5;
+   const z=-2+Math.floor(i/5)*3;
+   box(root,x,.6,z,1.1,1.1,1,mat(0xc69b69));
+  }
+ }else if(store.type==='food'){
+  // Кухня
+  box(root,-8,1.5,7,7,3,.5,M.metal);
+  for(let i=0;i<3;i++){
+   box(root,-9+i*2.5,3,7,2,.15,.6,mat(0x9d3030));
+  }
+  // Кассовая стойка
+  box(root,0,1.3,-8,12,2.5,2,mat(0x513a32));
+  box(root,0,2.7,-8,4,.15,.6,M.dark);
+  // Столы и стулья
+  for(const x of [-8,0,8]){
+   for(const z of [-2,4]){
+    box(root,x,1,z,3,.2,2,mat(0x865b3c));
+    for(const dx of [-1,1])for(const dz of [-.6,.6])
+     cylinder(root,x+dx, .5,z+dz,.12,1,mat(0x30363c));
+   }
+  }
+ }else if(store.type==='mall'){
+  // Большой торговый центр
+  for(const x of [-9,-3,3,9]){
+   box(root,x,2,0,3,4,10,mat(0x687a8b));
+   box(root,x,2,-5.1,2.6,2.8,.08,M.glass);
+  }
+  // Эскалаторы
+  for(const x of [-5,5]){
+   const escalator=box(root,x,.9,6,3,.4,8,mat(0x383e45));
+   escalator.rotation.x=-.12;
+   for(let i=0;i<10;i++)
+    box(root,x,.7+i*.06,3+i*.65,2.5,.12,.45,M.metal);
+  }
+  // Фуд-корт
+  for(const x of [-8,0,8]){
+   box(root,x,1.1,-8,3,.2,3,mat(0x8c6346));
+   for(const dx of [-1,1])
+    cylinder(root,x+dx,.5,-8,.15,1,mat(0x343a40));
+  }
  }
+
+ return {
+  root,
+  exit:new THREE.Vector3(baseX,0,depth/2-2),
+  work:new THREE.Vector3(baseX,0,-depth/2+5),
+  store
+ };
 }
 
-for(const s of shopData){
- createBuilding(s.x,s.z,24,20,
-  s.type==='mall'?24:13,s.color,s.type,s.name);
-}
-
-/* ==============================
-   ДЕРЕВЬЯ И ГОРОДСКИЕ ОБЪЕКТЫ
-============================== */
-
-function tree(x,z){
+function createStoreBuilding(s,index){
  const g=new THREE.Group();
- g.position.set(x,0,z);
  scene.add(g);
- addCylinder(g,0,1.3,0,.23,.3,2.6,mat(0x68472f));
- const crown=new THREE.Mesh(
-  new THREE.SphereGeometry(1.7,10,9),
-  M.tree
- );
- crown.position.y=3.1;
- crown.scale.set(1,1.2,1);
- crown.castShadow=true;
- g.add(crown);
- const crown2=new THREE.Mesh(
-  new THREE.SphereGeometry(1.1,9,8),M.leaf
- );
- crown2.position.set(.6,3.8,.2);
- g.add(crown2);
-}
-for(let i=0;i<95;i++){
- const x=(Math.random()-.5)*280;
- const z=(Math.random()-.5)*280;
- if(Math.abs(x%90)<15||Math.abs(z%90)<15)continue;
- tree(x,z);
-}
+ g.position.set(s.x,0,s.z);
 
-// Фонари
-function lamp(x,z){
- addCylinder(scene,x,2.8,z,.09,.13,5.6,M.dark);
- addBox(scene,x+.6,5.5,z,1.4,.15,.4,M.metal);
- const bulb=new THREE.Mesh(
-  new THREE.SphereGeometry(.15,8,8),
-  new THREE.MeshBasicMaterial({color:0xffe6a3})
- );
- bulb.position.set(x+.6,5.35,z);
- scene.add(bulb);
-}
-for(let x=-140;x<=140;x+=28){
- for(const z of [-14,14])lamp(x,z);
-}
-for(let z=-140;z<=140;z+=28){
- for(const x of [-14,14])lamp(x,z);
-}
+ const isMall=s.type==='mall';
+ const w=isMall?32:22;
+ const d=isMall?28:20;
+ const h=isMall?18:12;
 
-/* ==============================
-   СВЕТОФОРЫ
-============================== */
+ box(g,0,h/2,0,w,h,d,mat(isMall?0xaebbc4:0xc2b7a7));
+ box(g,0,h+.2,0,w+.5,.4,d+.5,M.dark);
 
-const trafficLights=[];
-function trafficLight(x,z){
- const g=new THREE.Group();
- g.position.set(x,0,z);
- scene.add(g);
- addCylinder(g,0,2,0,.09,.11,4,M.dark);
- addBox(g,0,4.2,0,.65,1.7,.45,M.dark);
- const bulbs=[];
- [0xff3333,0xffd33e,0x36d66a].forEach((c,i)=>{
-  const b=new THREE.Mesh(
-   new THREE.SphereGeometry(.16,12,10),
-   new THREE.MeshBasicMaterial({color:c})
-  );
-  b.position.set(0,4.75-i*.5,.25);
-  g.add(b);
-  bulbs.push(b);
+ // Большие фасадные окна
+ for(let x=-w/2+2;x<w/2;x+=4){
+  box(g,x,3,-d/2-.08,3,4,.12,M.glass);
+ }
+ // Витрина
+ box(g,0,2.5,-d/2-.15,6,4,.2,M.glass);
+ // Вывеска
+ box(g,0,h*.65,-d/2-.2,w*.8,1,.25,mat(s.color));
+ // Дверь
+ box(g,0,1.5,-d/2-.25,2.3,3,.15,M.glass);
+
+ const interior=createInterior(s,index);
+ storeObjects.push({data:s,interior});
+ storeEntrances.push({
+  store:s,
+  position:new THREE.Vector3(s.x,0,s.z-d/2-3),
+  interior
  });
- trafficLights.push(bulbs);
 }
-for(const x of [-10,10])for(const z of [-10,10])trafficLight(x,z);
 
-/* ==============================
+stores.forEach(createStoreBuilding);
+
+/* ==================================
+   ДОМА И ПОДЪЕЗДЫ
+================================== */
+
+function house(x,z,w,d,h){
+ const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+ box(g,0,h/2,0,w,h,d,mat(0xb8b9b5));
+ box(g,0,h+.2,0,w+.5,.4,d+.5,M.dark);
+ for(let y=2;y<h-1;y+=3){
+  for(let xx=-w/2+2;xx<w/2-1;xx+=3){
+   box(g,xx,y,-d/2-.1,1.5,1.7,.1,M.glass);
+  }
+ }
+ box(g,0,1.5,-d/2-.2,2.5,3,.2,M.glass);
+}
+house(-125,125,24,20,28);
+house(125,125,25,20,32);
+house(-125,-125,25,20,30);
+house(0,-125,27,22,25);
+house(0,125,30,22,30);
+
+/* ==================================
    ИГРОК
-============================== */
+================================== */
 
 const player=new THREE.Group();
 scene.add(player);
-
-const playerBody=addCylinder(player,0,1,0,.35,.4,1.3,mat(0x283e57));
-const head=new THREE.Mesh(
- new THREE.SphereGeometry(.27,16,12),mat(0xe4b28c)
+const body=new THREE.Mesh(
+ new THREE.CapsuleGeometry(.4,.8,4,8),mat(0x304c67)
 );
-head.position.y=1.85;
-player.add(head);
+body.position.y=1.1;
+body.castShadow=true;
+player.add(body);
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.26,16,12),mat(0xe1b18c)
+);
+head.position.y=1.85;player.add(head);
+const bag=box(player,0,1.25,-.45,.75,.75,.4,mat(0xffcb35));
+player.position.set(0,0,23);
 
-// Курьерская сумка
-const courierBag=addBox(player,0,1.25,-.42,.8,.8,.4,mat(0xffc72d));
-addBox(player,0,1.27,-.64,.45,.4,.03,M.dark,false);
+/* ==================================
+   ВЕЛОСИПЕД
+================================== */
 
-player.position.set(0,0,22);
-
-/* ==============================
-   ЭЛЕКТРОВЕЛОСИПЕД
-============================== */
-
-const bicycle=new THREE.Group();
-scene.add(bicycle);
-bicycle.visible=false;
-
-const wheels=[];
+const bike=new THREE.Group();scene.add(bike);bike.visible=false;
 for(const z of [-.8,.8]){
  const wheel=new THREE.Mesh(
-  new THREE.TorusGeometry(.48,.065,10,24),M.dark
+  new THREE.TorusGeometry(.48,.06,8,20),M.dark
  );
  wheel.rotation.y=Math.PI/2;
  wheel.position.set(0,.5,z);
- bicycle.add(wheel);
- wheels.push(wheel);
+ bike.add(wheel);
 }
-const frame=mat(0x267ca8,.4,.5);
-
-function bikeRod(a,b,r=.045){
+const bikeFrame=mat(0x2479a9,.4,.5);
+function rod(a,b){
  const v=new THREE.Vector3().subVectors(b,a);
- const m=new THREE.Mesh(
-  new THREE.CylinderGeometry(r,r,v.length(),8),frame
- );
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,v.length(),8),bikeFrame);
  m.position.copy(a).add(b).multiplyScalar(.5);
- m.quaternion.setFromUnitVectors(
-  new THREE.Vector3(0,1,0),v.normalize()
- );
- bicycle.add(m);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());
+ bike.add(m);
 }
 const A=new THREE.Vector3(0,.5,-.8);
 const B=new THREE.Vector3(0,.5,.8);
-const C=new THREE.Vector3(0,1.05,0);
-bikeRod(A,B);bikeRod(A,C);bikeRod(C,B);
-bikeRod(C,new THREE.Vector3(0,1.1,1));
-addBox(bicycle,0,1.2,-.8,1,.65,.55,mat(0xffc72d));
+const C=new THREE.Vector3(0,1,0);
+rod(A,B);rod(A,C);rod(C,B);
+box(bike,0,1.3,-.8,1,.7,.5,mat(0xffcb35));
 
-// Багажник
-addBox(bicycle,0,1,-1,.55,.12,.7,M.metal);
-
-/* ==============================
-   МАШИНЫ И ДОРОЖНОЕ ДВИЖЕНИЕ
-============================== */
+/* ==================================
+   АВТОМОБИЛИ
+================================== */
 
 const cars=[];
 function createCar(color){
  const g=new THREE.Group();
- const body=addBox(g,0,.75,0,2.05,.85,4,mat(color));
- addBox(g,0,1.35,-.1,1.7,.65,2.2,M.glass);
- for(const x of [-1,1]){
-  for(const z of [-1.25,1.25]){
-   const w=new THREE.Mesh(
-    new THREE.CylinderGeometry(.31,.31,.2,12),M.dark
-   );
-   w.rotation.z=Math.PI/2;
-   w.position.set(x,.35,z);
-   g.add(w);
-  }
+ box(g,0,.7,0,2,.8,4,mat(color));
+ box(g,0,1.3,0,1.6,.6,2.2,M.glass);
+ for(const x of [-1,1])for(const z of [-1.3,1.3]){
+  const wheel=new THREE.Mesh(
+   new THREE.CylinderGeometry(.3,.3,.2,12),M.dark
+  );
+  wheel.rotation.z=Math.PI/2;
+  wheel.position.set(x,.35,z);g.add(wheel);
  }
- scene.add(g);
- return g;
+ scene.add(g);return g;
 }
-for(let i=0;i<14;i++){
- const car=createCar([0xc74738,0xe3e4df,0x34506c,0x868c92,0x23282d][i%5]);
+for(let i=0;i<12;i++){
  cars.push({
-  obj:car,
+  obj:createCar([0xc74738,0xe6e5df,0x435b78,0x6a8b76][i%4]),
+  z:-140+i*24,
   lane:i%2?4:-4,
-  z:-145+i*21,
-  direction:i%2?1:-1,
-  axis:i%3===0?'x':'z',
-  speed:5+Math.random()*5
+  dir:i%2?1:-1,
+  speed:5+Math.random()*4
  });
 }
 
-/* ==============================
-   ПРОХОЖИЕ
-============================== */
+/* ==================================
+   ПЕШЕХОДЫ
+================================== */
 
-const pedestrians=[];
-const skinColors=[0xd5a17e,0x95684c,0xe2b995];
-const clothes=[0x526d85,0x765d77,0x496b4f,0x8c634f,0x343e49];
-
-function createPedestrian(x,z){
+const people=[];
+for(let i=0;i<35;i++){
  const g=new THREE.Group();
- const torso=addCylinder(
-  g,0,.85,0,.24,.28,1.05,
-  mat(clothes[Math.floor(Math.random()*clothes.length)])
+ const torso=new THREE.Mesh(
+  new THREE.CapsuleGeometry(.24,.6,3,8),
+  mat([0x52718b,0x825c6e,0x596f50,0x88715c][i%4])
  );
- const h=new THREE.Mesh(
-  new THREE.SphereGeometry(.2,12,10),
-  mat(skinColors[Math.floor(Math.random()*3)])
- );
- h.position.y=1.55;
- g.add(h);
+ torso.position.y=.85;g.add(torso);
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.19,10,8),mat(0xd5a27f));
+ h.position.y=1.5;g.add(h);
+ g.position.set((Math.random()-.5)*270,0,(Math.random()-.5)*270);
  scene.add(g);
- g.position.set(x,0,z);
- pedestrians.push({
-  obj:g,
-  angle:Math.random()*Math.PI*2,
-  speed:.7+Math.random()*1.1,
-  timer:Math.random()*5
- });
-}
-for(let i=0;i<55;i++){
- let x=(Math.random()-.5)*280;
- let z=(Math.random()-.5)*280;
- if(Math.abs(x%90)<14)x+=Math.sign(x||1)*14;
- if(Math.abs(z%90)<14)z+=Math.sign(z||1)*14;
- createPedestrian(x,z);
+ people.push({obj:g,angle:Math.random()*6.28,speed:.7+Math.random()*.7});
 }
 
-/* ==============================
-   ЗАКАЗЫ
-============================== */
+/* ==================================
+   ИГРОВАЯ ЛОГИКА
+================================== */
 
-let money=0;
-let completed=0;
-let rating=4.8;
-let order=null;
-let orderStage='none';
+let balance=0,orders=0,rating=4.8;
 let mode='walk';
-let battery=100;
-let gameTime=9*60;
+let order=null;
+let stage='none';
+let currentInterior=null;
+let inInterior=false;
+let yaw=0,pitch=.15;
+let velocity=0;
 
-const destinations=[
- {x:130,z:-130,name:'ЖК Центральный',flat:42},
- {x:-130,z:130,name:'Жилой комплекс Северный',flat:17},
- {x:130,z:130,name:'Дом на Центральной',flat:86},
- {x:-130,z:-130,name:'ЖК Городской',flat:23},
- {x:0,z:-130,name:'Жилой дом',flat:51}
-];
-
-function showNotification(text){
- const el=document.getElementById('notification');
- el.textContent=text;
- el.classList.add('show');
- setTimeout(()=>el.classList.remove('show'),2500);
-}
+const keys={};
 
 function updateUI(){
- document.getElementById('money').textContent=money+' ₽';
+ document.getElementById('money').textContent=balance+' ₽';
+ document.getElementById('orders').textContent=orders;
  document.getElementById('rating').textContent=rating.toFixed(1)+' ★';
- document.getElementById('orders').textContent=completed;
- document.getElementById('transport').textContent=
-  mode==='bike'?'Электровелосипед':'Пешком';
- document.getElementById('battery').textContent=Math.floor(battery)+'%';
 
- const title=document.getElementById('orderTitle');
- const text=document.getElementById('orderText');
- const progress=document.getElementById('progressBar');
-
+ const m=document.getElementById('mission');
  if(!order){
-  title.textContent='Ожидание заказов';
-  text.textContent='Найди магазин или ресторан и подойди к его входу. Нажми E, чтобы получить заказ.';
-  progress.style.width='0%';
- }else if(orderStage==='pickup'){
-  title.textContent='📦 Забрать заказ';
-  text.textContent=`Зайди в ${order.shop.name} и получи пакет.`;
-  progress.style.width='20%';
- }else if(orderStage==='delivery'){
-  title.textContent='🚴 Доставка клиенту';
-  text.textContent=`Адрес: ${order.destination.name}. Квартира ${order.destination.flat}.`;
-  progress.style.width='65%';
- }else if(orderStage==='entrance'){
-  title.textContent='🏢 Подъезд';
-  text.textContent=`Поднимись на ${order.floor} этаж. Выбери лифт или лестницу.`;
-  progress.style.width='80%';
- }else if(orderStage==='door'){
-  title.textContent='🚪 Передать заказ';
-  text.textContent=`Квартира ${order.destination.flat}. Клиент ожидает заказ.`;
-  progress.style.width='95%';
+  m.innerHTML='<b>ТВОЯ СМЕНА</b><br>Подойди к магазину, кафе или ПВЗ. Нажми E, чтобы войти и получить заказ.';
+ }else if(stage==='pickup'){
+  m.innerHTML=`<b>📦 ЗАБРАТЬ ЗАКАЗ</b><br>${order.store.name}<br>Зайди внутрь и подойди к стойке выдачи.`;
+ }else if(stage==='delivery'){
+  m.innerHTML=`<b>🚴 ДОСТАВКА</b><br>Адрес: ${order.address}<br>Квартира ${order.flat}, этаж ${order.floor}.`;
+ }else if(stage==='door'){
+  m.innerHTML='<b>🚪 КЛИЕНТ</b><br>Ты у квартиры. Передай заказ клиенту.';
  }
 }
 
-function openModal(title,text,buttons){
+function notify(t){
+ const el=document.getElementById('message');
+ el.textContent=t;el.style.display='block';
+ setTimeout(()=>el.style.display='none',2300);
+}
+
+function modal(title,text,buttons){
  document.getElementById('modalTitle').textContent=title;
  document.getElementById('modalText').textContent=text;
- const el=document.getElementById('modalButtons');
- el.innerHTML='';
+ const area=document.getElementById('modalButtons');
+ area.innerHTML='';
  for(const b of buttons){
   const btn=document.createElement('button');
   btn.textContent=b.label;
-  if(b.secondary)btn.className='secondary';
+  if(b.alt)btn.className='alt';
   btn.onclick=()=>{
-   closeModal();
+   document.getElementById('modal').style.display='none';
    b.action();
   };
-  el.appendChild(btn);
+  area.appendChild(btn);
  }
  document.getElementById('modal').style.display='flex';
 }
-function closeModal(){
- document.getElementById('modal').style.display='none';
+
+function enterStore(info){
+ currentInterior=info;
+ inInterior=true;
+ const target=info.interior;
+ player.position.copy(target.work);
+ player.position.y=0;
+ yaw=0;
+ notify('Ты вошёл: '+info.store.name);
+ updateUI();
 }
 
-function getNearestShop(){
- let best=null,dist=Infinity;
- for(const s of storefronts){
-  const d=player.position.distanceTo(s.entrance);
-  if(d<dist){dist=d;best=s}
- }
- return dist<8?best:null;
+function exitStore(){
+ if(!currentInterior)return;
+ player.position.copy(currentInterior.interior.exit);
+ player.position.x=currentInterior.store.x;
+ player.position.z=currentInterior.store.z+13;
+ inInterior=false;
+ currentInterior=null;
+ notify('Ты вышел на улицу');
+ updateUI();
 }
-
-const destinationMarker=new THREE.Mesh(
- new THREE.CylinderGeometry(1,1,.15,24),
- new THREE.MeshBasicMaterial({color:0x39e878})
-);
-destinationMarker.position.y=.2;
-destinationMarker.visible=false;
-scene.add(destinationMarker);
 
 function interact(){
  if(document.getElementById('modal').style.display==='flex')return;
 
- if(!order){
-  const shop=getNearestShop();
-  if(!shop){
-   showNotification('Подойди ближе ко входу магазина');
-   return;
-  }
-  const payout=shop.type==='parcel'?350:
-   shop.type==='food'?290:270;
-
-  const destination=destinations[
-   Math.floor(Math.random()*destinations.length)
-  ];
-
-  order={
-   shop,
-   payout,
-   destination,
-   floor:2+Math.floor(Math.random()*12),
-   tipChance:.35
-  };
-  orderStage='pickup';
-
-  openModal(
-   'НОВЫЙ ЗАКАЗ',
-   `Откуда: ${shop.name}. Оплата ${payout} ₽. Получатель: ${destination.name}, квартира ${destination.flat}. Возможны чаевые.`,
-   [
-    {label:'ПРИНЯТЬ',action:()=>{
-     orderStage='pickup';
+ if(inInterior){
+  if(!order){
+   modal('ВЫБОР ЗАКАЗА',
+    'Ты находишься в '+currentInterior.store.name+'. Получить заказ?',
+    [
+     {label:'ВЗЯТЬ ЗАКАЗ',action:()=>{
+      order={
+       store:currentInterior.store,
+       address:'Центральная улица, дом 18',
+       flat:Math.floor(Math.random()*80)+1,
+       floor:2+Math.floor(Math.random()*12),
+       payout:currentInterior.store.type==='parcel'?350:
+       currentInterior.store.type==='food'?290:270
+      };
+      stage='pickup';updateUI();
+      notify('Подойди к стойке выдачи.');
+     }},
+     {label:'ПОКА НЕ НАДО',alt:true,action:()=>{}}
+    ]);
+  }else if(stage==='pickup'){
+   modal('ЗАКАЗ ВЫДАН',
+    'Сотрудник передал тебе пакет. Упакованный заказ помещён в сумку.',
+    [{label:'ЗАБРАТЬ',action:()=>{
+     stage='delivery';
+     exitStore();
      updateUI();
-     showNotification('Заказ принят! Забери посылку.');
-    }},
-    {label:'ОТКАЗАТЬСЯ',secondary:true,action:()=>{
-     order=null;
-     orderStage='none';
-     updateUI();
-    }}
-   ]
-  );
+     notify('Теперь доставь заказ клиенту.');
+    }}]);
+  }else{
+   modal('ПОСЕЩЕНИЕ МАГАЗИНА','Здесь можно осмотреться и воспользоваться торговым залом.',
+    [{label:'ВЫЙТИ',action:exitStore}]);
+  }
   return;
  }
 
- if(orderStage==='pickup'){
-  const d=player.position.distanceTo(order.shop.entrance);
-  if(d>10){
-   showNotification('Подойди ко входу пункта выдачи');
+ if(order&&stage==='delivery'){
+  const d=Math.hypot(player.position.x,player.position.z);
+  if(d>240){
+   notify('Следуй к адресу клиента!');
    return;
   }
-  openModal(
-   'ЗАКАЗ ПОЛУЧЕН',
-   'Сотрудник передал тебе пакет. Заказ помещён в курьерскую сумку. Теперь доставь его клиенту.',
-   [{label:'НАЧАТЬ ДОСТАВКУ',action:()=>{
-    orderStage='delivery';
-    destinationMarker.position.set(
-     order.destination.x,.2,order.destination.z
-    );
-    destinationMarker.visible=true;
-    updateUI();
-   }}]
-  );
-  return;
- }
-
- if(orderStage==='delivery'){
-  const d=Math.hypot(
-   player.position.x-order.destination.x,
-   player.position.z-order.destination.z
-  );
-  if(d>12){
-   showNotification('Ты ещё не приехал по адресу!');
-   return;
-  }
-  openModal(
-   'ПОДЪЕЗД',
-   'Ты прибыл к дому. Как поднимешься на этаж '+order.floor+'?',
+  modal('ПОДЪЕЗД','Ты приехал к дому. Как поднимешься на этаж '+order.floor+'?',
    [
-    {label:'🛗 ЛИФТ',action:()=>enterBuilding('Лифт')},
-    {label:'ЛЕСТНИЦА',secondary:true,action:()=>enterBuilding('Лестница')}
-   ]
-  );
+    {label:'🛗 ЛИФТ',action:()=>deliverDoor('Лифт')},
+    {label:'ЛЕСТНИЦА',alt:true,action:()=>deliverDoor('Лестница')}
+   ]);
   return;
  }
 
- if(orderStage==='door'){
-  finishDelivery();
+ if(order&&stage==='door'){
+  finishOrder();return;
  }
-}
 
-function enterBuilding(method){
- orderStage='door';
- updateUI();
- showNotification(method+': ты на нужном этаже');
- openModal(
-  'КВАРТИРА '+order.destination.flat,
-  'Клиент открыл дверь. Передай ему заказ.',
-  [{
-   label:'ПЕРЕДАТЬ ЗАКАЗ',
-   action:finishDelivery
-  }]
- );
-}
-
-function finishDelivery(){
- const tip=Math.random()<order.tipChance?
-  [50,70,100,150,200][Math.floor(Math.random()*5)]:0;
-
- money+=order.payout+tip;
- completed++;
- if(Math.random()<.25)rating=Math.min(5,rating+.1);
-
- order=null;
- orderStage='none';
- destinationMarker.visible=false;
- updateUI();
-
- if(tip){
-  showNotification('Доставка выполнена! Чаевые: '+tip+' ₽');
+ let nearest=null,dist=Infinity;
+ for(const s of storeEntrances){
+  const d=player.position.distanceTo(s.position);
+  if(d<dist){dist=d;nearest=s}
+ }
+ if(nearest&&dist<12){
+  enterStore(nearest);
  }else{
-  showNotification('Заказ выполнен. Клиент забрал посылку.');
+  notify('Подойди ближе ко входу магазина или ПВЗ.');
  }
 }
 
-/* ==============================
-   УПРАВЛЕНИЕ
-============================== */
+function deliverDoor(method){
+ stage='door';
+ updateUI();
+ modal('КВАРТИРА '+order.flat,
+  method==='Лифт'?'Лифт приехал. Ты поднялся на нужный этаж. Клиент открыл дверь.':'Ты поднялся по лестнице. Клиент открыл дверь.',
+  [{label:'ПЕРЕДАТЬ ЗАКАЗ',action:finishOrder}]);
+}
 
-const keys={};
-let yaw=0;
-let pitch=.18;
-let pointerLocked=false;
-let velocity=0;
+function finishOrder(){
+ const tip=Math.random()<.35?[50,70,100,150][Math.floor(Math.random()*4)]:0;
+ balance+=order.payout+tip;
+ orders++;
+ if(Math.random()<.25)rating=Math.min(5,rating+.1);
+ order=null;stage='none';updateUI();
+ notify(tip?'Заказ выполнен! Чаевые '+tip+' ₽':'Заказ доставлен! Клиент забрал пакет.');
+}
+
+function toggleBike(){
+ if(inInterior)return;
+ if(mode==='walk'){
+  mode='bike';bike.position.copy(player.position);
+  bike.visible=true;player.visible=false;
+  notify('Ты сел на электровелосипед');
+ }else{
+  mode='walk';player.position.copy(bike.position);
+  bike.visible=false;player.visible=true;
+  notify('Ты оставил велосипед');
+ }
+}
+
+/* ==================================
+   КЛАВИАТУРА И КАМЕРА
+================================== */
 
 addEventListener('keydown',e=>{
  keys[e.key.toLowerCase()]=true;
@@ -971,306 +743,132 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
 renderer.domElement.addEventListener('click',()=>{
- if(!document.getElementById('startScreen').style.display||
- document.getElementById('startScreen').style.display==='none'){
-  renderer.domElement.requestPointerLock?.();
- }
+ renderer.domElement.requestPointerLock?.();
 });
-
-document.addEventListener('pointerlockchange',()=>{
- pointerLocked=document.pointerLockElement===renderer.domElement;
-});
-
 document.addEventListener('mousemove',e=>{
- if(!pointerLocked)return;
- yaw-=e.movementX*.0022;
- pitch-=e.movementY*.0018;
- pitch=THREE.MathUtils.clamp(pitch,-.35,.8);
+ if(document.pointerLockElement!==renderer.domElement)return;
+ yaw-=e.movementX*.002;
+ pitch-=e.movementY*.0015;
+ pitch=THREE.MathUtils.clamp(pitch,-.3,.7);
 });
 
-function toggleBike(){
- if(orderStage==='door')return;
- mode=mode==='walk'?'bike':'walk';
- if(mode==='bike'){
-  bicycle.position.copy(player.position);
-  bicycle.visible=true;
-  player.visible=false;
-  showNotification('Ты пересел на электровелосипед');
- }else{
-  player.position.copy(bicycle.position);
-  bicycle.visible=false;
-  player.visible=true;
-  showNotification('Ты оставил велосипед');
- }
- updateUI();
-}
-
-/* Сенсорное управление */
-document.querySelectorAll('.mobile-key').forEach(btn=>{
- const k=btn.dataset.key;
- btn.addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  keys[k]=true;
- });
- ['pointerup','pointerleave','pointercancel'].forEach(ev=>{
-  btn.addEventListener(ev,()=>keys[k]=false);
- });
+document.querySelectorAll('[data-k]').forEach(btn=>{
+ const k=btn.dataset.k;
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>
+  btn.addEventListener(ev,()=>keys[k]=false)
+ );
 });
+document.getElementById('action').onclick=interact;
 
-/* ==============================
-   КАМЕРА И ПЕРЕДВИЖЕНИЕ
-============================== */
-
-const clock=new THREE.Clock();
-const cameraTarget=new THREE.Vector3();
-
-function updatePlayer(dt){
- if(document.getElementById('modal').style.display==='flex')return;
-
- const forward=(keys.w?1:0)-(keys.s?1:0);
- const side=(keys.d?1:0)-(keys.a?1:0);
-
- const moving=forward!==0||side!==0;
- const sprint=keys.shift;
-
- let speed=mode==='bike'?12:5;
- if(sprint&&mode==='walk')speed=8;
-
- velocity=THREE.MathUtils.lerp(
-  velocity,moving?speed:0,dt*5
- );
-
- const direction=new THREE.Vector3(
-  Math.sin(yaw),0,Math.cos(yaw)
- );
- const right=new THREE.Vector3(
-  Math.cos(yaw),0,-Math.sin(yaw)
- );
-
- const movement=new THREE.Vector3();
- movement.addScaledVector(direction,-forward);
- movement.addScaledVector(right,side);
-
- if(movement.length()>0){
-  movement.normalize();
-  const target=mode==='bike'?bicycle:player;
-  target.position.addScaledVector(movement,velocity*dt);
-  target.rotation.y=Math.atan2(movement.x,movement.z);
- }
-
- const target=mode==='bike'?bicycle:player;
-
- target.position.x=THREE.MathUtils.clamp(target.position.x,-158,158);
- target.position.z=THREE.MathUtils.clamp(target.position.z,-158,158);
-
- if(mode==='bike'){
-  battery=Math.max(0,battery-dt*.012);
-  if(battery<=0)mode='walk';
- }
-
- const cameraDistance=mode==='bike'?8:7;
- cameraTarget.set(
-  target.position.x+Math.sin(yaw)*cameraDistance,
-  target.position.y+4+pitch*3,
-  target.position.z+Math.cos(yaw)*cameraDistance
- );
-
- camera.position.lerp(cameraTarget,1-Math.pow(.002,dt));
- camera.lookAt(
-  target.position.x,
-  target.position.y+1.3,
-  target.position.z
- );
-
- document.getElementById('speed').textContent=
-  Math.round(velocity*(mode==='bike'?3.6:2.4));
-}
-
-/* ==============================
-   МАШИНЫ, ЛЮДИ, СВЕТОФОРЫ
-============================== */
-
-function updateWorld(dt,time){
- for(const p of pedestrians){
-  p.timer-=dt;
-  if(p.timer<=0){
-   p.angle+=(Math.random()-.5)*2;
-   p.timer=2+Math.random()*5;
-  }
-  p.obj.position.x+=Math.cos(p.angle)*p.speed*dt;
-  p.obj.position.z+=Math.sin(p.angle)*p.speed*dt;
- }
-
- for(const car of cars){
-  car.z+=car.direction*car.speed*dt;
-  if(car.z>155)car.z=-155;
-  if(car.z< -155)car.z=155;
-
-  if(car.axis==='z'){
-   car.obj.position.set(car.lane,.05,car.z);
-   car.obj.rotation.y=car.direction>0?0:Math.PI;
-  }else{
-   car.obj.position.set(car.z,.05,car.lane);
-   car.obj.rotation.y=car.direction>0?Math.PI/2:-Math.PI/2;
-  }
- }
-
- trafficLights.forEach((ls,i)=>{
-  const phase=Math.floor((time+i*2)/7)%2;
-  ls.forEach((b,j)=>{
-   const active=(phase===0&&j===0)||(phase===1&&j===2);
-   b.material.color.setHex(active?
-    [0xff3333,0xffd33e,0x36d66a][j]:0x292929);
-  });
- }
-}
-
-/* ==============================
+/* ==================================
    МИНИ-КАРТА
-============================== */
+================================== */
 
 const map=document.getElementById('mapCanvas');
 const ctx=map.getContext('2d');
 
 function drawMap(){
- const w=300,h=300;
- ctx.clearRect(0,0,w,h);
- ctx.fillStyle='#283b32';
- ctx.fillRect(0,0,w,h);
-
- const scale=1;
- ctx.fillStyle='#515960';
+ ctx.fillStyle='#25392e';ctx.fillRect(0,0,300,300);
+ ctx.fillStyle='#59636b';
  for(let i=0;i<4;i++){
-  const p=30+i*80;
-  ctx.fillRect(p,0,17,h);
-  ctx.fillRect(0,p,w,17);
+  const p=25+i*80;
+  ctx.fillRect(p,0,18,300);
+  ctx.fillRect(0,p,300,18);
  }
-
- ctx.fillStyle='#b8b9b1';
- for(let i=0;i<4;i++){
-  const p=22+i*80;
-  ctx.fillRect(p,0,5,h);
-  ctx.fillRect(0,p,w,5);
- }
-
- for(const s of storefronts){
-  const x=150+s.x*.65;
-  const y=150+s.z*.65;
-  ctx.fillStyle='#ffce32';
-  ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
- }
-
- if(order){
-  ctx.fillStyle='#38e879';
+ for(const s of storeEntrances){
+  ctx.fillStyle='#ffcb35';
   ctx.beginPath();
-  ctx.arc(
-   150+order.destination.x*.65,
-   150+order.destination.z*.65,5,0,Math.PI*2
-  );
+  ctx.arc(150+s.store.x*.5,150+s.store.z*.5,4,0,7);
   ctx.fill();
  }
-
- const pos=mode==='bike'?bicycle.position:player.position;
- ctx.save();
- ctx.translate(150+pos.x*.65,150+pos.z*.65);
- ctx.rotate(-yaw);
+ const pos=mode==='bike'?bike.position:player.position;
  ctx.fillStyle='white';
  ctx.beginPath();
- ctx.moveTo(0,-8);ctx.lineTo(-5,5);ctx.lineTo(5,5);
- ctx.closePath();ctx.fill();
- ctx.restore();
+ ctx.arc(150+pos.x*.5,150+pos.z*.5,5,0,7);
+ ctx.fill();
 }
 
-/* ==============================
-   ВРЕМЯ ИГРЫ
-============================== */
+/* ==================================
+   ОСНОВНОЙ ЦИКЛ
+================================== */
 
-function updateClock(dt){
- gameTime+=dt*1.5;
- const hours=Math.floor(gameTime/60)%24;
- const minutes=Math.floor(gameTime%60);
- document.getElementById('clock').textContent=
-  String(hours).padStart(2,'0')+':'+
-  String(minutes).padStart(2,'0');
-
- const night=hours<6||hours>19;
- const daylight=night?.25:1;
- sun.intensity=2.7*daylight;
- scene.background.set(night?0x18263b:0x9ab8c9);
- scene.fog.color.copy(scene.background);
-}
-
-/* ==============================
-   ОСНОВНОЙ ИГРОВОЙ ЦИКЛ
-============================== */
-
+const clock=new THREE.Clock();
 let mapTimer=0;
+
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
- const time=clock.elapsedTime;
+ const target=mode==='bike'?bike:player;
 
- updatePlayer(dt);
- updateWorld(dt,time);
- updateClock(dt);
+ if(document.getElementById('modal').style.display!=='flex'){
+  const f=(keys.w?1:0)-(keys.s?1:0);
+  const s=(keys.d?1:0)-(keys.a?1:0);
+  const moving=f!==0||s!==0;
+  let speed=mode==='bike'?12:5;
+  if(keys.shift&&mode==='walk')speed=8;
+  velocity=THREE.MathUtils.lerp(velocity,moving?speed:0,dt*5);
+
+  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+  const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  const movement=new THREE.Vector3()
+   .addScaledVector(forward,f)
+   .addScaledVector(right,s);
+
+  if(movement.length()>0){
+   movement.normalize();
+   target.position.addScaledVector(movement,velocity*dt);
+   target.rotation.y=Math.atan2(movement.x,movement.z);
+  }
+ }
+
+ const minX=inInterior?currentInterior.interior.root.position.x-11:-155;
+ const maxX=inInterior?currentInterior.interior.root.position.x+11:155;
+ const minZ=inInterior?-9:-155;
+ const maxZ=inInterior?9:155;
+ target.position.x=THREE.MathUtils.clamp(target.position.x,minX,maxX);
+ target.position.z=THREE.MathUtils.clamp(target.position.z,minZ,maxZ);
+
+ // Камера
+ const distance=mode==='bike'?8:7;
+ const cameraTarget=new THREE.Vector3(
+  target.position.x+Math.sin(yaw)*distance,
+  target.position.y+4+pitch*3,
+  target.position.z+Math.cos(yaw)*distance
+ );
+ camera.position.lerp(cameraTarget,.12);
+ camera.lookAt(target.position.x,target.position.y+1.3,target.position.z);
+
+ // Машины
+ for(const c of cars){
+  c.z+=c.dir*c.speed*dt;
+  if(c.z>155)c.z=-155;
+  if(c.z< -155)c.z=155;
+  c.obj.position.set(c.lane,.05,c.z);
+  c.obj.rotation.y=c.dir>0?0:Math.PI;
+ }
+
+ // Пешеходы
+ for(const p of people){
+  p.obj.position.x+=Math.cos(p.angle)*p.speed*dt;
+  p.obj.position.z+=Math.sin(p.angle)*p.speed*dt;
+  if(Math.abs(p.obj.position.x)>150||Math.abs(p.obj.position.z)>150)
+   p.angle+=Math.PI;
+ }
 
  mapTimer+=dt;
- if(mapTimer>.15){
-  drawMap();
-  mapTimer=0;
- }
+ if(mapTimer>.2){drawMap();mapTimer=0}
 
- if(order){
-  const target=mode==='bike'?bicycle.position:player.position;
-  if(orderStage==='pickup'){
-   // Указание на место выдачи
-   const d=target.distanceTo(order.shop.entrance);
-   if(d<8){
-    document.getElementById('interaction').style.display='block';
-    document.getElementById('interaction').innerHTML=
-     '<b>E</b> · Забрать заказ';
-   }else{
-    document.getElementById('interaction').style.display='none';
-   }
-  }else if(orderStage==='delivery'){
-   const d=Math.hypot(
-    target.x-order.destination.x,
-    target.z-order.destination.z
-   );
-   if(d<12){
-    document.getElementById('interaction').style.display='block';
-    document.getElementById('interaction').innerHTML=
-     '<b>E</b> · Войти в подъезд';
-   }else{
-    document.getElementById('interaction').style.display='none';
-   }
-  }
- }else{
-  document.getElementById('interaction').style.display='none';
- }
+ document.getElementById('speed').innerHTML=
+  Math.round(velocity*(mode==='bike'?3.6:2.5))+'<small>КМ/Ч</small>';
 
  renderer.render(scene,camera);
 }
 
-/* ==============================
-   ЗАПУСК
-============================== */
-
-document.getElementById('startButton').onclick=()=>{
- document.getElementById('startScreen').style.display='none';
- updateUI();
- animate();
- renderer.domElement.requestPointerLock?.();
-};
-
-document.getElementById('actionButton').onclick=interact;
-
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
 updateUI();
+drawMap();
+animate();
+}
 </script>
 </body>
 </html>
