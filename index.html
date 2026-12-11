@@ -1,845 +1,1276 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SPORTS PLATFORM PRO — DEMO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курьер Олег — City Delivery Simulator</title>
+
 <style>
-:root{--bg0:#101113;--bg1:#15171A;--bg2:#1C1F23;--card:#202328;--card2:#25292F;--card3:#2A2E35;--accent:#FFD400;--text:#E8EAED;--muted:#8B9099;--line:#2A2E35;--green:#2ECC71;--red:#FF4D4D;--blue:#3B82F6;--r:12px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg0);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.4;overflow-x:hidden;padding-bottom:70px}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font-family:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.header{position:sticky;top:0;z-index:100;background:rgba(16,17,19,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.header-top{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1400px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;flex-shrink:0}
-.logo-mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#FF8A00);display:grid;place-items:center;color:#101113;font-size:14px;font-weight:900}
-.logo span{color:var(--accent)}
-.search-wrap{flex:1;max-width:420px;position:relative}
-.search-wrap input{width:100%;padding:8px 12px}
-.search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card2);border:1px solid var(--line);border-radius:8px;max-height:300px;overflow-y:auto;z-index:200;display:none}
-.search-results.on{display:block}
-.search-results div{padding:10px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line)}
-.search-results div:hover{background:var(--card3)}
-.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
-.clock b{color:var(--accent);font-weight:700}
-.icon-btn{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--card);color:var(--muted);transition:.2s;font-size:14px}
-.icon-btn:hover{background:var(--card2);color:var(--accent)}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;max-width:1400px;margin:0 auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav button{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);white-space:nowrap;transition:.2s}
-.nav button.active{background:var(--accent);color:#101113}
-.nav button:hover:not(.active){background:var(--card2);color:var(--text)}
-.container{max-width:1400px;margin:0 auto;padding:16px 14px}
-.section{margin-bottom:24px}
-.section-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin-bottom:12px}
-.section-title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
-.section-title .meta{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}
-.pop-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.pop-strip::-webkit-scrollbar{display:none}
-.pop-card{min-width:240px;background:var(--card);border-radius:var(--r);padding:12px;border:1px solid var(--line);transition:.2s;cursor:pointer;flex-shrink:0}
-.pop-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.pop-league{font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-.pop-teams{font-size:13px;font-weight:700;margin-bottom:8px}
-.pop-odds{display:flex;gap:6px}
-.pop-odds div{flex:1;background:var(--card2);padding:5px;border-radius:6px;text-align:center;font-size:12px;font-weight:700;color:var(--accent)}
-.match-list{display:flex;flex-direction:column;gap:8px}
-.match{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden;transition:.2s;cursor:pointer}
-.match:hover{border-color:#3A3F48}
-.match-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg2);font-size:11px;color:var(--muted)}
-.match-head .live{color:var(--red);font-weight:700;display:flex;align-items:center;gap:4px}
-.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.demo-badge{margin-left:auto;font-size:9px;font-weight:800;color:#101113;background:var(--accent);padding:2px 6px;border-radius:4px;letter-spacing:.5px}
-.match-body{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px;align-items:center}
-.teams{display:flex;flex-direction:column;gap:8px}
-.team{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
-.team-logo{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:#333;overflow:hidden}
-.team-logo svg{width:100%;height:100%}
-.score{color:var(--accent);font-weight:800;margin-left:auto;font-variant-numeric:tabular-nums}
-.odds-grid{display:flex;gap:4px;flex-shrink:0}
-.odd-btn{background:var(--card2);padding:8px 12px;border-radius:8px;display:flex;flex-direction:column;align-items:center;min-width:56px;transition:.2s;border:1px solid transparent}
-.odd-btn:hover{border-color:var(--accent);background:var(--card3)}
-.odd-btn .lbl{font-size:9px;color:var(--muted);font-weight:600}
-.odd-btn .val{font-size:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.odd-btn .val.up{color:var(--green);animation:flashUp .7s}
-.odd-btn .val.down{color:var(--red);animation:flashDown .7s}
-@keyframes flashUp{0%{background:rgba(46,204,113,.35)}100%{background:transparent}}
-@keyframes flashDown{0%{background:rgba(255,77,77,.35)}100%{background:transparent}}
-.ufc-card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;cursor:pointer;transition:.2s}
-.ufc-card:hover{border-color:#3A3F48}
-.fighter{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.fighter-photo{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--card3),#3A3F48);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--accent);border:2px solid var(--accent)}
-.fighter-name{font-size:12px;font-weight:700;line-height:1.2}
-.fighter-country{font-size:10px;color:var(--muted)}
-.vs{font-size:12px;font-weight:800;color:var(--accent)}
-.ufc-meta{font-size:10px;color:var(--muted);text-align:center;margin-top:4px}
-.ufc-odds{grid-column:1/-1;display:flex;gap:6px;margin-top:8px}
-.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(16,17,19,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--muted);font-weight:600;padding:4px 8px;border-radius:8px;transition:.2s}
-.mobile-nav button.active{color:var(--accent)}
-.mobile-nav .ic{font-size:16px}
-.loading{text-align:center;padding:40px 0;color:var(--muted);font-size:13px}
-.hidden{display:none!important}
-.skeleton{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:var(--r);height:80px}
-@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted);background:var(--card);white-space:nowrap}
-.chips button.active{background:var(--accent);color:#101113}
-.detail{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:16px;margin-bottom:16px}
-.detail-head{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.detail-team{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.detail-logo{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--card3)}
-.detail-logo svg{width:100%;height:100%}
-.detail-name{font-size:13px;font-weight:700}
-.detail-score{font-size:26px;font-weight:900;color:var(--accent)}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
-.market-group{margin-bottom:16px}
-.market-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
-.market-odds{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
-.market-odd{background:var(--card2);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;transition:.2s;cursor:pointer;border:1px solid transparent}
-.market-odd:hover{border-color:var(--accent);background:var(--card3)}
-.market-odd .l{color:var(--muted)}
-.market-odd .v{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
-.fav-btn{position:absolute;top:10px;right:10px;font-size:16px;color:var(--muted);z-index:5}
-.fav-btn.on{color:var(--accent)}
-.empty{padding:40px 20px;text-align:center;color:var(--muted)}
-.empty h3{font-size:16px;color:var(--text);margin-bottom:6px}
-.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:16px}
-.admin-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
-.admin-card label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;margin-top:8px;font-weight:600}
-.admin-card input,.admin-card select,.admin-card textarea{width:100%}
-.btn{background:var(--accent);color:#101113;font-weight:700;padding:9px 16px;border-radius:8px;font-size:13px;transition:.2s}
-.btn:hover{background:var(--accent2)}
-.btn.ghost{background:var(--card2);color:var(--text)}
-.btn.ghost:hover{background:var(--card3)}
-.btn.danger{background:var(--red);color:#fff}
-.profile-card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:20px;margin-bottom:16px}
-.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.avatar{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#FF8A00);display:grid;place-items:center;font-size:24px;font-weight:900;color:#101113}
-.profile-name{font-size:18px;font-weight:800}
-.profile-sub{font-size:12px;color:var(--muted)}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.row:last-child{border-bottom:none}
-.switch{width:40px;height:22px;border-radius:11px;background:var(--card3);position:relative;cursor:pointer;transition:.2s}
-.switch.on{background:var(--accent)}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
-.switch.on::after{left:20px}
-.margin-box{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.margin-box b{color:var(--accent)}
-.history{font-size:11px;color:var(--muted);margin-top:6px}
-.history span{color:var(--accent);font-weight:700}
-.live-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.stat-row{background:var(--card2);padding:6px 10px;border-radius:6px;font-size:12px;display:flex;justify-content:space-between}
-.stat-row .v{color:var(--accent);font-weight:700}
-@media(max-width:640px){
-  .odds-grid{display:none}
-  .match-body{grid-template-columns:1fr}
-  .logo span{display:none}
-  .clock{font-size:11px}
-  .search-wrap{max-width:none}
-  .header-right .icon-btn:nth-child(2){display:none}
-  .ufc-card{padding:10px}
-  .fighter-photo{width:44px;height:44px;font-size:14px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;background:#101820;
+ font-family:Inter,Arial,sans-serif;color:white;
+ user-select:none;
+}
+canvas{display:block}
+#game{position:fixed;inset:0}
+
+:root{
+ --yellow:#ffcc32;
+ --dark:rgba(15,22,29,.91);
+ --border:rgba(255,255,255,.13);
+}
+
+.panel{
+ background:var(--dark);
+ border:1px solid var(--border);
+ border-radius:15px;
+ backdrop-filter:blur(16px);
+ box-shadow:0 10px 35px #0005;
+}
+
+#topbar{
+ position:absolute;top:17px;left:20px;right:20px;
+ display:flex;justify-content:space-between;align-items:flex-start;
+ pointer-events:none;
+}
+.logo{padding:13px 18px;font-size:17px;font-weight:900;letter-spacing:-.5px}
+.logo span{color:var(--yellow)}
+.stats{display:flex;gap:9px}
+.stat{padding:12px 15px;min-width:110px}
+.stat small{display:block;color:#9eabb7;font-size:10px;margin-bottom:5px}
+.stat strong{font-size:15px}
+
+#leftpanel{
+ position:absolute;top:88px;left:20px;width:300px;
+ padding:17px;
+}
+.section-title{
+ font-size:11px;color:#929eaa;font-weight:800;
+ letter-spacing:1.5px;margin-bottom:13px;
+}
+#orderTitle{font-size:17px;font-weight:800;margin-bottom:7px}
+#orderText{font-size:12px;line-height:1.7;color:#bdc7d0}
+.progress{
+ height:5px;background:#303b45;border-radius:8px;
+ margin-top:14px;overflow:hidden
+}
+#progressBar{height:100%;width:0;background:var(--yellow)}
+
+#minimap{
+ position:absolute;right:20px;top:105px;
+ width:205px;height:205px;border-radius:17px;
+ border:2px solid #ffffff2a;
+ box-shadow:0 8px 30px #0008;
+}
+#mapCanvas{width:100%;height:100%;border-radius:15px}
+
+#bottom{
+ position:absolute;bottom:20px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:10px;align-items:center;
+}
+.action{
+ min-width:155px;padding:13px 19px;
+ text-align:center;font-size:12px;font-weight:800;
+ background:var(--yellow);color:#171717;
+ border-radius:12px;box-shadow:0 5px 20px #0005;
+}
+.action small{display:block;font-size:9px;margin-top:3px;opacity:.65}
+#speedPanel{
+ position:absolute;bottom:22px;right:20px;
+ padding:14px 18px;width:145px;text-align:center
+}
+#speed{font-size:30px;font-weight:900}
+#speedPanel small{color:#9eabb7;font-size:10px}
+
+#notification{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ padding:17px 25px;border-radius:14px;
+ font-size:14px;font-weight:700;
+ opacity:0;transition:.25s;pointer-events:none;
+}
+#notification.show{opacity:1}
+
+#interaction{
+ position:absolute;bottom:100px;left:50%;
+ transform:translateX(-50%);
+ padding:12px 18px;text-align:center;
+ font-size:12px;display:none;
+}
+#interaction b{color:var(--yellow)}
+
+#phone{
+ position:absolute;right:20px;bottom:115px;
+ width:195px;padding:15px;
+}
+.phone-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800}
+.phone-time{font-size:22px;font-weight:900;margin:13px 0 4px}
+.phone-sub{font-size:10px;color:#9eabb7}
+.phone-line{height:1px;background:#ffffff20;margin:12px 0}
+.phone-row{display:flex;justify-content:space-between;font-size:11px;margin:9px 0}
+
+#modal{
+ position:absolute;inset:0;background:#000a;
+ display:none;align-items:center;justify-content:center;
+ pointer-events:auto;
+}
+.modal-card{
+ width:min(440px,92vw);padding:25px;
+}
+.modal-card h2{margin:0 0 10px;font-size:23px}
+.modal-card p{color:#b9c5cf;font-size:13px;line-height:1.7}
+.modal-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{
+ border:0;border-radius:10px;padding:13px 17px;
+ font-weight:800;cursor:pointer;background:var(--yellow);
+ color:#161616;
+}
+button.secondary{background:#34424f;color:white}
+
+#startScreen{
+ position:absolute;inset:0;background:
+ linear-gradient(90deg,#101820ed,#10182080),
+ url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85') center/cover;
+ display:flex;align-items:center;justify-content:center;
+ z-index:20;
+}
+.start-card{width:min(520px,92vw);padding:35px}
+.start-card h1{font-size:42px;line-height:1.05;margin:0}
+.start-card h1 span{color:var(--yellow)}
+.start-card p{color:#c3ccd4;font-size:13px;line-height:1.8}
+.start-button{width:100%;margin-top:20px;font-size:15px}
+.start-meta{margin-top:18px;color:#8998a5;font-size:10px}
+
+#controls{
+ position:absolute;left:20px;bottom:22px;
+ padding:13px 16px;font-size:10px;color:#c2cbd3;
+ line-height:1.9;
+}
+kbd{
+ background:#ffffff19;padding:3px 6px;
+ border-radius:4px;color:white;font-weight:800
+}
+#mobileControls{display:none;position:absolute;bottom:20px;left:20px}
+.mobile-key{
+ width:52px;height:52px;margin:3px;
+ background:#15232fdd;color:white;border:1px solid #ffffff30;
+ font-size:18px;touch-action:none;
+}
+@media(max-width:750px){
+ #topbar{left:8px;right:8px;top:8px}
+ .logo{font-size:12px;padding:10px}
+ .stats{gap:4px}
+ .stat{min-width:65px;padding:8px}
+ .stat strong{font-size:11px}
+ .stat small{font-size:8px}
+ #leftpanel{top:65px;left:8px;width:205px;padding:12px}
+ #minimap{width:125px;height:125px;right:8px;top:70px}
+ #phone{display:none}
+ #controls{display:none}
+ #speedPanel{right:8px;bottom:15px;width:105px}
+ #speed{font-size:23px}
+ #mobileControls{display:block}
+ #bottom{bottom:15px}
+ .action{min-width:115px;padding:11px;font-size:10px}
 }
 </style>
 </head>
+
 <body>
+<div id="game"></div>
 
-<header class="header">
-  <div class="header-top">
-    <div class="logo" onclick="go('football')"><div class="logo-mark">S</div><div>SPORTS<span>PRO</span></div></div>
-    <div class="search-wrap">
-      <input id="searchInput" placeholder="Поиск команд, бойцов, турниров…" autocomplete="off">
-      <div class="search-results" id="searchResults"></div>
-    </div>
-    <div class="header-right">
-      <div class="clock" id="clock">—</div>
-      <button class="icon-btn" onclick="go('favorites')" title="Избранное">★</button>
-      <button class="icon-btn" onclick="go('profile')" title="Профиль">👤</button>
-      <button class="icon-btn" onclick="go('admin')" title="Админ">⚙</button>
-    </div>
+<div id="startScreen">
+ <div class="start-card panel">
+  <div style="font-size:11px;color:#ffcc32;font-weight:900;letter-spacing:3px;margin-bottom:20px">
+   OPEN WORLD DELIVERY SIMULATOR
   </div>
-  <nav class="nav" id="nav">
-    <button data-s="football" class="active">⚽ Футбол</button>
-    <button data-s="hockey">🏒 Хоккей</button>
-    <button data-s="ufc">🥊 UFC/MMA</button>
-    <button data-s="live">🔴 LIVE</button>
-    <button data-s="results">📊 Результаты</button>
-    <button data-s="favorites">★ Избранное</button>
-    <button data-s="admin">⚙ Админ</button>
-  </nav>
-</header>
+  <h1>КУРЬЕР<br><span>ОЛЕГ.</span></h1>
+  <p>
+   Твой город. Твоя смена. Твои правила.<br>
+   Забирай заказы, передвигайся по городу,
+   доставляй посылки и развивай свою карьеру.
+  </p>
+  <button class="start-button" id="startButton">НАЧАТЬ СМЕНУ →</button>
+  <div class="start-meta">CITY DELIVERY SIMULATOR · VERSION 2.0</div>
+ </div>
+</div>
 
-<main class="container" id="app"></main>
+<div id="topbar">
+ <div class="logo panel">🟡 КУРЬЕР <span>ОЛЕГ</span></div>
+ <div class="stats">
+  <div class="stat panel"><small>БАЛАНС</small><strong id="money">0 ₽</strong></div>
+  <div class="stat panel"><small>РЕЙТИНГ</small><strong id="rating">4.8 ★</strong></div>
+  <div class="stat panel"><small>ЗАКАЗЫ</small><strong id="orders">0</strong></div>
+ </div>
+</div>
 
-<nav class="mobile-nav" id="mnav">
-  <button data-s="football" class="active"><span class="ic">⚽</span>Футбол</button>
-  <button data-s="hockey"><span class="ic">🏒</span>Хоккей</button>
-  <button data-s="ufc"><span class="ic">🥊</span>UFC</button>
-  <button data-s="live"><span class="ic">🔴</span>LIVE</button>
-  <button data-s="favorites"><span class="ic">★</span>Избранное</button>
-</nav>
+<div id="leftpanel" class="panel">
+ <div class="section-title">ТЕКУЩАЯ СМЕНА</div>
+ <div id="orderTitle">Ожидание заказов</div>
+ <div id="orderText">Подойди к магазину или ресторану, чтобы получить первый заказ.</div>
+ <div class="progress"><div id="progressBar"></div></div>
+</div>
 
-<script>
-/* ================================================================
-   SPORTS PLATFORM PRO — DEMO (все данные искусственные)
-   ================================================================ */
+<div id="minimap">
+ <canvas id="mapCanvas" width="300" height="300"></canvas>
+</div>
 
-// ---------------- УТИЛИТЫ ----------------
-const rand=(a,b)=>Math.random()*(b-a)+a;
-const randInt=(a,b)=>Math.floor(rand(a,b+1));
-const pick=a=>a[randInt(0,a.length-1)];
-const pad=n=>String(n).padStart(2,'0');
-const fmtOdd=v=>v.toFixed(2);
-const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+<div id="phone" class="panel">
+ <div class="phone-head"><span>📱 ОЛЕГ DELIVERY</span><span>● ONLINE</span></div>
+ <div class="phone-time" id="clock">09:00</div>
+ <div class="phone-sub">Городская курьерская служба</div>
+ <div class="phone-line"></div>
+ <div class="phone-row"><span>Транспорт</span><b id="transport">Пешком</b></div>
+ <div class="phone-row"><span>Состояние</span><b>На смене</b></div>
+ <div class="phone-row"><span>Заряд</span><b id="battery">100%</b></div>
+ <div class="phone-line"></div>
+ <div class="phone-sub">Приложение курьера · v2.0</div>
+</div>
 
-// ---------------- МСК ВРЕМЯ ----------------
-const MSK_FMT={time:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),
-  date:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric'}),
-  hm:new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false})};
-const mskClock=()=>MSK_FMT.time.format(new Date());
-const mskDate=d=>MSK_FMT.date.format(d);
-const mskTime=d=>MSK_FMT.hm.format(d);
-const mskDateTime=d=>`${mskDate(d)} ${mskTime(d)} МСК`;
+<div id="interaction" class="panel"></div>
+<div id="bottom">
+ <div class="action" id="actionButton">E · ДЕЙСТВИЕ<small>Взаимодействовать</small></div>
+</div>
+<div id="speedPanel" class="panel">
+ <div id="speed">0</div><small>КМ/Ч · СКОРОСТЬ</small>
+</div>
+<div id="controls" class="panel">
+ <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> движение<br>
+ <kbd>МЫШЬ</kbd> камера · <kbd>SHIFT</kbd> бег<br>
+ <kbd>E</kbd> взаимодействие · <kbd>B</kbd> велосипед<br>
+ <kbd>ESC</kbd> освободить мышь
+</div>
+<div id="mobileControls">
+ <div><button class="mobile-key" data-key="w">▲</button></div>
+ <div><button class="mobile-key" data-key="a">◀</button>
+ <button class="mobile-key" data-key="s">▼</button>
+ <button class="mobile-key" data-key="d">▶</button></div>
+</div>
+<div id="notification" class="panel"></div>
 
-// таймер до старта
-function timeUntil(d){
-  const diff=d.getTime()-Date.now();
-  if(diff<=0) return null;
-  const h=Math.floor(diff/3600e3), m=Math.floor((diff%3600e3)/60e3), s=Math.floor((diff%60e3)/1000);
-  if(h>0) return `через ${h}ч ${pad(m)}м`;
-  if(m>0) return `через ${m}м ${pad(s)}с`;
-  return `через ${s}с`;
+<div id="modal">
+ <div class="modal-card panel">
+  <h2 id="modalTitle">Заказ</h2>
+  <p id="modalText"></p>
+  <div class="modal-buttons" id="modalButtons"></div>
+ </div>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ==============================
+   ОСНОВА ИГРОВОГО МИРА
+============================== */
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9ab8c9);
+scene.fog = new THREE.Fog(0x9ab8c9,90,280);
+
+const camera = new THREE.PerspectiveCamera(
+ 70,innerWidth/innerHeight,.1,600
+);
+
+const renderer = new THREE.WebGLRenderer({
+ antialias:true,
+ powerPreference:'high-performance'
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+document.getElementById('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xdceeff,0x59604a,2.1));
+
+const sun=new THREE.DirectionalLight(0xffedcf,2.7);
+sun.position.set(-80,110,60);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-120;
+sun.shadow.camera.right=120;
+sun.shadow.camera.top=120;
+sun.shadow.camera.bottom=-120;
+scene.add(sun);
+
+const mat=(color,roughness=.85,metalness=0)=>
+ new THREE.MeshStandardMaterial({color,roughness,metalness});
+
+const M={
+ asphalt:mat(0x33383e),
+ asphalt2:mat(0x42464a),
+ sidewalk:mat(0xb9b8b0),
+ curb:mat(0x777b7b),
+ grass:mat(0x637b50),
+ concrete:mat(0xb8b6ae),
+ white:mat(0xf1eee6),
+ yellow:mat(0xffd34d),
+ dark:mat(0x252a30),
+ glass:mat(0x7197a8,.22,.25),
+ metal:mat(0x58636b,.35,.7),
+ tree:mat(0x3f7144),
+ leaf:mat(0x568b50),
+ red:mat(0xc74438),
+ blue:mat(0x477da4)
+};
+
+function addBox(parent,x,y,z,w,h,d,material,shadow=true){
+ const o=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material
+ );
+ o.position.set(x,y,z);
+ o.castShadow=shadow;
+ o.receiveShadow=true;
+ parent.add(o);
+ return o;
 }
 
-// ---------------- ЛОГОТИПЫ ----------------
-const LC=['#C8102E','#004170','#1D428A','#FDBB30','#E30613','#0057B8','#DA291C','#6CABDD','#132257','#EC1C24','#004D98','#A50044','#006400','#FF6B00','#1A1A1A'];
-function logoFor(name){
-  const init=name.split(/[\s\-–]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))>>>0;
-  const color=LC[h%LC.length];
-  const svg=`<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="19" fill="${color}"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="Arial">${init}</text></svg>`;
-  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+function addCylinder(parent,x,y,z,r1,r2,h,material){
+ const o=new THREE.Mesh(
+  new THREE.CylinderGeometry(r1,r2,h,12),material
+ );
+ o.position.set(x,y,z);
+ o.castShadow=true;
+ parent.add(o);
+ return o;
 }
 
-// ---------------- ДАННЫЕ ----------------
-const FOOTBALL_TEAMS={'Реал Мадрид':'Ла Лига','Барселона':'Ла Лига','Атлетико Мадрид':'Ла Лига','Манчестер Сити':'АПЛ','Манчестер Юнайтед':'АПЛ','Ливерпуль':'АПЛ','Арсенал':'АПЛ','Челси':'АПЛ','Тоттенхэм':'АПЛ','Бавария':'Бундеслига','Боруссия Дортмунд':'Бундеслига','ПСЖ':'Лига 1','Интер':'Серия А','Милан':'Серия А','Ювентус':'Серия А','Наполи':'Серия А','Аякс':'Эредивизи','Бенфика':'Примейра','Порту':'Примейра','Селтик':'Шотландия'};
-const FOOTBALL_LEAGUES=['АПЛ','Ла Лига','Бундеслига','Серия А','Лига 1','Лига чемпионов','Лига Европы'];
-const HOCKEY_TEAMS={'Vegas Golden Knights':'NHL','Edmonton Oilers':'NHL','Florida Panthers':'NHL','Tampa Bay Lightning':'NHL','Toronto Maple Leafs':'NHL','Colorado Avalanche':'NHL','Boston Bruins':'NHL','New York Rangers':'NHL','Montréal Canadiens':'NHL','Washington Capitals':'NHL','Pittsburgh Penguins':'NHL','Carolina Hurricanes':'NHL','Dallas Stars':'NHL','New Jersey Devils':'NHL','Los Angeles Kings':'NHL','Winnipeg Jets':'NHL','ЦСКА':'KHL','СКА':'KHL','Динамо Москва':'KHL','Спартак':'KHL','Ак Барс':'KHL','Металлург Магнитогорск':'KHL','Авангард':'KHL','Локомотив':'KHL','Трактор':'KHL','Салават Юлаев':'KHL','Автомобилист':'KHL','Северсталь':'KHL'};
-const HOCKEY_LEAGUES=['NHL','KHL','AHL','Международные'];
-const UFC_FIGHTERS=[
- {name:'Ислам Махачев',country:'Россия',weight:'Лёгкий',record:'26-1-0',age:32,height:'178 см'},
- {name:'Алекс Перейра',country:'Бразилия',weight:'Полутяжёлый',record:'11-2-0',age:36,height:'193 см'},
- {name:'Джон Джонс',country:'США',weight:'Тяжёлый',record:'27-1-0',age:37,height:'193 см'},
- {name:'Том Аспиналл',country:'Англия',weight:'Тяжёлый',record:'15-3-0',age:31,height:'196 см'},
- {name:'Александр Волкановски',country:'Австралия',weight:'Полулёгкий',record:'26-4-0',age:35,height:'168 см'},
- {name:"Шон О'Мэлли",country:'США',weight:'Легчайший',record:'18-1-0',age:29,height:'180 см'},
- {name:'Хамзат Чимаев',country:'ОАЭ',weight:'Средний',record:'14-0-0',age:30,height:'188 см'},
- {name:'Макс Холлоуэй',country:'США',weight:'Полулёгкий',record:'26-7-0',age:32,height:'180 см'},
- {name:'Чарльз Оливейра',country:'Бразилия',weight:'Лёгкий',record:'34-10-0',age:34,height:'178 см'},
- {name:'Леон Эдвардс',country:'Англия',weight:'Полусредний',record:'21-4-0',age:32,height:'183 см'},
- {name:'Дастин Порье',country:'США',weight:'Лёгкий',record:'30-9-0',age:35,height:'175 см'},
- {name:'Джастин Гейджи',country:'США',weight:'Лёгкий',record:'25-5-0',age:35,height:'180 см'}
+/* ==============================
+   ДОРОГИ И РАЗМЕТКА
+============================== */
+
+const ground=addBox(scene,0,-.35,0,350,.4,350,M.grass,false);
+
+function road(x,z,w,d){
+ addBox(scene,x,0,z,w,.16,d,M.asphalt,false);
+ const horizontal=w>d;
+
+ if(horizontal){
+  for(let a=x-w/2+5;a<x+w/2-3;a+=8){
+   addBox(scene,a,.095,z,4,.025,.13,M.yellow,false);
+  }
+  for(const side of [-1,1]){
+   addBox(scene,x,.09,z+side*(d/2-1),w,.025,.12,M.white,false);
+  }
+ }else{
+  for(let a=z-d/2+5;a<z+d/2-3;a+=8){
+   addBox(scene,x,.095,a,.13,.025,4,M.yellow,false);
+  }
+  for(const side of [-1,1]){
+   addBox(scene,x+side*(w/2-1),.09,z,.12,.025,d,M.white,false);
+  }
+ }
+}
+
+road(0,0,320,18);
+road(0,0,18,320);
+road(-90,0,18,320);
+road(90,0,18,320);
+road(0,-90,320,18);
+road(0,90,320,18);
+
+/* Тротуары и бордюры */
+
+for(const x of [-101,-79,-11,11,79,101]){
+ addBox(scene,x,.04,0,3,.18,320,M.side,false);
+}
+for(const z of [-101,-79,-11,11,79,101]){
+ addBox(scene,0,.04,z,320,.18,3,M.side,false);
+}
+
+/* Пешеходные переходы */
+
+function zebra(x,z,vertical=false){
+ for(let i=-5;i<=5;i++){
+  addBox(
+   scene,
+   x+(vertical?0:i*1.35),
+   .115,
+   z+(vertical?i*1.35:0),
+   vertical?2.7:.85,
+   .025,
+   vertical?.85:2.7,
+   M.white,false
+  );
+ }
+}
+for(const x of [-90,0,90]){
+ for(const z of [-90,0,90]){
+  zebra(x+11,z,false);
+  zebra(x-11,z,false);
+  zebra(x,z+11,true);
+  zebra(x,z-11,true);
+ }
+}
+
+/* Люки, решётки и дорожные заплатки */
+
+for(let i=0;i<55;i++){
+ const x=(Math.random()-.5)*190;
+ const z=(Math.random()-.5)*190;
+ if(Math.abs(x%90)<12||Math.abs(z%90)<12)continue;
+ const cover=addCylinder(scene,x,.09,z,.65,.65,.035,M.metal);
+ cover.rotation.x=Math.PI/2;
+}
+
+for(let i=0;i<80;i++){
+ const x=(Math.random()-.5)*250;
+ const z=(Math.random()-.5)*250;
+ if(Math.abs(x)<12||Math.abs(z)<12)continue;
+ addBox(scene,x,.087,z,1+Math.random()*3,.015,.1,M.asphalt2,false);
+}
+
+/* ==============================
+   ГОРОДСКИЕ ЗДАНИЯ
+============================== */
+
+const buildings=[];
+const storefronts=[];
+
+const shopData=[
+ {name:'ПЯТЁРОЧКА',x:-34,z:-32,color:0xb8b2a1,type:'grocery'},
+ {name:'ПЕРЕКРЁСТОК',x:34,z:-32,color:0xd3cfc2,type:'grocery'},
+ {name:'OZON',x:-34,z:34,color:0x9cb8c9,type:'parcel'},
+ {name:'WILDBERRIES',x:34,z:34,color:0xc2a5b8,type:'parcel'},
+ {name:'BURGER KING',x:-125,z:-30,color:0xb58d78,type:'food'},
+ {name:'КАФЕ',x:125,z:30,color:0xb8a68e,type:'food'},
+ {name:'ТОРГОВЫЙ ЦЕНТР',x:125,z:-125,color:0xb3b9c0,type:'mall'}
 ];
 
-// ---------------- ГЕНЕРАЦИЯ КОЭФФИЦИЕНТОВ ----------------
-function genOdds3(margin=0.05){
-  let p1=rand(0.20,0.55),p2=rand(0.15,0.35),p3=1-p1-p2;
-  if(p3<0.10){p3=0.10;const s=p1+p2+p3;p1/=s;p2/=s;p3/=s;}
-  return [p1*(1+margin),p2*(1+margin),p3*(1+margin)].map(p=>Math.max(1.01,+(1/p).toFixed(2)));
-}
-function genOdds2(margin=0.045){
-  let p1=rand(0.30,0.70),p2=1-p1;
-  return [p1*(1+margin),p2*(1+margin)].map(p=>Math.max(1.01,+(1/p).toFixed(2)));
-}
-function calcMargin(odds){
-  const sum=odds.reduce((s,o)=>s+1/o,0);
-  return {sum, margin:(sum-1)*100};
-}
+function createBuilding(x,z,w,d,h,color,type='house',name=''){
+ const g=new THREE.Group();
+ g.position.set(x,0,z);
+ scene.add(g);
 
-// ---------------- ГЕНЕРАЦИЯ СОБЫТИЙ ----------------
-function futureDate(minH=-2,maxH=72){
-  return new Date(Date.now()+rand(minH*3600e3,maxH*3600e3));
-}
-function makeFootball(id){
-  const ts=Object.keys(FOOTBALL_TEAMS);
-  let t1=pick(ts),t2=pick(ts);while(t2===t1)t2=pick(ts);
-  const league=FOOTBALL_TEAMS[t1]===FOOTBALL_TEAMS[t2]?FOOTBALL_TEAMS[t1]:pick(FOOTBALL_LEAGUES);
-  const start=futureDate();
-  const started=start.getTime()<Date.now();
-  return {
-    id,sport:'football',league,team1:t1,team2:t2,start,started,
-    minute:started?randInt(1,90):0,
-    score:started?[randInt(0,3),randInt(0,3)]:[0,0],
-    odds:genOdds3(0.05),prevOdds:null,oddsHistory:[],
-    markets:buildFootballMarkets(),
-    stats:started?{
-      shots:[randInt(3,18),randInt(3,18)],
-      corners:[randInt(1,10),randInt(1,10)],
-      possession:[randInt(40,65),0],
-      cards:[randInt(0,4),randInt(0,4)]
-    }:null,
-    events:started?genFootballEvents():[]
-  };
-}
-function buildFootballMarkets(){
-  return {
-    'Исход матча':{'П1':0,'X':1,'П2':2},
-    'Двойной шанс':{'1X':+rand(1.2,1.6).toFixed(2),'12':+rand(1.3,1.8).toFixed(2),'X2':+rand(1.4,2.0).toFixed(2)},
-    'Тотал голов':{'ТБ 0.5':+rand(1.05,1.15).toFixed(2),'ТБ 1.5':+rand(1.3,1.6).toFixed(2),'ТБ 2.5':+rand(1.7,2.2).toFixed(2),'ТБ 3.5':+rand(2.3,3.2).toFixed(2),'ТМ 2.5':+rand(1.6,2.0).toFixed(2),'ТМ 3.5':+rand(1.3,1.6).toFixed(2)},
-    'Обе забьют':{'Да':+rand(1.5,2.0).toFixed(2),'Нет':+rand(1.7,2.2).toFixed(2)},
-    'Фора':{'Ф1 -1':+rand(1.6,2.4).toFixed(2),'Ф1 +1':+rand(1.4,1.8).toFixed(2),'Ф2 -1':+rand(1.8,2.8).toFixed(2),'Ф2 +1':+rand(1.3,1.7).toFixed(2)},
-    'Точный счёт':{'1:0':+rand(6,9).toFixed(2),'1:1':+rand(5,8).toFixed(2),'2:0':+rand(7,11).toFixed(2),'2:1':+rand(6,10).toFixed(2),'0:0':+rand(7,10).toFixed(2),'0:1':+rand(7,11).toFixed(2)},
-    'Угловые':{'ТБ 8.5':+rand(1.7,2.1).toFixed(2),'ТБ 9.5':+rand(1.9,2.4).toFixed(2),'ТМ 9.5':+rand(1.5,1.9).toFixed(2)},
-    'Карточки':{'ТБ 3.5':+rand(1.6,2.2).toFixed(2),'ТБ 4.5':+rand(2.0,2.8).toFixed(2),'ТМ 4.5':+rand(1.4,1.8).toFixed(2)},
-    'Первый гол':{'Хозяева':+rand(1.5,2.0).toFixed(2),'Гости':+rand(1.6,2.2).toFixed(2),'Без голов':+rand(7,11).toFixed(2)},
-    'Последний гол':{'Хозяева':+rand(1.5,2.0).toFixed(2),'Гости':+rand(1.6,2.2).toFixed(2),'Без голов':+rand(7,11).toFixed(2)}
-  };
-}
-function genFootballEvents(){
-  const types=['Гол','Жёлтая карточка','Красная карточка','Замена','Угловой'];
-  const n=randInt(1,5);const arr=[];
-  for(let i=0;i<n;i++){
-    arr.push({minute:randInt(1,90),type:pick(types),team:randInt(1,2)===1?'t1':'t2'});
+ const body=addBox(g,0,h/2,0,w,h,d,mat(color));
+ addBox(g,0,h+.25,0,w+.8,.5,d+.8,M.dark);
+
+ // Фасадные окна
+ const rows=Math.floor((h-2)/3.2);
+ const cols=Math.floor((w-2)/3.2);
+
+ for(let row=0;row<rows;row++){
+  for(let col=0;col<cols;col++){
+   const wx=-w/2+1.5+col*3.2;
+   const wy=2.3+row*3.2;
+   addBox(g,wx,wy,-d/2-.055,1.7,1.8,.1,M.glass,false);
+   addBox(g,wx,wy,-d/2-.12,.08,1.9,.1,M.metal,false);
+   addBox(g,wx,wy,-d/2-.12,1.8,.08,.1,M.metal,false);
   }
-  return arr.sort((a,b)=>a.minute-b.minute);
-}
-function makeHockey(id){
-  const ts=Object.keys(HOCKEY_TEAMS);
-  let t1=pick(ts),t2=pick(ts);while(t2===t1)t2=pick(ts);
-  const league=HOCKEY_TEAMS[t1]===HOCKEY_TEAMS[t2]?HOCKEY_TEAMS[t1]:pick(HOCKEY_LEAGUES);
-  const start=futureDate();
-  const started=start.getTime()<Date.now();
-  return {
-    id,sport:'hockey',league,team1:t1,team2:t2,start,started,
-    period:started?randInt(1,3):0,
-    score:started?[randInt(0,5),randInt(0,5)]:[0,0],
-    odds:genOdds3(0.055),prevOdds:null,oddsHistory:[],
-    markets:buildHockeyMarkets(),
-    stats:started?{
-      shots:[randInt(10,40),randInt(10,40)],
-      penalties:[randInt(0,6),randInt(0,6)],
-      powerplay:[randInt(0,4),randInt(0,4)]
-    }:null
-  };
-}
-function buildHockeyMarkets(){
-  return {
-    'Победитель':{'П1':0,'X':1,'П2':2},
-    'С учётом ОТ':{'П1':+rand(1.8,2.5).toFixed(2),'П2':+rand(1.8,2.5).toFixed(2)},
-    'Тотал шайб':{'ТБ 4.5':+rand(1.5,2.0).toFixed(2),'ТБ 5.5':+rand(1.8,2.4).toFixed(2),'ТМ 5.5':+rand(1.5,1.9).toFixed(2)},
-    'Фора':{'Ф1 -1.5':+rand(2.0,3.0).toFixed(2),'Ф2 +1.5':+rand(1.3,1.7).toFixed(2),'Ф1 +1.5':+rand(1.2,1.6).toFixed(2)},
-    '1-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
-    '2-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
-    '3-й период':{'ТБ 1.5':+rand(1.9,2.5).toFixed(2),'ТМ 1.5':+rand(1.4,1.8).toFixed(2)},
-    'Результат периода':{'П1':+rand(1.8,2.5).toFixed(2),'X':+rand(3,4).toFixed(2),'П2':+rand(1.8,2.5).toFixed(2)},
-    'Удаления':{'ТБ 8.5':+rand(1.7,2.2).toFixed(2),'ТМ 8.5':+rand(1.5,1.9).toFixed(2)}
-  };
-}
-function makeUFC(id){
-  let a=pick(UFC_FIGHTERS),b=pick(UFC_FIGHTERS);while(b.name===a.name)b=pick(UFC_FIGHTERS);
-  const start=futureDate();
-  const started=start.getTime()<Date.now();
-  return {
-    id,sport:'ufc',league:'UFC',fighter1:a,fighter2:b,start,started,
-    round:started?randInt(1,5):0,
-    score:[0,0],
-    odds:genOdds2(0.045),prevOdds:null,oddsHistory:[],
-    markets:buildUFCMarkets(),
-    stats:null
-  };
-}
-function buildUFCMarkets(){
-  return {
-    'Победитель':{},
-    'Способ победы':{'KO/TKO':+rand(1.8,3).toFixed(2),'Сабмишн':+rand(2.5,4.5).toFixed(2),'Решение':+rand(1.6,2.6).toFixed(2)},
-    'Продолжительность':{'До 1:30':+rand(3,5).toFixed(2),'До 2:30':+rand(2,3.5).toFixed(2),'Полный бой':+rand(1.5,2.5).toFixed(2)},
-    'Количество раундов':{'3 раунда':+rand(1.3,1.6).toFixed(2),'5 раундов':+rand(2,3).toFixed(2)},
-    'Решение судей':{'Да':+rand(1.6,2.4).toFixed(2),'Нет':+rand(1.5,2.0).toFixed(2)}
-  };
-}
+ }
 
-// ---------------- ХРАНИЛИЩЕ ----------------
-let matches=[];let nextId=1;
-function initMatches(){
-  for(let i=0;i<50;i++)matches.push(makeFootball(nextId++));
-  for(let i=0;i<35;i++)matches.push(makeHockey(nextId++));
-  for(let i=0;i<15;i++)matches.push(makeUFC(nextId++));
-}
-initMatches();
+ // Цоколь и вход
+ addBox(g,0,.6,-d/2-.15,w,.5,.3,M.dark);
+ addBox(g,0,1.2,-d/2-.3,2.1,2.4,.15,M.glass);
 
-// ---------------- ИЗБРАННОЕ ----------------
-const FAV_KEY='sportpro_favs';
-function getFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch{return[]}}
-function setFavs(a){localStorage.setItem(FAV_KEY,JSON.stringify(a))}
-function toggleFav(id){
-  const f=getFavs();const i=f.indexOf(id);
-  if(i>=0)f.splice(i,1);else f.push(id);
-  setFavs(f);renderCurrent();
-}
-function isFav(id){return getFavs().includes(id)}
-
-// ---------------- СОСТОЯНИЕ ----------------
-let state={view:'football',league:null,matchId:null,detailTab:'overview'};
-
-// ---------------- ОБНОВЛЕНИЕ КОЭФФИЦИЕНТОВ ----------------
-function tickOdds(){
-  matches.forEach(m=>{
-    if(Math.random()>0.4)return;
-    const old=[...m.odds];
-    const next=m.sport==='ufc'?genOdds2():genOdds3(m.sport==='football'?0.05:0.055);
-    m.prevOdds=old;m.odds=next;
-    m.oddsHistory.unshift({ts:Date.now(),odds:next,prev:old});
-    if(m.oddsHistory.length>20)m.oddsHistory.pop();
+ // Вывеска
+ if(type!=='house'){
+  addBox(g,0,h*.48,-d/2-.22,w*.8,.85,.25,M.dark);
+  const sign=addBox(g,0,h*.48+.15,-d/2-.38,w*.75,.58,.08,
+   mat(type==='parcel'?0x7d36b1:type==='food'?0xb8392f:0x238b51)
+  );
+  storefronts.push({
+   mesh:sign,x,z,name,type,
+   entrance:new THREE.Vector3(x,z-d/2-3)
   });
-  renderCurrent();
-}
-setInterval(tickOdds,6000);
-
-// ---------------- ЧАСЫ ----------------
-setInterval(()=>document.getElementById('clock').innerHTML=mskClock()+' <b>МСК</b>',1000);
-document.getElementById('clock').innerHTML=mskClock()+' <b>МСК</b>';
-
-// ---------------- LIVE-СИМУЛЯЦИЯ ----------------
-function tickLive(){
-  matches.forEach(m=>{
-    if(!m.started)return;
-    if(m.sport==='football'){
-      if(m.minute<90){if(Math.random()>0.85)m.minute=Math.min(90,m.minute+randInt(1,3));}
-      if(m.stats){
-        if(Math.random()>0.9){const s=randInt(0,1);m.stats.shots[s]++;}
-        if(Math.random()>0.95){const s=randInt(0,1);m.stats.corners[s]++;}
-      }
-    }else if(m.sport==='hockey'){
-      if(m.stats&&Math.random()>0.92){const s=randInt(0,1);m.stats.shots[s]++;}
-      if(m.period<3&&Math.random()>0.95)m.period++;
-    }else if(m.sport==='ufc'){
-      if(m.round<5&&Math.random()>0.97)m.round++;
-    }
-  });
-  if(state.view==='live')renderCurrent();
-}
-setInterval(tickLive,4000);
-
-// ---------------- УТИЛИТЫ ОТОБРАЖЕНИЯ ----------------
-function oddClass(m,i){
-  if(!m.prevOdds||m.prevOdds[i]===undefined)return '';
-  if(m.odds[i]>m.prevOdds[i])return 'up';
-  if(m.odds[i]<m.prevOdds[i])return 'down';
-  return '';
-}
-function renderMatchCard(m){
-  if(m.sport==='ufc'){
-    const f1=m.fighter1,f2=m.fighter2;
-    return `<div class="ufc-card" onclick="openMatch(${m.id})" style="position:relative">
-      <div class="fav-btn ${isFav(m.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${m.id})">★</div>
-      <div class="fighter">
-        <div class="fighter-photo">${f1.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
-        <div class="fighter-name">${escapeHtml(f1.name)}</div>
-        <div class="fighter-country">${escapeHtml(f1.country)} · ${escapeHtml(f1.weight)}</div>
-      </div>
-      <div style="text-align:center">
-        <div class="vs">VS</div>
-        <div class="ufc-meta">${mskDateTime(m.start)}<br>${timeUntil(m.start)||'LIVE'}</div>
-      </div>
-      <div class="fighter">
-        <div class="fighter-photo">${f2.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
-        <div class="fighter-name">${escapeHtml(f2.name)}</div>
-        <div class="fighter-country">${escapeHtml(f2.country)} · ${escapeHtml(f2.weight)}</div>
-      </div>
-      <div class="ufc-odds">
-        <div class="odd-btn" style="flex:1"><span class="lbl">${escapeHtml(f1.name.split(' ')[0])}</span><span class="val ${oddClass(m,0)}">${fmtOdd(m.odds[0])}</span></div>
-        <div class="odd-btn" style="flex:1"><span class="lbl">${escapeHtml(f2.name.split(' ')[0])}</span><span class="val ${oddClass(m,1)}">${fmtOdd(m.odds[1])}</span></div>
-      </div>
-    </div>`;
+ }
+ // Балконы
+ if(type==='house'){
+  for(let row=0;row<Math.min(rows,5);row++){
+   for(let col=0;col<Math.min(cols,4);col++){
+    const bx=-w/2+2+col*3.2;
+    const by=3+row*3.2;
+    addBox(g,bx,by,-d/2-.65,2.1,.12,.9,M.concrete);
+    addBox(g,bx,by+.55,-d/2-1.05,2,.9,.07,M.metal,false);
+   }
   }
-  const status=m.started
-    ?`<span class="live"><span class="live-dot"></span>LIVE ${m.sport==='football'?m.minute+"'":m.period+"-й период"}</span>`
-    :`<span>${timeUntil(m.start)||'скоро'} · ${mskTime(m.start)} МСК</span>`;
-  return `<div class="match" onclick="openMatch(${m.id})" style="position:relative">
-    <div class="fav-btn ${isFav(m.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${m.id})">★</div>
-    <div class="match-head">
-      <span>${escapeHtml(m.league)}</span><span>·</span>${status}
-      <span class="demo-badge">ДЕМО</span>
-    </div>
-    <div class="match-body">
-      <div class="teams">
-        <div class="team">
-          <img class="team-logo" src="${logoFor(m.team1)}" alt="" loading="lazy">
-          <span>${escapeHtml(m.team1)}</span>
-          ${m.started?`<span class="score">${m.score[0]}</span>`:''}
-        </div>
-        <div class="team">
-          <img class="team-logo" src="${logoFor(m.team2)}" alt="" loading="lazy">
-          <span>${escapeHtml(m.team2)}</span>
-          ${m.started?`<span class="score">${m.score[1]}</span>`:''}
-        </div>
-      </div>
-      <div class="odds-grid">
-        <div class="odd-btn"><span class="lbl">П1</span><span class="val ${oddClass(m,0)}">${fmtOdd(m.odds[0])}</span></div>
-        <div class="odd-btn"><span class="lbl">X</span><span class="val ${oddClass(m,1)}">${fmtOdd(m.odds[1])}</span></div>
-        <div class="odd-btn"><span class="lbl">П2</span><span class="val ${oddClass(m,2)}">${fmtOdd(m.odds[2])}</span></div>
-      </div>
-    </div>
-  </div>`;
+ }
+
+ buildings.push({x,z,w,d,h,type,name});
+ return g;
 }
 
-// ---------------- POPULAR ----------------
-function renderPopular(){
-  const pops=matches.filter(m=>m.sport===state.view).slice(0,6);
-  if(!pops.length)return '';
-  return `<div class="section">
-    <div class="section-title">Популярное</div>
-    <div class="pop-strip">
-      ${pops.map(m=>{
-        if(m.sport==='ufc')return `<div class="pop-card" onclick="openMatch(${m.id})">
-          <div class="pop-league">UFC</div>
-          <div class="pop-teams">${escapeHtml(m.fighter1.name.split(' ')[0])} — ${escapeHtml(m.fighter2.name.split(' ')[0])}</div>
-          <div class="pop-odds"><div>${fmtOdd(m.odds[0])}</div><div>${fmtOdd(m.odds[1])}</div></div>
-        </div>`;
-        return `<div class="pop-card" onclick="openMatch(${m.id})">
-          <div class="pop-league">${escapeHtml(m.league)}</div>
-          <div class="pop-teams">${escapeHtml(m.team1)} — ${escapeHtml(m.team2)}</div>
-          <div class="pop-odds"><div>${fmtOdd(m.odds[0])}</div><div>${fmtOdd(m.odds[1])}</div><div>${fmtOdd(m.odds[2])}</div></div>
-        </div>`;
-      }).join('')}
-    </div>
-  </div>`;
+// Кварталы
+for(let bx=-150;bx<=150;bx+=90){
+ for(let bz=-150;bz<=150;bz+=90){
+  if(Math.abs(bx)<60&&Math.abs(bz)<60)continue;
+  const w=24+Math.random()*12;
+  const d=23+Math.random()*12;
+  const h=12+Math.random()*35;
+  const colors=[0xc4b8a7,0xaab8c2,0xb7aa9c,0x9caaa8,0xc8c2b5];
+  createBuilding(bx,bz,w,d,h,colors[Math.floor(Math.random()*colors.length)]);
+ }
 }
 
-// ---------------- СПИСОК ЛИГ ----------------
-function renderLeagueChips(){
-  const leagues=state.view==='football'?FOOTBALL_LEAGUES:state.view==='hockey'?HOCKEY_LEAGUES:['UFC'];
-  return `<div class="chips" style="margin-bottom:12px">
-    <button class="${!state.league?'active':''}" onclick="setLeague(null)">Все</button>
-    ${leagues.map(l=>`<button class="${state.league===l?'active':''}" onclick="setLeague('${l}')">${escapeHtml(l)}</button>`).join('')}
-  </div>`;
+for(const s of shopData){
+ createBuilding(s.x,s.z,24,20,
+  s.type==='mall'?24:13,s.color,s.type,s.name);
 }
 
-// ---------------- ГЛАВНЫЙ РЕНДЕР ----------------
-function renderMain(){
-  const app=document.getElementById('app');
+/* ==============================
+   ДЕРЕВЬЯ И ГОРОДСКИЕ ОБЪЕКТЫ
+============================== */
 
-  // страница матча
-  if(state.matchId){
-    app.innerHTML=renderMatchDetail(state.matchId);
-    return;
+function tree(x,z){
+ const g=new THREE.Group();
+ g.position.set(x,0,z);
+ scene.add(g);
+ addCylinder(g,0,1.3,0,.23,.3,2.6,mat(0x68472f));
+ const crown=new THREE.Mesh(
+  new THREE.SphereGeometry(1.7,10,9),
+  M.tree
+ );
+ crown.position.y=3.1;
+ crown.scale.set(1,1.2,1);
+ crown.castShadow=true;
+ g.add(crown);
+ const crown2=new THREE.Mesh(
+  new THREE.SphereGeometry(1.1,9,8),M.leaf
+ );
+ crown2.position.set(.6,3.8,.2);
+ g.add(crown2);
+}
+for(let i=0;i<95;i++){
+ const x=(Math.random()-.5)*280;
+ const z=(Math.random()-.5)*280;
+ if(Math.abs(x%90)<15||Math.abs(z%90)<15)continue;
+ tree(x,z);
+}
+
+// Фонари
+function lamp(x,z){
+ addCylinder(scene,x,2.8,z,.09,.13,5.6,M.dark);
+ addBox(scene,x+.6,5.5,z,1.4,.15,.4,M.metal);
+ const bulb=new THREE.Mesh(
+  new THREE.SphereGeometry(.15,8,8),
+  new THREE.MeshBasicMaterial({color:0xffe6a3})
+ );
+ bulb.position.set(x+.6,5.35,z);
+ scene.add(bulb);
+}
+for(let x=-140;x<=140;x+=28){
+ for(const z of [-14,14])lamp(x,z);
+}
+for(let z=-140;z<=140;z+=28){
+ for(const x of [-14,14])lamp(x,z);
+}
+
+/* ==============================
+   СВЕТОФОРЫ
+============================== */
+
+const trafficLights=[];
+function trafficLight(x,z){
+ const g=new THREE.Group();
+ g.position.set(x,0,z);
+ scene.add(g);
+ addCylinder(g,0,2,0,.09,.11,4,M.dark);
+ addBox(g,0,4.2,0,.65,1.7,.45,M.dark);
+ const bulbs=[];
+ [0xff3333,0xffd33e,0x36d66a].forEach((c,i)=>{
+  const b=new THREE.Mesh(
+   new THREE.SphereGeometry(.16,12,10),
+   new THREE.MeshBasicMaterial({color:c})
+  );
+  b.position.set(0,4.75-i*.5,.25);
+  g.add(b);
+  bulbs.push(b);
+ });
+ trafficLights.push(bulbs);
+}
+for(const x of [-10,10])for(const z of [-10,10])trafficLight(x,z);
+
+/* ==============================
+   ИГРОК
+============================== */
+
+const player=new THREE.Group();
+scene.add(player);
+
+const playerBody=addCylinder(player,0,1,0,.35,.4,1.3,mat(0x283e57));
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.27,16,12),mat(0xe4b28c)
+);
+head.position.y=1.85;
+player.add(head);
+
+// Курьерская сумка
+const courierBag=addBox(player,0,1.25,-.42,.8,.8,.4,mat(0xffc72d));
+addBox(player,0,1.27,-.64,.45,.4,.03,M.dark,false);
+
+player.position.set(0,0,22);
+
+/* ==============================
+   ЭЛЕКТРОВЕЛОСИПЕД
+============================== */
+
+const bicycle=new THREE.Group();
+scene.add(bicycle);
+bicycle.visible=false;
+
+const wheels=[];
+for(const z of [-.8,.8]){
+ const wheel=new THREE.Mesh(
+  new THREE.TorusGeometry(.48,.065,10,24),M.dark
+ );
+ wheel.rotation.y=Math.PI/2;
+ wheel.position.set(0,.5,z);
+ bicycle.add(wheel);
+ wheels.push(wheel);
+}
+const frame=mat(0x267ca8,.4,.5);
+
+function bikeRod(a,b,r=.045){
+ const v=new THREE.Vector3().subVectors(b,a);
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(r,r,v.length(),8),frame
+ );
+ m.position.copy(a).add(b).multiplyScalar(.5);
+ m.quaternion.setFromUnitVectors(
+  new THREE.Vector3(0,1,0),v.normalize()
+ );
+ bicycle.add(m);
+}
+const A=new THREE.Vector3(0,.5,-.8);
+const B=new THREE.Vector3(0,.5,.8);
+const C=new THREE.Vector3(0,1.05,0);
+bikeRod(A,B);bikeRod(A,C);bikeRod(C,B);
+bikeRod(C,new THREE.Vector3(0,1.1,1));
+addBox(bicycle,0,1.2,-.8,1,.65,.55,mat(0xffc72d));
+
+// Багажник
+addBox(bicycle,0,1,-1,.55,.12,.7,M.metal);
+
+/* ==============================
+   МАШИНЫ И ДОРОЖНОЕ ДВИЖЕНИЕ
+============================== */
+
+const cars=[];
+function createCar(color){
+ const g=new THREE.Group();
+ const body=addBox(g,0,.75,0,2.05,.85,4,mat(color));
+ addBox(g,0,1.35,-.1,1.7,.65,2.2,M.glass);
+ for(const x of [-1,1]){
+  for(const z of [-1.25,1.25]){
+   const w=new THREE.Mesh(
+    new THREE.CylinderGeometry(.31,.31,.2,12),M.dark
+   );
+   w.rotation.z=Math.PI/2;
+   w.position.set(x,.35,z);
+   g.add(w);
   }
-  // избранное
-  if(state.view==='favorites'){
-    const favs=matches.filter(m=>isFav(m.id));
-    app.innerHTML=`<div class="section"><div class="section-title">Избранное <span class="meta">${favs.length}</span></div>
-      ${favs.length?`<div class="match-list">${favs.map(renderMatchCard).join('')}</div>`
-      :`<div class="empty"><h3>Пусто</h3><p>Нажми ★ на карточке события</p></div>`}</div>`;
-    return;
-  }
-  // админ
-  if(state.view==='admin'){
-    app.innerHTML=renderAdmin();
-    return;
-  }
-  // профиль
-  if(state.view==='profile'){
-    app.innerHTML=renderProfile();
-    return;
-  }
-  // live
-  if(state.view==='live'){
-    const live=matches.filter(m=>m.started);
-    app.innerHTML=`<div class="section"><div class="section-title">LIVE-симуляция <span class="meta">${live.length} событий</span></div>
-      ${live.length?`<div class="match-list">${live.map(renderMatchCard).join('')}</div>`
-      :`<div class="empty"><h3>Событий нет</h3><p>Все матчи в статусе «скоро»</p></div>`}</div>`;
-    return;
-  }
-  // результаты
-  if(state.view==='results'){
-    const done=matches.filter(m=>m.started).slice(0,25);
-    app.innerHTML=`<div class="section"><div class="section-title">Последние результаты</div>
-      ${done.length?`<div class="match-list">${done.map(renderMatchCard).join('')}</div>`
-      :`<div class="empty"><h3>Завершённых нет</h3></div>`}</div>`;
-    return;
-  }
-  // спортивные линии
-  let list=matches.filter(m=>m.sport===state.view);
-  if(state.league)list=list.filter(m=>m.league===state.league);
-  list=list.slice(0,40);
-  app.innerHTML=renderPopular()+renderLeagueChips()+
-    `<div class="section">
-      <div class="section-title">Спортивная линия <span class="meta">${list.length} событий · ДЕМО</span></div>
-      <div class="match-list">${list.map(renderMatchCard).join('')}</div>
-    </div>`;
+ }
+ scene.add(g);
+ return g;
+}
+for(let i=0;i<14;i++){
+ const car=createCar([0xc74738,0xe3e4df,0x34506c,0x868c92,0x23282d][i%5]);
+ cars.push({
+  obj:car,
+  lane:i%2?4:-4,
+  z:-145+i*21,
+  direction:i%2?1:-1,
+  axis:i%3===0?'x':'z',
+  speed:5+Math.random()*5
+ });
 }
 
-function renderCurrent(){
-  const y=window.scrollY;
-  renderMain();
-  window.scrollTo(0,y);
+/* ==============================
+   ПРОХОЖИЕ
+============================== */
+
+const pedestrians=[];
+const skinColors=[0xd5a17e,0x95684c,0xe2b995];
+const clothes=[0x526d85,0x765d77,0x496b4f,0x8c634f,0x343e49];
+
+function createPedestrian(x,z){
+ const g=new THREE.Group();
+ const torso=addCylinder(
+  g,0,.85,0,.24,.28,1.05,
+  mat(clothes[Math.floor(Math.random()*clothes.length)])
+ );
+ const h=new THREE.Mesh(
+  new THREE.SphereGeometry(.2,12,10),
+  mat(skinColors[Math.floor(Math.random()*3)])
+ );
+ h.position.y=1.55;
+ g.add(h);
+ scene.add(g);
+ g.position.set(x,0,z);
+ pedestrians.push({
+  obj:g,
+  angle:Math.random()*Math.PI*2,
+  speed:.7+Math.random()*1.1,
+  timer:Math.random()*5
+ });
+}
+for(let i=0;i<55;i++){
+ let x=(Math.random()-.5)*280;
+ let z=(Math.random()-.5)*280;
+ if(Math.abs(x%90)<14)x+=Math.sign(x||1)*14;
+ if(Math.abs(z%90)<14)z+=Math.sign(z||1)*14;
+ createPedestrian(x,z);
 }
 
-// ---------------- ДЕТАЛИ МАТЧА ----------------
-function renderMatchDetail(id){
-  const m=matches.find(x=>x.id===id);
-  if(!m)return `<div class="empty"><h3>Матч не найден</h3></div>`;
-  const isUFC=m.sport==='ufc';
-  const head=isUFC?`
-    <div class="detail-head" style="grid-template-columns:1fr auto 1fr">
-      <div class="detail-team">
-        <div class="fighter-photo" style="width:64px;height:64px">${m.fighter1.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
-        <div class="detail-name">${escapeHtml(m.fighter1.name)}</div>
-        <div style="font-size:11px;color:var(--muted)">${escapeHtml(m.fighter1.country)} · ${escapeHtml(m.fighter1.record)}</div>
-      </div>
-      <div style="text-align:center">
-        <div class="detail-score">VS</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px">${mskDateTime(m.start)}</div>
-        <div style="font-size:11px;color:var(--accent);margin-top:4px">${m.started?'LIVE · раунд '+m.round:(timeUntil(m.start)||'скоро')}</div>
-      </div>
-      <div class="detail-team">
-        <div class="fighter-photo" style="width:64px;height:64px">${m.fighter2.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
-        <div class="detail-name">${escapeHtml(m.fighter2.name)}</div>
-        <div style="font-size:11px;color:var(--muted)">${escapeHtml(m.fighter2.country)} · ${escapeHtml(m.fighter2.record)}</div>
-      </div>
-    </div>`:`
-    <div class="detail-head">
-      <div class="detail-team">
-        <div class="detail-logo"><img src="${logoFor(m.team1)}" style="width:100%;height:100%"></div>
-        <div class="detail-name">${escapeHtml(m.team1)}</div>
-      </div>
-      <div style="text-align:center">
-        <div class="detail-score">${m.started?m.score[0]+' : '+m.score[1]:'— : —'}</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px">${mskDateTime(m.start)}</div>
-        <div style="font-size:11px;color:${m.started?'var(--red)':'var(--accent)'};margin-top:4px">${m.started?(m.sport==='football'?`LIVE · ${m.minute}'`:`LIVE · ${m.period}-й период`):(timeUntil(m.start)||'скоро')}</div>
-      </div>
-      <div class="detail-team">
-        <div class="detail-logo"><img src="${logoFor(m.team2)}" style="width:100%;height:100%"></div>
-        <div class="detail-name">${escapeHtml(m.team2)}</div>
-      </div>
-    </div>`;
+/* ==============================
+   ЗАКАЗЫ
+============================== */
 
-  const tabs=['overview','stats','events','markets','history'];
-  const tabNames={overview:'Обзор',stats:'Статистика',events:'События',markets:'Рынки',history:'История'};
-  let body='';
+let money=0;
+let completed=0;
+let rating=4.8;
+let order=null;
+let orderStage='none';
+let mode='walk';
+let battery=100;
+let gameTime=9*60;
 
-  if(state.detailTab==='overview'){
-    body=renderMarketsGroup(m,'Основные исходы',true)+
-      `<div class="margin-box">
-        Сумма вероятностей: <b>${calcMargin(m.odds).sum.toFixed(4)}</b><br>
-        Маржа: <b>${calcMargin(m.odds).margin.toFixed(2)}%</b><br>
-        Последнее обновление: ${mskClock()}
-      </div>`;
-  } else if(state.detailTab==='stats'){
-    if(m.stats){
-      if(m.sport==='football'){
-        body=`<div class="live-stats">
-          <div class="stat-row"><span>Удары</span><span class="v">${m.stats.shots[0]} - ${m.stats.shots[1]}</span></div>
-          <div class="stat-row"><span>Угловые</span><span class="v">${m.stats.corners[0]} - ${m.stats.corners[1]}</span></div>
-          <div class="stat-row"><span>Владение</span><span class="v">${m.stats.possession[0]}% - ${100-m.stats.possession[0]}%</span></div>
-          <div class="stat-row"><span>Карточки</span><span class="v">${m.stats.cards[0]} - ${m.stats.cards[1]}</span></div>
-        </div>`;
-      }else{
-        body=`<div class="live-stats">
-          <div class="stat-row"><span>Броски</span><span class="v">${m.stats.shots[0]} - ${m.stats.shots[1]}</span></div>
-          <div class="stat-row"><span>Удаления</span><span class="v">${m.stats.penalties[0]} - ${m.stats.penalties[1]}</span></div>
-          <div class="stat-row"><span>Большинство</span><span class="v">${m.stats.powerplay[0]} - ${m.stats.powerplay[1]}</span></div>
-          <div class="stat-row"><span>Период</span><span class="v">${m.period}</span></div>
-        </div>`;
-      }
-    }else body=`<div class="empty">Матч ещё не начался</div>`;
-  } else if(state.detailTab==='events'){
-    if(m.events&&m.events.length){
-      body=`<div style="display:flex;flex-direction:column;gap:6px">${m.events.map(e=>
-        `<div class="stat-row"><span>${e.minute}' — ${escapeHtml(e.type)}</span><span class="v">${e.team==='t1'?escapeHtml(m.team1):escapeHtml(m.team2)}</span></div>`
-      ).join('')}</div>`;
-    }else body=`<div class="empty">Событий пока нет</div>`;
-  } else if(state.detailTab==='markets'){
-    body=Object.entries(m.markets).map(([name,odds])=>renderMarketsGroup(m,name)).join('');
-  } else if(state.detailTab==='history'){
-    if(m.oddsHistory&&m.oddsHistory.length){
-      body=`<div style="display:flex;flex-direction:column;gap:4px">${m.oddsHistory.slice(0,10).map((h,i)=>{
-        const prev=h.prev.map(o=>o.toFixed(2)).join(' / ');
-        const cur=h.odds.map(o=>o.toFixed(2)).join(' / ');
-        const t=new Date(h.ts);const tStr=mskTime(t)+':'+pad(t.getSeconds());
-        return `<div class="history">[${tStr}] <span>${prev}</span> → ${cur}</div>`;
-      }).join('')}</div>`;
-    }else body=`<div class="empty">История пуста</div>`;
+const destinations=[
+ {x:130,z:-130,name:'ЖК Центральный',flat:42},
+ {x:-130,z:130,name:'Жилой комплекс Северный',flat:17},
+ {x:130,z:130,name:'Дом на Центральной',flat:86},
+ {x:-130,z:-130,name:'ЖК Городской',flat:23},
+ {x:0,z:-130,name:'Жилой дом',flat:51}
+];
+
+function showNotification(text){
+ const el=document.getElementById('notification');
+ el.textContent=text;
+ el.classList.add('show');
+ setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+function updateUI(){
+ document.getElementById('money').textContent=money+' ₽';
+ document.getElementById('rating').textContent=rating.toFixed(1)+' ★';
+ document.getElementById('orders').textContent=completed;
+ document.getElementById('transport').textContent=
+  mode==='bike'?'Электровелосипед':'Пешком';
+ document.getElementById('battery').textContent=Math.floor(battery)+'%';
+
+ const title=document.getElementById('orderTitle');
+ const text=document.getElementById('orderText');
+ const progress=document.getElementById('progressBar');
+
+ if(!order){
+  title.textContent='Ожидание заказов';
+  text.textContent='Найди магазин или ресторан и подойди к его входу. Нажми E, чтобы получить заказ.';
+  progress.style.width='0%';
+ }else if(orderStage==='pickup'){
+  title.textContent='📦 Забрать заказ';
+  text.textContent=`Зайди в ${order.shop.name} и получи пакет.`;
+  progress.style.width='20%';
+ }else if(orderStage==='delivery'){
+  title.textContent='🚴 Доставка клиенту';
+  text.textContent=`Адрес: ${order.destination.name}. Квартира ${order.destination.flat}.`;
+  progress.style.width='65%';
+ }else if(orderStage==='entrance'){
+  title.textContent='🏢 Подъезд';
+  text.textContent=`Поднимись на ${order.floor} этаж. Выбери лифт или лестницу.`;
+  progress.style.width='80%';
+ }else if(orderStage==='door'){
+  title.textContent='🚪 Передать заказ';
+  text.textContent=`Квартира ${order.destination.flat}. Клиент ожидает заказ.`;
+  progress.style.width='95%';
+ }
+}
+
+function openModal(title,text,buttons){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ const el=document.getElementById('modalButtons');
+ el.innerHTML='';
+ for(const b of buttons){
+  const btn=document.createElement('button');
+  btn.textContent=b.label;
+  if(b.secondary)btn.className='secondary';
+  btn.onclick=()=>{
+   closeModal();
+   b.action();
+  };
+  el.appendChild(btn);
+ }
+ document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+}
+
+function getNearestShop(){
+ let best=null,dist=Infinity;
+ for(const s of storefronts){
+  const d=player.position.distanceTo(s.entrance);
+  if(d<dist){dist=d;best=s}
+ }
+ return dist<8?best:null;
+}
+
+const destinationMarker=new THREE.Mesh(
+ new THREE.CylinderGeometry(1,1,.15,24),
+ new THREE.MeshBasicMaterial({color:0x39e878})
+);
+destinationMarker.position.y=.2;
+destinationMarker.visible=false;
+scene.add(destinationMarker);
+
+function interact(){
+ if(document.getElementById('modal').style.display==='flex')return;
+
+ if(!order){
+  const shop=getNearestShop();
+  if(!shop){
+   showNotification('Подойди ближе ко входу магазина');
+   return;
   }
+  const payout=shop.type==='parcel'?350:
+   shop.type==='food'?290:270;
 
-  return `<div style="margin-bottom:10px">
-    <button class="btn ghost" onclick="closeMatch()">← Назад к линии</button>
-  </div>
-  <div class="detail">
-    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">${escapeHtml(m.league)} · ДЕМО</div>
-    ${head}
-    <div class="tabs" style="margin-top:14px">
-      ${tabs.map(t=>`<button class="${state.detailTab===t?'active':''}" onclick="setTab('${t}')">${tabNames[t]}</button>`).join('')}
-    </div>
-    ${body}
-  </div>`;
+  const destination=destinations[
+   Math.floor(Math.random()*destinations.length)
+  ];
+
+  order={
+   shop,
+   payout,
+   destination,
+   floor:2+Math.floor(Math.random()*12),
+   tipChance:.35
+  };
+  orderStage='pickup';
+
+  openModal(
+   'НОВЫЙ ЗАКАЗ',
+   `Откуда: ${shop.name}. Оплата ${payout} ₽. Получатель: ${destination.name}, квартира ${destination.flat}. Возможны чаевые.`,
+   [
+    {label:'ПРИНЯТЬ',action:()=>{
+     orderStage='pickup';
+     updateUI();
+     showNotification('Заказ принят! Забери посылку.');
+    }},
+    {label:'ОТКАЗАТЬСЯ',secondary:true,action:()=>{
+     order=null;
+     orderStage='none';
+     updateUI();
+    }}
+   ]
+  );
+  return;
+ }
+
+ if(orderStage==='pickup'){
+  const d=player.position.distanceTo(order.shop.entrance);
+  if(d>10){
+   showNotification('Подойди ко входу пункта выдачи');
+   return;
+  }
+  openModal(
+   'ЗАКАЗ ПОЛУЧЕН',
+   'Сотрудник передал тебе пакет. Заказ помещён в курьерскую сумку. Теперь доставь его клиенту.',
+   [{label:'НАЧАТЬ ДОСТАВКУ',action:()=>{
+    orderStage='delivery';
+    destinationMarker.position.set(
+     order.destination.x,.2,order.destination.z
+    );
+    destinationMarker.visible=true;
+    updateUI();
+   }}]
+  );
+  return;
+ }
+
+ if(orderStage==='delivery'){
+  const d=Math.hypot(
+   player.position.x-order.destination.x,
+   player.position.z-order.destination.z
+  );
+  if(d>12){
+   showNotification('Ты ещё не приехал по адресу!');
+   return;
+  }
+  openModal(
+   'ПОДЪЕЗД',
+   'Ты прибыл к дому. Как поднимешься на этаж '+order.floor+'?',
+   [
+    {label:'🛗 ЛИФТ',action:()=>enterBuilding('Лифт')},
+    {label:'ЛЕСТНИЦА',secondary:true,action:()=>enterBuilding('Лестница')}
+   ]
+  );
+  return;
+ }
+
+ if(orderStage==='door'){
+  finishDelivery();
+ }
 }
 
-function renderMarketsGroup(m,name,main=false){
-  const group=m.markets[name];
-  if(!group)return '';
-  const entries=Object.entries(group);
-  if(!entries.length)return '';
-  return `<div class="market-group">
-    <div class="market-title">${escapeHtml(name)}</div>
-    <div class="market-odds">
-      ${entries.map(([lbl,val])=>{
-        let v=val;
-        if(main&&typeof val==='number')v=m.odds[val];
-        return `<div class="market-odd"><span class="l">${escapeHtml(lbl)}</span><span class="v">${fmtOdd(v)}</span></div>`;
-      }).join('')}
-    </div>
-  </div>`;
+function enterBuilding(method){
+ orderStage='door';
+ updateUI();
+ showNotification(method+': ты на нужном этаже');
+ openModal(
+  'КВАРТИРА '+order.destination.flat,
+  'Клиент открыл дверь. Передай ему заказ.',
+  [{
+   label:'ПЕРЕДАТЬ ЗАКАЗ',
+   action:finishDelivery
+  }]
+ );
 }
 
-// ---------------- АДМИН ----------------
-function renderAdmin(){
-  return `<div class="section">
-    <div class="section-title">Админ-панель (демо)</div>
-    <div class="admin-grid">
-      <div class="admin-card">
-        <div style="font-weight:700;margin-bottom:8px">Новое событие</div>
-        <label>Вид спорта</label>
-        <select id="admSport"><option value="football">Футбол</option><option value="hockey">Хоккей</option><option value="ufc">UFC</option></select>
-        <label>Лига</label>
-        <input id="admLeague" placeholder="АПЛ / NHL / UFC">
-        <label>Команда 1 / Боец 1</label>
-        <input id="admT1">
-        <label>Команда 2 / Боец 2</label>
-        <input id="admT2">
-        <label>Через (часов)</label>
-        <input id="admHours" type="number" value="3" min="0" max="72">
-        <button class="btn" style="width:100%;margin-top:12px" onclick="adminAdd()">Добавить</button>
-      </div>
-      <div class="admin-card">
-        <div style="font-weight:700;margin-bottom:8px">Настройки генератора</div>
-        <label>Маржа футбола (%)</label>
-        <input id="admMarginF" type="number" value="5" min="1" max="15" step="0.5">
-        <label>Маржа хоккея (%)</label>
-        <input id="admMarginH" type="number" value="5.5" min="1" max="15" step="0.5">
-        <label>Интервал обновления кэфов (сек)</label>
-        <input id="admInterval" type="number" value="6" min="2" max="60">
-        <button class="btn" style="width:100%;margin-top:12px" onclick="adminSaveSettings()">Сохранить</button>
-      </div>
-      <div class="admin-card">
-        <div style="font-weight:700;margin-bottom:8px">Статистика</div>
-        <div class="row"><span>Всего событий</span><b>${matches.length}</b></div>
-        <div class="row"><span>Футбол</span><b>${matches.filter(m=>m.sport==='football').length}</b></div>
-        <div class="row"><span>Хоккей</span><b>${matches.filter(m=>m.sport==='hockey').length}</b></div>
-        <div class="row"><span>UFC</span><b>${matches.filter(m=>m.sport==='ufc').length}</b></div>
-        <div class="row"><span>LIVE</span><b>${matches.filter(m=>m.started).length}</b></div>
-        <button class="btn danger" style="width:100%;margin-top:12px" onclick="adminReset()">Сбросить всё</button>
-      </div>
-    </div>
-    <div class="section-title" style="margin-top:16px">Последние 10 событий</div>
-    <div class="match-list">${matches.slice(-10).map(renderMatchCard).join('')}</div>
-  </div>`;
+function finishDelivery(){
+ const tip=Math.random()<order.tipChance?
+  [50,70,100,150,200][Math.floor(Math.random()*5)]:0;
+
+ money+=order.payout+tip;
+ completed++;
+ if(Math.random()<.25)rating=Math.min(5,rating+.1);
+
+ order=null;
+ orderStage='none';
+ destinationMarker.visible=false;
+ updateUI();
+
+ if(tip){
+  showNotification('Доставка выполнена! Чаевые: '+tip+' ₽');
+ }else{
+  showNotification('Заказ выполнен. Клиент забрал посылку.');
+ }
 }
-function adminAdd(){
-  const sport=document.getElementById('admSport').value;
-  const league=document.getElementById('admLeague').value||'DEMO';
-  const t1=document.getElementById('admT1').value||'Команда 1';
-  const t2=document.getElementById('admT2').value||'Команда 2';
-  const hours=+document.getElementById('admHours').value||3;
-  const start=new Date(Date.now()+hours*3600e3);
-  if(sport==='ufc'){
-    matches.push({id:nextId++,sport:'ufc',league,start,started:false,
-      fighter1:{name:t1,country:'—',weight:'—',record:'0-0-0'},
-      fighter2:{name:t2,country:'—',weight:'—',record:'0-0-0'},
-      round:0,score:[0,0],odds:genOdds2(),prevOdds:null,oddsHistory:[],markets:buildUFCMarkets()});
+
+/* ==============================
+   УПРАВЛЕНИЕ
+============================== */
+
+const keys={};
+let yaw=0;
+let pitch=.18;
+let pointerLocked=false;
+let velocity=0;
+
+addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key.toLowerCase()==='e')interact();
+ if(e.key.toLowerCase()==='b')toggleBike();
+});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+renderer.domElement.addEventListener('click',()=>{
+ if(!document.getElementById('startScreen').style.display||
+ document.getElementById('startScreen').style.display==='none'){
+  renderer.domElement.requestPointerLock?.();
+ }
+});
+
+document.addEventListener('pointerlockchange',()=>{
+ pointerLocked=document.pointerLockElement===renderer.domElement;
+});
+
+document.addEventListener('mousemove',e=>{
+ if(!pointerLocked)return;
+ yaw-=e.movementX*.0022;
+ pitch-=e.movementY*.0018;
+ pitch=THREE.MathUtils.clamp(pitch,-.35,.8);
+});
+
+function toggleBike(){
+ if(orderStage==='door')return;
+ mode=mode==='walk'?'bike':'walk';
+ if(mode==='bike'){
+  bicycle.position.copy(player.position);
+  bicycle.visible=true;
+  player.visible=false;
+  showNotification('Ты пересел на электровелосипед');
+ }else{
+  player.position.copy(bicycle.position);
+  bicycle.visible=false;
+  player.visible=true;
+  showNotification('Ты оставил велосипед');
+ }
+ updateUI();
+}
+
+/* Сенсорное управление */
+document.querySelectorAll('.mobile-key').forEach(btn=>{
+ const k=btn.dataset.key;
+ btn.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  keys[k]=true;
+ });
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+  btn.addEventListener(ev,()=>keys[k]=false);
+ });
+});
+
+/* ==============================
+   КАМЕРА И ПЕРЕДВИЖЕНИЕ
+============================== */
+
+const clock=new THREE.Clock();
+const cameraTarget=new THREE.Vector3();
+
+function updatePlayer(dt){
+ if(document.getElementById('modal').style.display==='flex')return;
+
+ const forward=(keys.w?1:0)-(keys.s?1:0);
+ const side=(keys.d?1:0)-(keys.a?1:0);
+
+ const moving=forward!==0||side!==0;
+ const sprint=keys.shift;
+
+ let speed=mode==='bike'?12:5;
+ if(sprint&&mode==='walk')speed=8;
+
+ velocity=THREE.MathUtils.lerp(
+  velocity,moving?speed:0,dt*5
+ );
+
+ const direction=new THREE.Vector3(
+  Math.sin(yaw),0,Math.cos(yaw)
+ );
+ const right=new THREE.Vector3(
+  Math.cos(yaw),0,-Math.sin(yaw)
+ );
+
+ const movement=new THREE.Vector3();
+ movement.addScaledVector(direction,-forward);
+ movement.addScaledVector(right,side);
+
+ if(movement.length()>0){
+  movement.normalize();
+  const target=mode==='bike'?bicycle:player;
+  target.position.addScaledVector(movement,velocity*dt);
+  target.rotation.y=Math.atan2(movement.x,movement.z);
+ }
+
+ const target=mode==='bike'?bicycle:player;
+
+ target.position.x=THREE.MathUtils.clamp(target.position.x,-158,158);
+ target.position.z=THREE.MathUtils.clamp(target.position.z,-158,158);
+
+ if(mode==='bike'){
+  battery=Math.max(0,battery-dt*.012);
+  if(battery<=0)mode='walk';
+ }
+
+ const cameraDistance=mode==='bike'?8:7;
+ cameraTarget.set(
+  target.position.x+Math.sin(yaw)*cameraDistance,
+  target.position.y+4+pitch*3,
+  target.position.z+Math.cos(yaw)*cameraDistance
+ );
+
+ camera.position.lerp(cameraTarget,1-Math.pow(.002,dt));
+ camera.lookAt(
+  target.position.x,
+  target.position.y+1.3,
+  target.position.z
+ );
+
+ document.getElementById('speed').textContent=
+  Math.round(velocity*(mode==='bike'?3.6:2.4));
+}
+
+/* ==============================
+   МАШИНЫ, ЛЮДИ, СВЕТОФОРЫ
+============================== */
+
+function updateWorld(dt,time){
+ for(const p of pedestrians){
+  p.timer-=dt;
+  if(p.timer<=0){
+   p.angle+=(Math.random()-.5)*2;
+   p.timer=2+Math.random()*5;
+  }
+  p.obj.position.x+=Math.cos(p.angle)*p.speed*dt;
+  p.obj.position.z+=Math.sin(p.angle)*p.speed*dt;
+ }
+
+ for(const car of cars){
+  car.z+=car.direction*car.speed*dt;
+  if(car.z>155)car.z=-155;
+  if(car.z< -155)car.z=155;
+
+  if(car.axis==='z'){
+   car.obj.position.set(car.lane,.05,car.z);
+   car.obj.rotation.y=car.direction>0?0:Math.PI;
   }else{
-    matches.push({id:nextId++,sport,league,team1:t1,team2:t2,start,started:false,
-      minute:0,period:0,score:[0,0],odds:genOdds3(),prevOdds:null,oddsHistory:[],
-      markets:sport==='football'?buildFootballMarkets():buildHockeyMarkets(),stats:null,events:[]});
+   car.obj.position.set(car.z,.05,car.lane);
+   car.obj.rotation.y=car.direction>0?Math.PI/2:-Math.PI/2;
   }
-  renderCurrent();alert('Событие добавлено');
-}
-function adminSaveSettings(){alert('Настройки сохранены (демо)')}
-function adminReset(){if(confirm('Сбросить все события?')){matches=[];nextId=1;initMatches();renderCurrent()}}
+ }
 
-// ---------------- ПРОФИЛЬ ----------------
-function renderProfile(){
-  return `<div class="section">
-    <div class="section-title">Профиль</div>
-    <div class="profile-card">
-      <div class="profile-head">
-        <div class="avatar">U</div>
-        <div>
-          <div class="profile-name">Демо-пользователь</div>
-          <div class="profile-sub">SPORTS PLATFORM PRO · демо-режим</div>
-        </div>
-      </div>
-      <div class="row"><span>Часовой пояс</span><b>Europe/Moscow (МСК)</b></div>
-      <div class="row"><span>Избранных</span><b>${getFavs().length}</b></div>
-      <div class="row"><span>Всего событий</span><b>${matches.length}</b></div>
-      <div class="row"><span>Тема</span><b>Тёмная</b></div>
-      <div class="row"><span>Баланс</span><b>Демо-режим</b></div>
-    </div>
-    <div class="profile-card">
-      <div style="font-weight:700;margin-bottom:12px">Настройки интерфейса</div>
-      <div class="row"><span>Уведомления</span><div class="switch on"></div></div>
-      <div class="row"><span>Показывать LIVE-статистику</span><div class="switch on"></div></div>
-      <div class="row"><span>Автообновление кэфов</span><div class="switch on"></div></div>
-    </div>
-  </div>`;
-}
-
-// ---------------- ПОИСК ----------------
-const searchInput=document.getElementById('searchInput');
-const searchResults=document.getElementById('searchResults');
-searchInput.oninput=()=>{
-  const q=searchInput.value.trim().toLowerCase();
-  if(!q){searchResults.classList.remove('on');return}
-  const found=[];
-  matches.forEach(m=>{
-    if(m.sport==='ufc'){
-      if(m.fighter1.name.toLowerCase().includes(q)||m.fighter2.name.toLowerCase().includes(q)){
-        found.push({label:`${m.fighter1.name} — ${m.fighter2.name}`,id:m.id});
-      }
-    }else{
-      if(m.team1.toLowerCase().includes(q)||m.team2.toLowerCase().includes(q)||m.league.toLowerCase().includes(q)){
-        found.push({label:`${m.team1} — ${m.team2} (${m.league})`,id:m.id});
-      }
-    }
+ trafficLights.forEach((ls,i)=>{
+  const phase=Math.floor((time+i*2)/7)%2;
+  ls.forEach((b,j)=>{
+   const active=(phase===0&&j===0)||(phase===1&&j===2);
+   b.material.color.setHex(active?
+    [0xff3333,0xffd33e,0x36d66a][j]:0x292929);
   });
-  if(!found.length){searchResults.innerHTML=`<div style="color:var(--muted)">Ничего не найдено</div>`;searchResults.classList.add('on');return}
-  searchResults.innerHTML=found.slice(0,8).map(f=>`<div onclick="openMatch(${f.id});document.getElementById('searchInput').value='';document.getElementById('searchResults').classList.remove('on')">${escapeHtml(f.label)}</div>`).join('');
-  searchResults.classList.add('on');
+ }
+}
+
+/* ==============================
+   МИНИ-КАРТА
+============================== */
+
+const map=document.getElementById('mapCanvas');
+const ctx=map.getContext('2d');
+
+function drawMap(){
+ const w=300,h=300;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#283b32';
+ ctx.fillRect(0,0,w,h);
+
+ const scale=1;
+ ctx.fillStyle='#515960';
+ for(let i=0;i<4;i++){
+  const p=30+i*80;
+  ctx.fillRect(p,0,17,h);
+  ctx.fillRect(0,p,w,17);
+ }
+
+ ctx.fillStyle='#b8b9b1';
+ for(let i=0;i<4;i++){
+  const p=22+i*80;
+  ctx.fillRect(p,0,5,h);
+  ctx.fillRect(0,p,w,5);
+ }
+
+ for(const s of storefronts){
+  const x=150+s.x*.65;
+  const y=150+s.z*.65;
+  ctx.fillStyle='#ffce32';
+  ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+ }
+
+ if(order){
+  ctx.fillStyle='#38e879';
+  ctx.beginPath();
+  ctx.arc(
+   150+order.destination.x*.65,
+   150+order.destination.z*.65,5,0,Math.PI*2
+  );
+  ctx.fill();
+ }
+
+ const pos=mode==='bike'?bicycle.position:player.position;
+ ctx.save();
+ ctx.translate(150+pos.x*.65,150+pos.z*.65);
+ ctx.rotate(-yaw);
+ ctx.fillStyle='white';
+ ctx.beginPath();
+ ctx.moveTo(0,-8);ctx.lineTo(-5,5);ctx.lineTo(5,5);
+ ctx.closePath();ctx.fill();
+ ctx.restore();
+}
+
+/* ==============================
+   ВРЕМЯ ИГРЫ
+============================== */
+
+function updateClock(dt){
+ gameTime+=dt*1.5;
+ const hours=Math.floor(gameTime/60)%24;
+ const minutes=Math.floor(gameTime%60);
+ document.getElementById('clock').textContent=
+  String(hours).padStart(2,'0')+':'+
+  String(minutes).padStart(2,'0');
+
+ const night=hours<6||hours>19;
+ const daylight=night?.25:1;
+ sun.intensity=2.7*daylight;
+ scene.background.set(night?0x18263b:0x9ab8c9);
+ scene.fog.color.copy(scene.background);
+}
+
+/* ==============================
+   ОСНОВНОЙ ИГРОВОЙ ЦИКЛ
+============================== */
+
+let mapTimer=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ const time=clock.elapsedTime;
+
+ updatePlayer(dt);
+ updateWorld(dt,time);
+ updateClock(dt);
+
+ mapTimer+=dt;
+ if(mapTimer>.15){
+  drawMap();
+  mapTimer=0;
+ }
+
+ if(order){
+  const target=mode==='bike'?bicycle.position:player.position;
+  if(orderStage==='pickup'){
+   // Указание на место выдачи
+   const d=target.distanceTo(order.shop.entrance);
+   if(d<8){
+    document.getElementById('interaction').style.display='block';
+    document.getElementById('interaction').innerHTML=
+     '<b>E</b> · Забрать заказ';
+   }else{
+    document.getElementById('interaction').style.display='none';
+   }
+  }else if(orderStage==='delivery'){
+   const d=Math.hypot(
+    target.x-order.destination.x,
+    target.z-order.destination.z
+   );
+   if(d<12){
+    document.getElementById('interaction').style.display='block';
+    document.getElementById('interaction').innerHTML=
+     '<b>E</b> · Войти в подъезд';
+   }else{
+    document.getElementById('interaction').style.display='none';
+   }
+  }
+ }else{
+  document.getElementById('interaction').style.display='none';
+ }
+
+ renderer.render(scene,camera);
+}
+
+/* ==============================
+   ЗАПУСК
+============================== */
+
+document.getElementById('startButton').onclick=()=>{
+ document.getElementById('startScreen').style.display='none';
+ updateUI();
+ animate();
+ renderer.domElement.requestPointerLock?.();
 };
-document.addEventListener('click',e=>{
-  if(!searchInput.contains(e.target)&&!searchResults.contains(e.target))
-    searchResults.classList.remove('on');
+
+document.getElementById('actionButton').onclick=interact;
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
 });
-
-// ---------------- НАВИГАЦИЯ ----------------
-function go(view){
-  state.view=view;state.matchId=null;state.league=null;state.detailTab='overview';
-  document.querySelectorAll('#nav button,#mnav button').forEach(b=>b.classList.toggle('active',b.dataset.s===view));
-  renderMain();window.scrollTo(0,0);
-}
-function setLeague(l){state.league=l;renderCurrent()}
-function openMatch(id){
-  state.matchId=id;state.detailTab='overview';
-  renderMain();window.scrollTo(0,0);
-}
-function closeMatch(){state.matchId=null;renderMain();window.scrollTo(0,0)}
-function setTab(t){state.detailTab=t;renderCurrent()}
-document.querySelectorAll('#nav button,#mnav button').forEach(b=>{
-  b.onclick=()=>go(b.dataset.s);
-});
-
-// ---------------- СТАРТ ----------------
-document.getElementById('app').innerHTML='<div class="skeleton"></div><div class="skeleton" style="margin-top:10px"></div><div class="skeleton" style="margin-top:10px"></div>';
-setTimeout(renderMain,500);
-
+updateUI();
 </script>
 </body>
 </html>
