@@ -1,915 +1,540 @@
+
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>FONBET</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191c22">
+<title>PULSE — Матчи и результаты</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root{
-  --bg:#f5f6f8; --card:#fff; --txt:#111418; --mut:#808792; --line:#e2e6ec;
-  --red:#e30016; --green:#008a47; --dark:#121212; --blue:#0d4cd3; --hover:#f0f3f7;
-  --sel:#e9edf3;
+ --bg:#11151d;--panel:#1b202b;--head:#252c38;--line:#303846;
+ --fg:#f1f4f8;--muted:#929bab;--accent:#b9f45e;
+ --hover:#303948;--red:#fa455b;--green:#b9f45e;
 }
-[data-theme="dark"]{
-  --bg:#0f1216; --card:#1a1f26; --txt:#eef1f5; --mut:#8791a1; --line:#2a313c;
-  --red:#ef4444; --green:#22c55e; --dark:#000; --hover:#232a35; --sel:#2c3441;
+.light{
+ --bg:#f1f3f6;--panel:#fff;--head:#e9edf2;--line:#e0e4eb;
+ --fg:#202735;--muted:#788394;--accent:#6eaa24;--hover:#edf1f5;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--txt);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:64px;overflow-x:hidden}
-button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
-input{font:inherit;border:none;outline:none;background:none;color:inherit}
-::-webkit-scrollbar{width:0;height:0}
-
-/* HEADER */
-.hdr{background:var(--dark);color:#fff;position:sticky;top:0;z-index:120}
-.hdr-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;height:56px}
-.hdr-logo{font-weight:900;font-size:22px;letter-spacing:-1px;font-style:italic;user-select:none}
-.hdr-right{display:flex;gap:10px;align-items:center}
-.hdr-btn{width:34px;height:34px;border-radius:50%;background:#2a2f36;display:grid;place-items:center;font-size:15px;position:relative}
-.hdr-btn.plus{width:auto;padding:0 13px;background:var(--red);border-radius:17px;font-size:15px;font-weight:800;gap:6px;display:flex;align-items:center}
-.hdr-btn.plus .badge{background:#fff;color:var(--red);font-size:10px;font-weight:800;border-radius:8px;padding:1px 5px}
-
-/* SPORTS SCROLL */
-.sports{background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;display:flex;scrollbar-width:none}
-.sports::-webkit-scrollbar{display:none}
-.sports button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 14px 10px;font-size:10px;font-weight:600;color:var(--mut);white-space:nowrap;border-bottom:2px solid transparent;transition:.12s;min-width:70px}
-.sports button.active{color:var(--red);border-bottom-color:var(--red)}
-.sports .ico{font-size:22px;line-height:1}
-
-/* MAIN */
-main{min-height:70vh}
-.top-info{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;background:var(--bg)}
-.top-info .t{font-size:19px;font-weight:800;letter-spacing:-.3px}
-.live-btn{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;color:var(--txt);transition:.12s}
-.live-btn.on{background:var(--red);border-color:var(--red);color:#fff}
-.live-btn .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(227,0,22,.18)}
-.live-btn.on .dot{background:#fff;box-shadow:none}
-
-/* LEAGUE HEADER */
-.lg{background:var(--card);margin-bottom:0}
-.lg-hdr{background:#eef2f7;padding:9px 16px;font-size:12px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-[data-theme="dark"] .lg-hdr{background:#161d28}
-.lg-hdr .ico{font-size:15px;line-height:1}
-.lg-hdr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lg-hdr .arr{color:var(--mut);font-size:11px}
-
-/* MATCH ROW */
-.mrow{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:relative;min-height:68px}
-.mrow:active{background:var(--hover)}
-.m-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 8px 10px 16px;min-width:0;cursor:pointer}
-.m-time{font-size:10px;color:var(--mut);margin-bottom:5px;display:flex;align-items:center;gap:4px}
-.m-time.live{color:var(--green);font-weight:700}
-.m-time .pin{color:var(--red);font-size:11px}
-.m-team{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:13.5px;line-height:1.55}
-.m-team .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m-team .sc{font-weight:800;color:var(--red);font-size:14px;min-width:14px;text-align:right}
-.m-team .sc.win{color:var(--txt)}
-
-/* ODDS TABLE */
-.m-odds{display:flex;border-left:1px solid var(--line);min-width:174px}
-.m-odds.two{min-width:116px}
-.ocol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--line);padding:8px 4px;cursor:pointer;transition:.1s;position:relative;min-width:0}
-.ocol:last-child{border-right:none}
-.ocol:active{background:var(--hover)}
-.ocol.sel{background:var(--sel)}
-.ocol.dis{opacity:.45;pointer-events:none}
-.ocol .cl{font-size:10px;color:var(--mut);margin-bottom:3px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ocol .cv{font-weight:800;font-size:13.5px;color:var(--txt)}
-.ocol.sel .cv{color:var(--red)}
-.m-arr{width:22px;display:grid;place-items:center;color:var(--mut);font-size:13px;border-left:1px solid var(--line);cursor:pointer}
-.m-arr:active{background:var(--hover)}
-
-/* MATCH DETAIL PAGE */
-.hero{background:var(--dark);color:#fff;padding:14px 16px 0;position:sticky;top:56px;z-index:90}
-.hero-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.hero-back{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:15px}
-.hero-titles{flex:1;min-width:0}
-.hero-titles small{font-size:10px;color:rgba(255,255,255,.6);display:block;margin-bottom:1px}
-.hero-titles b{font-size:13px;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hero-swap{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:14px}
-.hero-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.hero-tabs::-webkit-scrollbar{display:none}
-.hero-tabs button{padding:10px 14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);border-bottom:2px solid transparent;white-space:nowrap}
-.hero-tabs button.active{color:#fff;border-bottom-color:var(--red)}
-
-/* SCOREBOARD (для матча) */
-.sboard{background:var(--card);padding:14px 16px;border-bottom:1px solid var(--line)}
-.sb-row{display:flex;align-items:center;gap:10px;padding:6px 0}
-.sb-name{flex:1;font-weight:700;font-size:14px}
-.sb-sets{display:flex;gap:2px;font-size:12px;color:var(--mut);font-weight:600;min-width:90px;justify-content:center}
-.sb-sets span{width:18px;text-align:center}
-.sb-total{font-size:20px;font-weight:800;color:var(--txt);min-width:24px;text-align:right}
-.sb-status{font-size:10px;color:var(--red);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:4px}
-
-/* MARKETS */
-.markets{background:var(--bg);padding-top:8px}
-.mg{background:var(--card);margin-bottom:8px;padding:12px 0}
-.mg-t{font-size:13px;font-weight:800;padding:0 16px 10px;display:flex;align-items:center;justify-content:space-between;color:var(--txt)}
-.mg-t .arr{color:var(--mut);font-size:12px}
-.mg-row{display:flex;gap:8px;padding:0 16px;margin-bottom:8px}
-.mg-row:last-child{margin-bottom:0}
-.mg-btn{flex:1;background:var(--sel);padding:11px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;transition:.1s;min-width:0}
-.mg-btn:active{background:var(--line)}
-.mg-btn .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
-.mg-btn .v{font-weight:800;font-size:13px;flex-shrink:0}
-.mg-btn.sel{background:var(--red);color:#fff}
-.mg-btn.sel .v{color:#fff}
-.mg-tbl{width:100%;border-collapse:collapse;padding:0 16px;display:table}
-.mg-tbl tr{border-bottom:1px solid var(--line)}
-.mg-tbl tr:last-child{border-bottom:none}
-.mg-tbl td{padding:10px 16px;font-size:12px;font-weight:600;vertical-align:middle}
-.mg-tbl td.lb{color:var(--txt);white-space:nowrap}
-.mg-tbl td.od{text-align:right}
-.mg-tbl .odbox{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sel);padding:9px 12px;border-radius:7px;font-weight:800;font-size:13px;min-width:94px;margin-left:6px;transition:.1s;cursor:pointer}
-.mg-tbl .odbox:active{background:var(--line)}
-.mg-tbl .odbox.sel{background:var(--red);color:#fff}
-.mg-tbl .odbox .k{color:var(--mut);font-weight:600;font-size:11px}
-.mg-tbl .odbox.sel .k{color:rgba(255,255,255,.85)}
-.mg-tbl .two{display:flex;justify-content:flex-end;gap:6px}
-
-/* BOTTOM NAV */
-.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:130;height:56px}
-.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:600;color:var(--mut);transition:.1s}
-.bnav button.active{color:var(--red)}
-.bnav .ico{font-size:19px;line-height:1}
-.bnav .badge{position:absolute;top:6px;right:calc(50% - 14px);background:var(--red);color:#fff;font-size:9px;font-weight:800;border-radius:8px;padding:1px 4px;min-width:15px;text-align:center}
-
-/* COUPON TAB (bottom sheet) */
-.csheet{position:fixed;inset:0;background:var(--card);z-index:250;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.csheet.show{transform:translateY(0)}
-.cs-grab{padding:10px;display:flex;justify-content:center;cursor:grab}
-.cs-grab div{width:38px;height:4px;background:var(--line);border-radius:2px}
-.cs-tabs{display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line)}
-.cs-tabs button{padding:12px 0;font-size:14px;font-weight:700;color:var(--mut);border-bottom:2px solid transparent}
-.cs-tabs button.active{color:var(--txt);border-bottom-color:var(--txt)}
-.cs-tabs .gear{margin-left:auto;color:var(--mut);font-size:16px}
-.cs-tabs .chev{color:var(--mut);font-size:16px;padding:8px}
-.cs-body{flex:1;overflow-y:auto;background:var(--bg);padding:12px}
-.cs-empty{text-align:center;padding:50px 20px;color:var(--mut);font-size:13px}
-.citem{background:var(--card);border-radius:8px;padding:12px 14px;margin-bottom:8px;position:relative}
-.citem .x{position:absolute;top:10px;right:10px;color:var(--mut);font-size:16px;padding:4px;line-height:1;cursor:pointer}
-.citem .tm{font-weight:700;font-size:13.5px;margin-bottom:4px;padding-right:26px;line-height:1.35}
-.citem .pk{color:var(--txt);font-size:13px;font-weight:600;margin-bottom:6px}
-.citem .row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
-.citem .cf{font-weight:800;color:var(--txt);font-size:14px}
-
-.cs-foot{padding:12px 16px;border-top:1px solid var(--line);background:var(--card)}
-.ci-wrap{display:flex;border:1.5px solid var(--red);border-radius:8px;overflow:hidden;margin-bottom:10px}
-.ci-wrap input{flex:1;padding:14px 16px;font-size:18px;font-weight:800;color:var(--txt);background:transparent;min-width:0}
-.ci-wrap input::placeholder{color:var(--mut);font-weight:600}
-.ci-side{padding:8px 14px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;background:var(--bg)}
-.ci-side small{font-size:9px;color:var(--mut);font-weight:600}
-.ci-side b{font-size:14px;font-weight:800;color:var(--txt);display:flex;align-items:center;gap:5px}
-.ci-side .pbtn{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
-.ci-err{font-size:11px;color:var(--red);margin-top:-6px;margin-bottom:8px;font-weight:600}
-.quick{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
-.quick::-webkit-scrollbar{display:none}
-.quick button{flex-shrink:0;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:12px;font-weight:700;color:var(--txt);position:relative;min-width:56px}
-.quick button .mini{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--mut);background:var(--card);padding:0 3px;font-weight:600}
-.quick button.set{background:var(--sel)}
-.csum{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:12px;color:var(--mut)}
-.csum b{color:var(--txt);font-weight:800;font-size:15px}
-.place-btn{width:100%;background:var(--red);color:#fff;padding:15px;border-radius:9px;font-size:15px;font-weight:800;transition:.12s;display:flex;align-items:center;justify-content:center;gap:8px}
-.place-btn:active{filter:brightness(.9)}
-.place-btn:disabled{opacity:.4;pointer-events:none}
-
-/* HISTORY / PROFILE */
-.page-pad{padding:16px}
-.pcard{background:var(--card);border-radius:10px;padding:16px;margin-bottom:10px;border:1px solid var(--line)}
-.pavatar{width:56px;height:56px;border-radius:50%;background:var(--sel);display:grid;place-items:center;font-size:26px;margin-bottom:12px}
-.hrow{background:var(--card);border-radius:8px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line)}
-.hrow .ht{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-bottom:6px}
-.hrow .hs{font-size:12px;color:var(--mut)}
-.hrow .hstatus{font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px}
-.hstatus.win{background:rgba(0,138,71,.12);color:var(--green)}
-.hstatus.wait{background:rgba(245,166,35,.15);color:#f5a623}
-
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#222;color:#fff;padding:10px 20px;border-radius:22px;font-size:12px;font-weight:600;opacity:0;transition:.28s;z-index:500;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif;font-size:14px}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+header{height:70px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10}
+.wrap{max-width:1450px;margin:auto;padding:0 25px}
+.header{height:100%;display:flex;align-items:center;gap:35px}
+.brand{font-size:27px;font-weight:800;letter-spacing:-2px;border:0;background:none}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:8px;height:100%;align-items:center}
+nav button{height:100%;padding:0 15px;border:0;background:none;color:var(--muted);font-weight:700}
+nav button.active,nav button:hover{color:var(--accent);border-bottom:2px solid var(--accent)}
+.dot{width:7px;height:7px;background:#fa455b;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 9px #fa455b}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:39px;width:230px}
+.search input{background:none;border:0;outline:0;color:var(--fg);width:100%;min-width:0}
+.search svg{width:17px;color:var(--muted)}
+.clock{color:var(--muted);font-size:12px;white-space:nowrap}
+.icon{border:0;background:none;padding:7px;border-radius:8px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.icon:hover{background:var(--hover);color:var(--accent)}
+.icon svg{width:19px;height:19px}
+.grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-top:25px}
+aside{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.side{padding:14px}
+.side h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 8px 14px}
+.side button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 9px;border:0;background:none;border-radius:8px;text-align:left;font-weight:650;font-size:13px}
+.side button:hover,.side button.chosen{background:var(--hover);color:var(--accent)}
+.side button small{margin-left:auto;color:var(--muted)}
+.sport-icon{width:23px;text-align:center;font-size:18px}
+main{min-width:0}
+.hero{height:275px;position:relative;overflow:hidden;border-radius:17px;margin-bottom:25px;background:linear-gradient(120deg,#112b43,#162338 55%,#263d43);border:1px solid #ffffff15}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#132e45 0%,transparent 65%),linear-gradient(0deg,#07111cbd,transparent)}
+.hero-top{position:absolute;top:17px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.featured{background:#071b2caa;border:1px solid #ffffff22;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.competition{font-size:12px;color:#e3eaf1}
+.hero-duel{position:absolute;left:12%;width:76%;top:54%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 30% 1fr;align-items:center;text-align:center}
+.hero-team{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:16px;font-weight:800}
+.hero-team img{width:75px;height:75px;object-fit:contain;filter:drop-shadow(0 3px 8px #0007)}
+.hero-team img[src=""]{display:none}
+.hero-score{font-size:34px;font-weight:800}
+.hero-score small{display:block;font-size:12px;color:#c5d0dc;margin-top:8px}
+.hero-arrows{position:absolute;top:50%;transform:translateY(-50%);background:#071b2c88;border:1px solid #ffffff22;width:36px;height:36px;border-radius:50%}
+.hero-arrows.left{left:15px}.hero-arrows.right{right:15px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 16px}
+h1{font-size:25px;margin:0;font-weight:800;letter-spacing:-.8px}
+.muted{color:var(--muted);font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{background:var(--panel);border:1px solid var(--line);padding:10px 15px;border-radius:9px;font-weight:700;font-size:12px;color:var(--muted)}
+.filters button.selected{background:var(--accent);color:#18220d;border-color:var(--accent)}
+.date{display:flex;align-items:center;gap:8px}
+.date button{background:var(--panel);border:1px solid var(--line);padding:8px 10px;border-radius:8px}
+.group{margin-bottom:16px}
+.group-head{width:100%;height:51px;background:var(--head);border:0;display:flex;align-items:center;gap:11px;padding:0 18px;text-align:left;font-weight:700}
+.group-head small{color:var(--muted);margin-left:3px}
+.group-head .arrow{margin-left:auto;color:var(--muted)}
+.game{display:flex;align-items:center;gap:12px;padding:0 16px;border-top:1px solid var(--line);min-height:72px}
+.game:hover{background:var(--hover)}
+.when{width:100px;flex:none;color:var(--muted);font-size:12px}
+.when.live{color:var(--red);font-weight:800}
+.teams{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 75px minmax(0,1fr);align-items:center;gap:10px}
+.team{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
+.team:first-child{justify-content:flex-end;text-align:right}
+.team:last-child{justify-content:flex-start}
+.team img{width:26px;height:26px;object-fit:contain;flex:none}
+.team-name{overflow-wrap:anywhere}
+.score{font-size:16px;font-weight:800;text-align:center;white-space:nowrap}
+.score.upcoming{color:var(--muted);font-size:12px}
+.star{font-size:21px;color:var(--muted);border:0;background:none;padding:7px}
+.star.active{color:var(--accent)}
+.details{color:var(--muted);border:0;background:none;font-size:18px;padding:7px}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty h3{color:var(--fg)}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-content{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;width:100%;max-width:530px;max-height:85vh;overflow:auto}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.modal-content h2{font-size:19px}
+.modal-teams{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;padding:20px}
+.modal-teams img{width:50px;height:50px;object-fit:contain;display:block;margin:auto auto 10px}
+.stat-row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 3px;font-size:13px}
+.stat-row span:first-child{color:var(--muted)}
+.loading{text-align:center;padding:35px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
+@media(max-width:850px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .grid{grid-template-columns:1fr;gap:15px}
+ aside{display:flex;flex-direction:row;overflow-x:auto}
+ .side{min-width:190px}
+ .side.popular{display:none}
+ .header{gap:12px}
+ nav{gap:0}
+ nav button{padding:0 8px;font-size:12px}
+ .search{width:150px}
+ .clock{display:none}
+}
+@media(max-width:550px){
+ header{height:60px}
+ .brand{font-size:23px}
+ .header{gap:5px}
+ nav button{font-size:11px;padding:0 7px}
+ .search{width:36px;padding:0 8px;border:0;background:transparent}
+ .search input{width:0}
+ .search:focus-within{position:absolute;left:10px;right:10px;width:auto;background:var(--panel);z-index:20}
+ .search:focus-within input{width:100%}
+ .hero{height:235px}
+ .hero-duel{left:7%;width:86%;grid-template-columns:1fr 24% 1fr}
+ .hero-team{font-size:12px}
+ .hero-team img{width:53px;height:53px}
+ .hero-score{font-size:23px}
+ .competition{display:none}
+ .heading h1{font-size:21px}
+ .game{padding:0 8px;gap:5px;min-height:67px}
+ .when{width:55px;font-size:10px}
+ .teams{grid-template-columns:minmax(0,1fr) 43px minmax(0,1fr);gap:3px}
+ .team{font-size:11px;gap:4px}
+ .team img{width:20px;height:20px}
+ .score{font-size:13px}
+ .star{font-size:18px;padding:4px}
+ .details{display:none}
+}
 </style>
 </head>
 <body>
 
-<header class="hdr">
-  <div class="hdr-row">
-    <div class="hdr-logo" onclick="App.go('line')">FONBET</div>
-    <div class="hdr-right">
-      <button class="hdr-btn" id="btnTheme" onclick="App.toggleTheme()">🌙</button>
-      <button class="hdr-btn plus" onclick="App.openCoupon()">+ <span class="badge" id="couponCount">0</span></button>
-      <button class="hdr-btn" onclick="App.go('profile')">👤</button>
-    </div>
+<header>
+ <div class="wrap header">
+  <button class="brand" onclick="reset()">PULSE<span>.</span></button>
+  <nav>
+   <button class="active" id="navMatches" onclick="reset()">Матчи</button>
+   <button id="navLive" onclick="setFilter('in')"><i class="dot"></i>LIVE</button>
+   <button id="navFav" onclick="showFavorites()">☆ Избранное</button>
+  </nav>
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+   <input id="search" placeholder="Команда или турнир" oninput="render()">
   </div>
+  <div class="clock" id="clock">--:-- МСК</div>
+  <button class="icon" onclick="toggleTheme()" title="Сменить тему" id="themeButton">☀</button>
+ </div>
 </header>
 
-<div class="sports" id="sportsNav"></div>
+<div class="wrap grid">
+<aside>
+ <section class="panel side">
+  <h3>Виды спорта</h3>
+  <button class="chosen" onclick="setSport('all',this)"><span class="sport-icon">🌍</span>Все виды спорта</button>
+  <button onclick="setSport('soccer',this)"><span class="sport-icon">⚽</span>Футбол</button>
+  <button onclick="setSport('hockey',this)"><span class="sport-icon">🏒</span>Хоккей</button>
+  <button onclick="setSport('basketball',this)"><span class="sport-icon">🏀</span>Баскетбол</button>
+  <button onclick="setSport('football',this)"><span class="sport-icon">🏈</span>Американский футбол</button>
+ </section>
+ <section class="panel side popular">
+  <h3>Турниры</h3>
+  <div id="leagueButtons"></div>
+ </section>
+</aside>
 
-<main id="main"></main>
-
-<nav class="bnav">
-  <button onclick="App.go('line')" id="nav-line" class="active"><div class="ico">🏠</div>Главная</button>
-  <button onclick="App.go('sport')" id="nav-sport"><div class="ico">⚽</div>Спорт</button>
-  <button onclick="App.openCoupon()"><div class="ico">📋</div>Купон<span class="badge" id="navCouponCount" style="display:none">0</span></button>
-  <button onclick="App.go('history')" id="nav-history"><div class="ico">⏱</div>История</button>
-  <button onclick="App.go('profile')" id="nav-profile"><div class="ico">👤</div>Меню</button>
-</nav>
-
-<div class="csheet" id="couponSheet">
-  <div class="cs-grab" onclick="App.closeCoupon()"><div></div></div>
-  <div class="cs-tabs">
-    <button class="active">Купон</button>
-    <button>Прогнозы</button>
-    <button>Промо</button>
-    <span class="gear">⚙</span>
-    <span class="chev" onclick="App.closeCoupon()">⌄</span>
+<main>
+ <section class="hero" id="hero">
+  <div class="hero-top">
+   <span class="featured">🔥 ГЛАВНЫЙ МАТЧ</span>
+   <span class="competition" id="heroLeague">Загрузка матчей...</span>
   </div>
-  <div class="cs-body" id="couponBody"></div>
-  <div class="cs-foot">
-    <div class="ci-wrap">
-      <input type="number" id="stakeInput" placeholder="Сумма" value="100" min="30" oninput="App.updateTotals()">
-      <div class="ci-side">
-        <small>Баланс</small>
-        <b><span id="c-bal">0</span> <button class="pbtn" onclick="App.topUp()">+</button></b>
-      </div>
-    </div>
-    <div class="ci-err" id="ciErr" style="display:none">Недостаточно средств</div>
-    <div class="quick">
-      <button class="set" data-v="30"><span class="mini">min</span>30</button>
-      <button data-v="50">50</button>
-      <button data-v="500">500</button>
-      <button data-v="1000">1 000</button>
-      <button data-v="2000">2 000</button>
-      <button data-v="5000"><span class="mini">max</span>5 000</button>
-      <button data-v="all">Все</button>
-    </div>
-    <div class="csum"><span>Общий коэффициент</span><b id="c-total">—</b></div>
-    <div class="csum"><span>Возможный выигрыш</span><b id="c-payout">0 ₽</b></div>
-    <button class="place-btn" id="btnPlace" onclick="App.placeBet()" disabled>Сделать ставку</button>
+  <div class="hero-duel" id="heroDuel">
+   <div class="loading">Загрузка спортивных событий...</div>
   </div>
+  <button class="hero-arrows left" onclick="heroMove(-1)">‹</button>
+  <button class="hero-arrows right" onclick="heroMove(1)">›</button>
+ </section>
+
+ <div class="heading">
+  <h1 id="pageTitle">Матчи</h1>
+  <span class="muted" id="updateStatus">Загрузка данных...</span>
+ </div>
+
+ <div class="toolbar">
+  <div class="filters">
+   <button class="selected" onclick="setFilter('all',this)">Все</button>
+   <button onclick="setFilter('in',this)">🔴 LIVE</button>
+   <button onclick="setFilter('pre',this)">Предстоящие</button>
+   <button onclick="setFilter('post',this)">Завершённые</button>
+  </div>
+  <div class="date">
+   <button onclick="changeDay(-1)">‹</button>
+   <button id="dateLabel" onclick="chooseToday()">Сегодня</button>
+   <button onclick="changeDay(1)">›</button>
+  </div>
+ </div>
+
+ <div id="matches"><div class="loading">Получаем матчи...</div></div>
+</main>
 </div>
 
-<div class="toast" id="toast"></div>
+<footer>
+ PULSE • Спортивное табло • Время московское<br>
+ Данные загружаются из ESPN. Обновление каждые 45 секунд.
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-content">
+  <div class="modal-top">
+   <span class="muted" id="modalLeague"></span>
+   <button class="icon" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
 
 <script>
-(function(){
-'use strict';
-
-const DAILY = 50000;
-const MSK_TZ = 'Europe/Moscow';
-const LS = { bal:'fb_bal', hist:'fb_hist', theme:'fb_theme', line:'fb_line', regdate:'fb_regdate' };
-
-const DB = {
-  football: { name:'Футбол', ico:'⚽', leagues: {
-    epl:{name:'Англия. Премьер-лига', flag:'🏴', teams:['Ман Сити','Ман Юнайтед','Ливерпуль','Арсенал','Челси','Тоттенхэм','Ньюкасл','Астон Вилла']},
-    laliga:{name:'Испания. Ла Лига', flag:'🇪🇸', teams:['Реал Мадрид','Барселона','Атлетико','Севилья','Реал Сосьедад','Вильярреал']},
-    seriea:{name:'Италия. Серия А', flag:'🇮🇹', teams:['Интер','Милан','Ювентус','Наполи','Рома','Лацио']},
-    bundes:{name:'Германия. Бундеслига', flag:'🇩🇪', teams:['Бавария','Дортмунд','РБ Лейпциг','Байер','Айнтрахт']},
-    rpl:{name:'Россия. РПЛ', flag:'🇷🇺', teams:['Зенит','Спартак','ЦСКА','Краснодар','Динамо Мск','Локомотив']}
-  }},
-  hockey: { name:'Хоккей', ico:'🏒', leagues: {
-    nhl:{name:'НХЛ. Регулярный сезон', flag:'🇺🇸', teams:['Флорида','Тампа-Бэй','Бостон','Торонто','Рейнджерс','Вегас','Эдмонтон','Колорадо','Даллас']},
-    khl:{name:'КХЛ. Регулярный сезон', flag:'🇷🇺', teams:['ЦСКА','СКА','Динамо Мск','Спартак Мск','Локомотив','Авангард','Ак Барс','Металлург']}
-  }},
-  tennis: { name:'Теннис', ico:'🎾', leagues: {
-    atp:{name:'ATP. Next Gen Finals', flag:'🎾', teams:['Блэнч Дарвин','Шверцлер Й','Шторк-Франкл Л','Родригес Л-Х','Грикспор Т','Умбер У','Руне Х','Блокс А']},
-    wta:{name:'WTA. Челленджер', flag:'🎾', teams:['Свёнтек И','Соболенко А','Рыбакина Е','Гауфф К','Джебёр О','Паолини Ж']}
-  }},
-  mma: { name:'ММА', ico:'🥊', leagues: {
-    ufc:{name:'UFC 335. Лас-Вегас', flag:'🥊', teams:['Чарльз Оливейра','Диего Лопес','Сергей Павлович','Алекс Перейра','Роке Консейсан','Нильсон Рохас','Малькольм Уэллмейкер','Джон Яннис']}
-  }},
-  basket: { name:'Баскетбол', ico:'🏀', leagues: {
-    nba:{name:'NBA. Регулярный сезон', flag:'🇺🇸', teams:['Лейкерс','Селтикс','Уорриорз','Буллз','Хит','Нетс','Никс','Бакс','Наггетс','Санз']},
-    euroliga:{name:'Евролига. Регулярный сезон', flag:'🇪🇺', teams:['Панатинаикос','Олимпиакос','Виртус Болонья','Маккаби Тель-Авив','Реал Мадрид','Барселона','Фенербахче','Монако']}
-  }}
+const LEAGUES={
+ 'eng.1':['soccer','Англия','АПЛ'],
+ 'esp.1':['soccer','Испания','Ла Лига'],
+ 'uefa.champions':['soccer','УЕФА','Лига чемпионов'],
+ 'ger.1':['soccer','Германия','Бундеслига'],
+ 'ita.1':['soccer','Италия','Серия А'],
+ 'fra.1':['soccer','Франция','Лига 1'],
+ 'uefa.europa':['soccer','УЕФА','Лига Европы'],
+ 'nhl':['hockey','США и Канада','NHL'],
+ 'nba':['basketball','США','NBA'],
+ 'nfl':['football','США','NFL']
 };
 
-const State = { view:'line', sport:'football', coupon:[], match:null, liveFilter:false, heroTab:'match' };
+let games=[];
+let sport='all';
+let filter='all';
+let league='';
+let selectedDate=moscowDate();
+let favorites=JSON.parse(localStorage.getItem('pulse_favorites')||'[]');
+let onlyFavorites=false;
+let heroIndex=0;
+let light=localStorage.getItem('pulse_light')==='true';
 
-function $(s,r){return (r||document).querySelector(s);}
-function $$(s,r){return Array.from((r||document).querySelectorAll(s));}
-function rnd(a,b){return Math.random()*(b-a)+a;}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
-function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function fmt(n){return Math.round(n).toLocaleString('ru-RU');}
-function nowMSK(){return new Date(new Date().toLocaleString("en-US",{timeZone:MSK_TZ}));}
-function todayStr(){return nowMSK().toDateString();}
+if(light)document.body.classList.add('light');
 
-function toast(msg){
-  const t = $('#toast'); if(!t) return;
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(()=>t.classList.remove('show'), 2200);
+function moscowDate(){
+ return new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'
+ }).format(new Date());
 }
-
-// ---------- GENERATION ----------
-function genOdds(sp){
-  if(sp==='football') return { p1:+(rnd(1.2,5)).toFixed(2), px:+(rnd(2.8,4.5)).toFixed(2), p2:+(rnd(1.2,5)).toFixed(2) };
-  if(sp==='hockey') return { p1:+(rnd(1.4,4)).toFixed(2), px:+(rnd(3.5,5)).toFixed(2), p2:+(rnd(1.4,4)).toFixed(2) };
-  if(sp==='tennis') return { p1:+(rnd(1.2,3.5)).toFixed(2), p2:+(rnd(1.2,3.5)).toFixed(2) };
-  if(sp==='mma') return { p1:+(rnd(1.3,2.7)).toFixed(2), px:+(rnd(40,70)).toFixed(2), p2:+(rnd(1.6,3.2)).toFixed(2) };
-  return { p1:+(rnd(1.2,3)).toFixed(2), p2:+(rnd(1.2,3)).toFixed(2) };
+function moscowTime(date){
+ return new Intl.DateTimeFormat('ru-RU',{
+  timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false
+ }).format(new Date(date));
 }
-
-function genLiveScore(sp, status){
-  if(status!=='live') return null;
-  if(sp==='football'||sp==='hockey'){
-    return [Math.floor(Math.random()*4), Math.floor(Math.random()*4)];
-  }
-  if(sp==='basket'){
-    return [Math.floor(rnd(60,110)), Math.floor(rnd(60,110))];
-  }
-  if(sp==='tennis'){
-    return [Math.floor(Math.random()*3), Math.floor(Math.random()*3)];
-  }
-  if(sp==='mma'){
-    return [Math.floor(Math.random()*3), Math.floor(Math.random()*3)];
-  }
-  return null;
+function dateString(d){
+ return new Intl.DateTimeFormat('ru-RU',{
+  timeZone:'Europe/Moscow',day:'numeric',month:'long',weekday:'short'
+ }).format(new Date(d+'T12:00:00Z'));
 }
-
-function buildMatch(id, sp, lgKey, lg, t1, t2, status, time){
-  const m = {
-    id, sport:sp, league:lgKey, lgName:lg.name, flag:lg.flag, t1, t2,
-    time, status, score: status==='live'? genLiveScore(sp,status) : null,
-    odds: genOdds(sp),
-    liveMin: status==='live' ? Math.floor(rnd(1, 85)) : null,
-    set1: null, set2: null
-  };
-  if(sp==='tennis' && status==='live'){
-    m.set1 = [Math.floor(rnd(0,7)), Math.floor(rnd(0,7))];
-    m.set2 = [Math.floor(rnd(0,7)), Math.floor(rnd(0,7))];
-    m.gameScore = [Math.floor(rnd(0,40)), Math.floor(rnd(0,40))];
-  }
-  return m;
+function shiftDate(d,n){
+ const x=new Date(d+'T12:00:00Z');
+ x.setUTCDate(x.getUTCDate()+n);
+ return x.toISOString().slice(0,10);
 }
-
-function genLine(){
-  const cached = lsGet(LS.line, null);
-  if(cached && cached.date === todayStr() && Array.isArray(cached.matches)) return cached.matches;
-
-  const matches = [];
-  let id = 0;
-  for(const spKey in DB){
-    const sp = DB[spKey];
-    for(const lgKey in sp.leagues){
-      const lg = sp.leagues[lgKey];
-      const teams = shuffle(lg.teams);
-      let pairs = [];
-      for(let i=0;i<teams.length-1;i+=2){
-        pairs.push([teams[i], teams[i+1]]);
-      }
-      if(spKey==='tennis' || spKey==='mma'){
-        // больше пар — берем все комбинации
-        while(pairs.length < 5){
-          const t1 = pick(lg.teams), t2 = pick(lg.teams);
-          if(t1!==t2 && !pairs.find(p=>(p[0]===t1 && p[1]===t2)||(p[0]===t2 && p[1]===t1))) pairs.push([t1,t2]);
-        }
-      }
-      pairs.forEach((p, i) => {
-        const isLive = Math.random() < 0.45;
-        const time = isLive ? '' : (10 + i) + ':00';
-        matches.push(buildMatch('m'+(++id), spKey, lgKey, lg, p[0], p[1], isLive?'live':'upcoming', time));
-      });
-    }
-  }
-  lsSet(LS.line, { date: todayStr(), matches });
-  return matches;
+function teamLogo(team){
+ return team.logo||'';
 }
-
-// ---------- BALANCE ----------
-function initBalance(){
-  let bal = lsGet(LS.bal, null);
-  let charges = [];
-  try { charges = JSON.parse(localStorage.getItem('fb_charges')||'[]'); } catch(e){ charges=[]; }
-  const today = todayStr();
-  if(bal === null){ bal = DAILY; }
-  if(!charges.some(c=>c.date===today)){
-    bal += DAILY;
-    charges.push({date:today, amount:DAILY, ts:Date.now()});
-    lsSet(LS.bal, bal);
-    localStorage.setItem('fb_charges', JSON.stringify(charges));
-  }
-  lsSet(LS.bal, bal);
-  if(!lsGet(LS.regdate,null)) lsSet(LS.regdate, today);
-  updateBalanceUI();
+function parseGame(event,key){
+ const comp=event.competitions?.[0];
+ if(!comp||!comp.competitors||comp.competitors.length<2)return null;
+ const pair=[...comp.competitors].sort((a,b)=>
+  (a.homeAway==='home'?-1:1)-(b.homeAway==='home'?-1:1)
+ );
+ const status=event.status?.type||comp.status?.type||{};
+ const state=status.state||'pre';
+ const teams=pair.map(c=>({
+  name:c.team?.displayName||c.team?.name||'Команда',
+  short:c.team?.abbreviation||'',
+  logo:c.team?.logo||'',
+  score:c.score??'–',
+  id:c.team?.id
+ }));
+ return {
+  id:key+'-'+event.id,
+  key,
+  sport:LEAGUES[key][0],
+  league:LEAGUES[key][2],
+  tournament:event.name||'',
+  date:event.date,
+  state:state,
+  status:status.detail||status.shortDetail||'',
+  teams,
+  venue:comp.venue?.fullName||'',
+  stats:pair.map(c=>c.statistics||[])
+ };
 }
-function updateBalanceUI(){
-  const b = fmt(lsGet(LS.bal,0));
-  const cb = $('#c-bal'); if(cb) cb.textContent = b;
+async function loadData(){
+ const date=selectedDate.replaceAll('-','');
+ const jobs=Object.keys(LEAGUES).map(async key=>{
+  try{
+   const url=`https://site.api.espn.com/apis/site/v2/sports/${LEAGUES[key][0]}/${key}/scoreboard?dates=${date}`;
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('API error');
+   const data=await response.json();
+   return (data.events||[]).map(e=>parseGame(e,key)).filter(Boolean);
+  }catch(e){return []}
+ });
+ const results=await Promise.all(jobs);
+ games=results.flat();
+ games.sort((a,b)=>new Date(a.date)-new Date(b.date));
+ document.getElementById('updateStatus').textContent=
+  'Обновлено в '+moscowTime(Date.now())+' МСК';
+ document.getElementById('dateLabel').textContent=
+  selectedDate===moscowDate()?'Сегодня':dateString(selectedDate);
+ render();
 }
-
-// ---------- RENDER: SPORTS NAV ----------
-function renderSportsNav(){
-  const nav = $('#sportsNav');
-  nav.innerHTML = Object.keys(DB).map(k=>`
-    <button class="${State.sport===k?'active':''}" data-sport="${k}">
-      <span class="ico">${DB[k].ico}</span>
-      <span>${DB[k].name}</span>
+function getVisible(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ return games.filter(g=>{
+  if(sport!=='all'&&g.sport!==sport)return false;
+  if(league&&g.key!==league)return false;
+  if(filter!=='all'&&g.state!==filter)return false;
+  if(onlyFavorites&&!favorites.includes(g.id))return false;
+  if(q&&!([g.league,g.tournament,...g.teams.map(t=>t.name)].join(' ').toLowerCase().includes(q)))return false;
+  return true;
+ });
+}
+function render(){
+ const list=getVisible();
+ const groups={};
+ list.forEach(g=>(groups[g.key]??=[]).push(g));
+ const root=document.getElementById('matches');
+ if(!list.length){
+  root.innerHTML='<div class="panel empty"><div style="font-size:35px">📅</div><h3>Матчи не найдены</h3><p>Попробуйте выбрать другую дату или изменить фильтры.</p><button onclick="reset()">Все матчи</button></div>';
+ }else{
+  root.innerHTML=Object.entries(groups).map(([key,items])=>`
+   <section class="panel group">
+    <button class="group-head" onclick="toggleGroup('${key}')">
+     <span>${sportEmoji(LEAGUES[key][0])}</span>
+     <b>${LEAGUES[key][1]}</b>
+     <span>${LEAGUES[key][2]}</span>
+     <small>${items.length}</small>
+     <span class="arrow" id="arrow-${key}">⌄</span>
     </button>
+    <div id="group-${key}">
+     ${items.map(gameRow).join('')}
+    </div>
+   </section>
   `).join('');
-  $$('button', nav).forEach(b=>{
-    b.onclick = () => { State.sport = b.dataset.sport; State.liveFilter=false; renderSportsNav(); App.go('line'); };
-  });
+ }
+ renderHero(list);
+ document.getElementById('pageTitle').textContent=
+  onlyFavorites?'Избранное':league?LEAGUES[league][2]:sport==='all'?'Матчи':sportName(sport);
 }
-
-// ---------- RENDER: LINE ----------
-function renderLine(){
-  const matches = State.line.filter(m => m.sport === State.sport);
-  const filtered = State.liveFilter ? matches.filter(m=>m.status==='live') : matches;
-
-  let html = `<div class="top-info">
-    <span class="t">Топ-события</span>
-    <button class="live-btn ${State.liveFilter?'on':''}" onclick="App.toggleLive()"><span class="dot"></span>Live</button>
-  </div>`;
-
-  if(!filtered.length){
-    html += `<div class="cs-empty" style="padding:60px 20px">Нет событий</div>`;
-    $('#main').innerHTML = html;
-    return;
-  }
-
-  const byLg = {};
-  filtered.forEach(m=>{ if(!byLg[m.league]) byLg[m.league]=[]; byLg[m.league].push(m); });
-
-  for(const lgKey in byLg){
-    const arr = byLg[lgKey];
-    const info = arr[0];
-    html += `<div class="lg"><div class="lg-hdr"><span class="ico">${info.flag}</span><span class="nm">${info.lgName}</span><span class="arr">›</span></div>`;
-    arr.forEach(m=>{
-      html += renderMatchRow(m);
-    });
-    html += `</div>`;
-  }
-  $('#main').innerHTML = html;
+function sportEmoji(s){
+ return {soccer:'⚽',hockey:'🏒',basketball:'🏀',football:'🏈'}[s]||'🏆';
 }
-
-function renderMatchRow(m){
-  const sp = m.sport;
-  const is2Way = (sp==='tennis'||sp==='mma'||sp==='basket');
-  const cols = is2Way ? 2 : 3;
-  
-  let colsHtml = '';
-  if(sp==='football' || sp==='hockey'){
-    colsHtml = `
-      <div class="ocol" data-id="${m.id}" data-mk="p1" data-lbl="П1" data-coef="${m.odds.p1}"><div class="cl">1</div><div class="cv">${m.odds.p1}</div></div>
-      <div class="ocol" data-id="${m.id}" data-mk="px" data-lbl="X" data-coef="${m.odds.px}"><div class="cl">X</div><div class="cv">${m.odds.px}</div></div>
-      <div class="ocol" data-id="${m.id}" data-mk="p2" data-lbl="П2" data-coef="${m.odds.p2}"><div class="cl">2</div><div class="cv">${m.odds.p2}</div></div>
-    `;
-  } else if(sp==='mma'){
-    colsHtml = `
-      <div class="ocol" data-id="${m.id}" data-mk="p1" data-lbl="П1" data-coef="${m.odds.p1}"><div class="cl">1</div><div class="cv">${m.odds.p1}</div></div>
-      <div class="ocol" data-id="${m.id}" data-mk="px" data-lbl="X" data-coef="${m.odds.px}"><div class="cl">X</div><div class="cv">${m.odds.px}</div></div>
-      <div class="ocol" data-id="${m.id}" data-mk="p2" data-lbl="П2" data-coef="${m.odds.p2}"><div class="cl">2</div><div class="cv">${m.odds.p2}</div></div>
-    `;
-  } else {
-    colsHtml = `
-      <div class="ocol" data-id="${m.id}" data-mk="p1" data-lbl="П1" data-coef="${m.odds.p1}"><div class="cl">1</div><div class="cv">${m.odds.p1}</div></div>
-      <div class="ocol" data-id="${m.id}" data-mk="p2" data-lbl="П2" data-coef="${m.odds.p2}"><div class="cl">2</div><div class="cv">${m.odds.p2}</div></div>
-    `;
-  }
-
-  let scoreHtml = '';
-  if(m.status==='live' && m.score){
-    if(sp==='tennis'){
-      scoreHtml = `
-        <div class="m-team"><span class="nm">${m.t1}</span><span class="sc">${m.set1?m.set1[0]:0}</span></div>
-        <div class="m-team"><span class="nm">${m.t2}</span><span class="sc">${m.set1?m.set1[1]:0}</span></div>
-      `;
-    } else {
-      scoreHtml = `
-        <div class="m-team"><span class="nm">${m.t1}</span><span class="sc ${m.score[0]>m.score[1]?'win':''}">${m.score[0]}</span></div>
-        <div class="m-team"><span class="nm">${m.t2}</span><span class="sc ${m.score[1]>m.score[0]?'win':''}">${m.score[1]}</span></div>
-      `;
-    }
-  } else {
-    scoreHtml = `
-      <div class="m-team"><span class="nm">${m.t1}</span></div>
-      <div class="m-team"><span class="nm">${m.t2}</span></div>
-    `;
-  }
-
-  const timeHtml = m.status==='live'
-    ? `<span style="color:var(--green);font-weight:700">● ${m.liveMin}'</span>`
-    : `<span>${m.time}</span>`;
-
-  return `
-    <div class="mrow">
-      <div class="m-left" onclick="App.openMatch('${m.id}')">
-        <div class="m-time ${m.status==='live'?'live':''}">${timeHtml}</div>
-        ${scoreHtml}
-      </div>
-      <div class="m-odds ${is2Way?'two':''}">${colsHtml}</div>
-      <div class="m-arr" onclick="App.openMatch('${m.id}')">›</div>
-    </div>
-  `;
+function sportName(s){
+ return {soccer:'Футбол',hockey:'Хоккей',basketball:'Баскетбол',football:'Американский футбол'}[s];
 }
-
-function attachOddsHandlers(root){
-  $$('.ocol', root).forEach(el=>{
-    el.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      const m = State.line.find(x=>x.id===el.dataset.id);
-      if(!m) return;
-      const mk = el.dataset.mk, lbl = el.dataset.lbl, coef = +el.dataset.coef;
-      App.add(m.id, mk, lbl, coef, m.t1, m.t2);
-    });
-  });
+function gameRow(g){
+ const [a,b]=g.teams;
+ const live=g.state==='in';
+ const completed=g.state==='post';
+ const time=live?(g.status||'LIVE'):completed?'Завершён':moscowTime(g.date);
+ const score=live||completed?`${a.score} : ${b.score}`:'Начало '+time;
+ const isFav=favorites.includes(g.id);
+ return `<div class="game">
+  <div class="when ${live?'live':''}">${live?'<i class="dot"></i>':''}${time}</div>
+  <div class="teams">
+   <div class="team">
+    <span class="team-name">${a.name}</span>
+    ${a.logo?`<img src="${a.logo}" alt="" onerror="this.style.display='none'">`:''}
+   </div>
+   <div class="score ${!live&&!completed?'upcoming':''}">${score}</div>
+   <div class="team">
+    ${b.logo?`<img src="${b.logo}" alt="" onerror="this.style.display='none'">`:''}
+    <span class="team-name">${b.name}</span>
+   </div>
+  </div>
+  <button class="star ${isFav?'active':''}" onclick="toggleFavorite('${g.id}')" title="Избранное">${isFav?'★':'☆'}</button>
+  <button class="details" onclick="openGame('${g.id}')">›</button>
+ </div>`;
 }
-
-// ---------- MATCH PAGE ----------
-function renderMatch(){
-  const m = State.line.find(x=>x.id===State.match);
-  if(!m){ App.go('line'); return; }
-
-  let markets = '';
-  if(m.sport==='football') markets = marketsFootball(m);
-  else if(m.sport==='hockey') markets = marketsHockey(m);
-  else if(m.sport==='tennis') markets = marketsTennis(m);
-  else if(m.sport==='mma') markets = marketsMMA(m);
-  else markets = marketsBasket(m);
-
-  let sb = '';
-  if(m.status==='live'){
-    sb = `<div class="sboard"><div class="sb-status">● LIVE ${m.liveMin}'</div>`;
-    if(m.sport==='tennis'){
-      sb += `<div class="sb-row"><div class="sb-name">${m.t1}</div><div class="sb-sets"><span>${m.set1?m.set1[0]:0}</span><span>${m.set2?m.set2[0]:0}</span></div><div class="sb-total">${(m.score&&m.score[0])||0}</div></div>`;
-      sb += `<div class="sb-row"><div class="sb-name">${m.t2}</div><div class="sb-sets"><span>${m.set1?m.set1[1]:0}</span><span>${m.set2?m.set2[1]:0}</span></div><div class="sb-total">${(m.score&&m.score[1])||0}</div></div>`;
-    } else if(m.sport==='mma'){
-      sb += `<div class="sb-row"><div class="sb-name">${m.t1}</div><div class="sb-total">${m.score?m.score[0]:0}</div></div>`;
-      sb += `<div class="sb-row"><div class="sb-name">${m.t2}</div><div class="sb-total">${m.score?m.score[1]:0}</div></div>`;
-    } else {
-      sb += `<div class="sb-row"><div class="sb-name">${m.t1}</div><div class="sb-total">${m.score?m.score[0]:0}</div></div>`;
-      sb += `<div class="sb-row"><div class="sb-name">${m.t2}</div><div class="sb-total">${m.score?m.score[1]:0}</div></div>`;
-    }
-    sb += `</div>`;
-  }
-
-  $('#main').innerHTML = `
-    <div class="hero">
-      <div class="hero-bar">
-        <button class="hero-back" onclick="App.go('line')">←</button>
-        <div class="hero-titles">
-          <small>${DB[m.sport].name} / ${m.lgName}</small>
-          <b>${m.t1} — ${m.t2}</b>
-        </div>
-        <button class="hero-swap">⇅</button>
-      </div>
-      <div class="hero-tabs">
-        <button class="active" onclick="App.setHeroTab('match',event)">Матч</button>
-        <button onclick="App.setHeroTab('review',event)">Обзор</button>
-        <button onclick="App.setHeroTab('video',event)">Видео</button>
-      </div>
-    </div>
-    ${sb}
-    <div class="markets">${markets}</div>
-  `;
-  attachMarketHandlers();
-  window.scrollTo(0,0);
+function renderHero(list){
+ const candidates=list.filter(g=>g.sport==='soccer'||g.state==='in');
+ const g=candidates[heroIndex%candidates.length];
+ const hero=document.getElementById('heroDuel');
+ if(!g){
+  hero.innerHTML='<div style="grid-column:1/-1;color:white">Нет главного матча на выбранную дату</div>';
+  document.getElementById('heroLeague').textContent='PULSE SPORTS';
+  return;
+ }
+ const [a,b]=g.teams;
+ document.getElementById('heroLeague').textContent=g.league+' • '+LEAGUES[g.key][1];
+ hero.innerHTML=`
+ <div class="hero-team">
+  ${a.logo?`<img src="${a.logo}" alt="">`:'<div style="font-size:45px">🏆</div>'}
+  <span>${a.name}</span>
+ </div>
+ <div class="hero-score">
+  ${g.state==='pre'?'VS':a.score+' : '+b.score}
+  <small>${g.state==='in'?'🔴 '+g.status:g.state==='post'?'Завершён':moscowTime(g.date)+' МСК'}</small>
+ </div>
+ <div class="hero-team">
+  ${b.logo?`<img src="${b.logo}" alt="">`:'<div style="font-size:45px">🏆</div>'}
+  <span>${b.name}</span>
+ </div>`;
+ hero.onclick=()=>openGame(g.id);
+ hero.style.cursor='pointer';
 }
-
-function mgButtons(m, items){
-  return `<div class="mg">${items.map(grp=>`
-    <div class="mg-t">${grp.title}<span class="arr">⌃</span></div>
-    <div class="mg-row">
-      ${grp.items.map(it=>`
-        <div class="mg-btn" data-id="${m.id}" data-mk="${it.mk}" data-lbl="${it.lbl}" data-coef="${it.coef}">
-          <span class="lb">${it.lbl}</span><span class="v">${it.coef}</span>
-        </div>
-      `).join('')}
-    </div>
-  `).join('')}</div>`;
+function heroMove(n){
+ const list=getVisible().filter(g=>g.sport==='soccer'||g.state==='in');
+ if(list.length)heroIndex=(heroIndex+n+list.length)%list.length;
+ renderHero(getVisible());
 }
-
-function mgTable(m, title, rows){
-  return `<div class="mg">
-    <div class="mg-t">${title}<span class="arr">⌃</span></div>
-    <table class="mg-tbl">
-      ${rows.map(r=>`
-        <tr>
-          <td class="lb">${r.label}</td>
-          <td class="od">
-            <div class="two">
-              ${r.opts.map(o=>`
-                <div class="odbox" data-id="${m.id}" data-mk="${o.mk}" data-lbl="${o.k} ${r.label}" data-coef="${o.coef}">
-                  <span class="k">${o.k}</span><span>${o.coef}</span>
-                </div>
-              `).join('')}
-            </div>
-          </td>
-        </tr>
-      `).join('')}
-    </table>
-  </div>`;
+function toggleGroup(key){
+ const el=document.getElementById('group-'+key);
+ const arrow=document.getElementById('arrow-'+key);
+ el.style.display=el.style.display==='none'?'':'none';
+ arrow.textContent=el.style.display==='none'?'›':'⌄';
 }
-
-function marketsFootball(m){
-  let h = mgButtons(m, [
-    { title:'Исход матча (основное время)', items:[
-      {mk:'p1',lbl:'1',coef:m.odds.p1},
-      {mk:'px',lbl:'X',coef:m.odds.px},
-      {mk:'p2',lbl:'2',coef:m.odds.p2}
-    ]},
-    { title:'Двойной шанс', items:[
-      {mk:'1x',lbl:'1X',coef:1.60},
-      {mk:'12',lbl:'12',coef:1.50},
-      {mk:'x2',lbl:'X2',coef:1.27}
-    ]}
-  ]);
-  h += mgTable(m, 'Тотал голов в матче', [
-    {label:'Тотал 0.5', opts:[{k:'Б',mk:'t05b',coef:1.22},{k:'М',mk:'t05m',coef:3.85}]},
-    {label:'Тотал 1', opts:[{k:'Б',mk:'t1b',coef:1.42},{k:'М',mk:'t1m',coef:2.75}]},
-    {label:'Тотал 1.5', opts:[{k:'Б',mk:'t15b',coef:2.10},{k:'М',mk:'t15m',coef:1.73}]},
-    {label:'Тотал 2', opts:[{k:'Б',mk:'t2b',coef:3.30},{k:'М',mk:'t2m',coef:1.30}]},
-    {label:'Тотал 2.5', opts:[{k:'Б',mk:'t25b',coef:4.10},{k:'М',mk:'t25m',coef:1.18}]},
-    {label:'Тотал 3', opts:[{k:'Б',mk:'t3b',coef:8.00},{k:'М',mk:'t3m',coef:1.05}]}
-  ]);
-  h += mgTable(m, 'Обе забьют', [
-    {label:'ОЗ', opts:[{k:'Да',mk:'btts_y',coef:1.85},{k:'Нет',mk:'btts_n',coef:1.85}]}
-  ]);
-  return h;
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem('pulse_favorites',JSON.stringify(favorites));
+ render();
 }
-
-function marketsHockey(m){
-  let h = mgButtons(m, [
-    { title:'Исход матча', items:[
-      {mk:'p1',lbl:'1',coef:m.odds.p1},
-      {mk:'px',lbl:'X',coef:m.odds.px},
-      {mk:'p2',lbl:'2',coef:m.odds.p2}
-    ]}
-  ]);
-  h += mgTable(m, 'Тотал голов', [
-    {label:'Тотал 3.5', opts:[{k:'Б',mk:'t35b',coef:1.55},{k:'М',mk:'t35m',coef:2.30}]},
-    {label:'Тотал 4.5', opts:[{k:'Б',mk:'t45b',coef:1.90},{k:'М',mk:'t45m',coef:1.88}]},
-    {label:'Тотал 5.5', opts:[{k:'Б',mk:'t55b',coef:2.40},{k:'М',mk:'t55m',coef:1.52}]}
-  ]);
-  h += mgTable(m, 'Фора', [
-    {label:'Фора 1', opts:[{k:'+1.5',mk:'f1p',coef:1.85},{k:'-1.5',mk:'f1m',coef:1.95}]},
-    {label:'Фора 2', opts:[{k:'+1.5',mk:'f2p',coef:1.80},{k:'-1.5',mk:'f2m',coef:2.00}]}
-  ]);
-  return h;
+function showFavorites(){
+ onlyFavorites=true;
+ sport='all';league='';filter='all';
+ updateNav('navFav');
+ render();
 }
-
-function marketsTennis(m){
-  let h = mgButtons(m, [
-    { title:'Победа в матче', items:[
-      {mk:'p1',lbl:m.t1,coef:m.odds.p1},
-      {mk:'p2',lbl:m.t2,coef:m.odds.p2}
-    ]},
-    { title:'Победа во 2-м сете', items:[
-      {mk:'s2p1',lbl:m.t1,coef:8.50},
-      {mk:'s2p2',lbl:m.t2,coef:1.04}
-    ]},
-    { title:'Победа в 3-м сете', items:[
-      {mk:'s3p1',lbl:m.t1,coef:1.48},
-      {mk:'s3p2',lbl:m.t2,coef:2.49}
-    ]}
-  ]);
-  h += mgTable(m, 'Победа в гейме', [
-    {label:'Гейм 6', opts:[{k:m.t1.split(' ')[0],mk:'g6p1',coef:6.40},{k:m.t2.split(' ')[0],mk:'g6p2',coef:1.08}]},
-    {label:'Гейм 7', opts:[{k:m.t1.split(' ')[0],mk:'g7p1',coef:1.45},{k:m.t2.split(' ')[0],mk:'g7p2',coef:2.70}]}
-  ]);
-  return h;
+function reset(){
+ onlyFavorites=false;sport='all';league='';filter='all';
+ document.getElementById('search').value='';
+ updateNav('navMatches');
+ render();
 }
-
-function marketsMMA(m){
-  let h = mgButtons(m, [
-    { title:'Исход', items:[
-      {mk:'p1',lbl:m.t1,coef:m.odds.p1},
-      {mk:'px',lbl:'X',coef:m.odds.px},
-      {mk:'p2',lbl:m.t2,coef:m.odds.p2}
-    ]}
-  ]);
-  h += mgTable(m, 'Тотал раундов', [
-    {label:'Тотал 1.5', opts:[{k:'Б',mk:'r15b',coef:1.30},{k:'М',mk:'r15m',coef:3.35}]},
-    {label:'Тотал 2.5', opts:[{k:'Б',mk:'r25b',coef:1.69},{k:'М',mk:'r25m',coef:2.10}]},
-    {label:'Тотал 3.5', opts:[{k:'Б',mk:'r35b',coef:2.22},{k:'М',mk:'r35m',coef:1.62}]},
-    {label:'Тотал 4.5', opts:[{k:'Б',mk:'r45b',coef:2.90},{k:'М',mk:'r45m',coef:1.38}]}
-  ]);
-  h += mgTable(m, 'Как закончится бой', [
-    {label:'Бой закончится нокаутом', opts:[{k:'Да',mk:'ko_y',coef:2.15},{k:'Нет',mk:'ko_n',coef:1.66}]},
-    {label:'Бой закончится дисквалификацией', opts:[{k:'Да',mk:'dq_y',coef:70.00},{k:'Нет',mk:'dq_n',coef:1.005}]}
-  ]);
-  return h;
+function updateNav(id){
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
 }
-
-function marketsBasket(m){
-  let h = mgButtons(m, [
-    { title:'Победа (с ОТ)', items:[
-      {mk:'p1',lbl:'П1',coef:m.odds.p1},
-      {mk:'p2',lbl:'П2',coef:m.odds.p2}
-    ]}
-  ]);
-  h += mgTable(m, 'Тотал очков', [
-    {label:'Тотал 205.5', opts:[{k:'Б',mk:'bt205b',coef:1.85},{k:'М',mk:'bt205m',coef:1.85}]},
-    {label:'Тотал 210.5', opts:[{k:'Б',mk:'bt210b',coef:1.95},{k:'М',mk:'bt210m',coef:1.80}]}
-  ]);
-  h += mgTable(m, 'Фора', [
-    {label:'Фора 1', opts:[{k:'+5.5',mk:'bf1p',coef:1.90},{k:'-5.5',mk:'bf1m',coef:1.90}]}
-  ]);
-  return h;
+function setSport(s,el){
+ onlyFavorites=false;sport=s;league='';
+ document.querySelectorAll('.side button').forEach(x=>x.classList.remove('chosen'));
+ if(el)el.classList.add('chosen');
+ render();
 }
-
-function attachMarketHandlers(){
-  $$('.mg-btn, .odbox').forEach(el=>{
-    el.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      const id = el.dataset.id, mk = el.dataset.mk, lbl = el.dataset.lbl, coef = +el.dataset.coef;
-      const m = State.line.find(x=>x.id===id);
-      if(!m) return;
-      App.add(id, mk, lbl, coef, m.t1, m.t2);
-    });
-  });
+function setFilter(f,el){
+ onlyFavorites=false;filter=f;
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('selected'));
+ if(el)el.classList.add('selected');
+ updateNav(f==='in'?'navLive':'navMatches');
+ render();
 }
-
-// ---------- COUPON ----------
-function renderCouponSheet(){
-  const b = $('#couponBody');
-  const count = State.coupon.length;
-  $('#couponCount').textContent = count;
-  const nav = $('#navCouponCount');
-  if(nav){ nav.textContent = count; nav.style.display = count? 'inline-block':'none'; }
-
-  if(!count){
-    b.innerHTML = `<div class="cs-empty">Купон пуст<br><span style="font-size:11px">Выбери исход из линии</span></div>`;
-  } else {
-    b.innerHTML = State.coupon.map((c,i)=>`
-      <div class="citem">
-        <span class="x" onclick="App.rm(${i})">✕</span>
-        <div class="tm">${c.t1} — ${c.t2}</div>
-        <div class="pk">${c.lbl}</div>
-        <div class="row"><span>${c.mk?'':''}</span><span class="cf">${c.coef}</span></div>
-      </div>
-    `).join('');
-  }
-  updateTotals();
+function changeDay(n){
+ selectedDate=shiftDate(selectedDate,n);
+ loadData();
 }
-
-function updateTotals(){
-  const st = +($('#stakeInput')?.value) || 0;
-  const tot = State.coupon.reduce((a,c)=>a*c.coef, 1);
-  const payout = Math.round(st * tot);
-  const ct = $('#c-total'); const cp = $('#c-payout');
-  if(ct) ct.textContent = State.coupon.length ? tot.toFixed(2) : '—';
-  if(cp) cp.textContent = fmt(payout) + ' ₽';
-  const btn = $('#btnPlace');
-  if(btn) btn.disabled = !State.coupon.length || st <= 0;
-  const bal = lsGet(LS.bal, 0);
-  const err = $('#ciErr');
-  if(err) err.style.display = st > bal ? 'block':'none';
+function chooseToday(){
+ selectedDate=moscowDate();
+ loadData();
 }
-
-// ---------- APP API ----------
-window.App = {
-  go(v){
-    State.view = v;
-    $$('.bnav button').forEach(b=>b.classList.remove('active'));
-    if(v==='line') $('#nav-line').classList.add('active');
-    if(v==='sport') $('#nav-sport').classList.add('active');
-    if(v==='profile') $('#nav-profile').classList.add('active');
-    if(v==='history') $('#nav-history').classList.add('active');
-
-    if(v==='line') { renderLine(); attachOddsHandlers($('#main')); }
-    else if(v==='sport') { renderLine(); attachOddsHandlers($('#main')); $('#nav-sport').classList.add('active'); }
-    else if(v==='match') { renderMatch(); }
-    else if(v==='profile') renderProfile();
-    else if(v==='history') renderHistory();
-    window.scrollTo(0,0);
-  },
-  setSport(s){ State.sport=s; State.liveFilter=false; renderSportsNav(); App.go('line'); },
-  toggleLive(){ State.liveFilter = !State.liveFilter; App.go('line'); },
-  setHeroTab(t, e){
-    $$('.hero-tabs button').forEach(b=>b.classList.remove('active'));
-    e.target.classList.add('active');
-  },
-  openMatch(id){ State.match = id; App.go('match'); },
-  add(id, mk, lbl, coef, t1, t2){
-    if(State.coupon.find(c=>c.id===id && c.mk===mk)) { toast('Уже в купоне'); return; }
-    State.coupon.push({id, mk, lbl, coef, t1, t2});
-    toast('Добавлено в купон');
-    renderCouponSheet();
-  },
-  rm(i){ State.coupon.splice(i,1); renderCouponSheet(); },
-  openCoupon(){ $('#couponSheet').classList.add('show'); renderCouponSheet(); },
-  closeCoupon(){ $('#couponSheet').classList.remove('show'); },
-  updateTotals(){ updateTotals(); },
-  placeBet(){
-    if(!State.coupon.length) return;
-    const st = +$('#stakeInput').value;
-    const bal = lsGet(LS.bal, 0);
-    if(st > bal){ toast('Недостаточно средств'); return; }
-    if(st < 30){ toast('Мин. 30 ₽'); return; }
-    const tot = State.coupon.reduce((a,c)=>a*c.coef, 1);
-    const payout = Math.round(st*tot);
-    lsSet(LS.bal, bal - st);
-    const hist = lsGet(LS.hist, []);
-    hist.push({ ts:Date.now(), items:State.coupon.slice(), stake:st, coef:tot, payout, result:'wait' });
-    lsSet(LS.hist, hist);
-    State.coupon = [];
-    updateBalanceUI();
-    renderCouponSheet();
-    App.closeCoupon();
-    toast('Ставка принята (демо)');
-  },
-  topUp(){
-    const bonus = 10000;
-    const bal = lsGet(LS.bal, 0) + bonus;
-    lsSet(LS.bal, bal);
-    updateBalanceUI();
-    updateTotals();
-    toast('+10 000 ₽ (демо)');
-  },
-  toggleTheme(){
-    const cur = document.documentElement.getAttribute('data-theme')==='dark';
-    document.documentElement.setAttribute('data-theme', cur?'light':'dark');
-    $('#btnTheme').textContent = cur?'🌙':'☀️';
-    lsSet(LS.theme, cur?'light':'dark');
-  },
-  reset(){
-    if(confirm('Сбросить всё?')){ localStorage.clear(); location.reload(); }
-  }
-};
-
-function renderProfile(){
-  const bal = lsGet(LS.bal, 0);
-  const reg = lsGet(LS.regdate, '—');
-  let charges = [];
-  try { charges = JSON.parse(localStorage.getItem('fb_charges')||'[]'); } catch(e){}
-  const hist = lsGet(LS.hist, []);
-  $('#main').innerHTML = `
-    <div class="page-pad">
-      <div class="pcard" style="text-align:center">
-        <div class="pavatar" style="margin:0 auto 12px">👤</div>
-        <div style="font-size:17px;font-weight:800;margin-bottom:4px">Пользователь</div>
-        <div style="font-size:11px;color:var(--mut)">Демо-профиль · регистрация ${reg}</div>
-      </div>
-      <div class="pcard">
-        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>Баланс</span><b style="color:var(--green);font-size:15px">${fmt(bal)} ₽</b></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>Начислений</span><b>${charges.length}</b></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>Ставок</span><b>${hist.length}</b></div>
-      </div>
-      <div class="pcard">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px">
-          <span>Тема</span>
-          <button onclick="App.toggleTheme()" style="padding:6px 14px;border-radius:7px;background:var(--sel);font-size:12px;font-weight:600">Сменить</button>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;border-top:1px solid var(--line)">
-          <span>Сбросить демо</span>
-          <button onclick="App.reset()" style="padding:6px 14px;border-radius:7px;background:var(--red);color:#fff;font-size:12px;font-weight:600">Сбросить</button>
-        </div>
-      </div>
-    </div>
-  `;
+function toggleTheme(){
+ light=!light;
+ document.body.classList.toggle('light',light);
+ localStorage.setItem('pulse_light',light);
+ document.getElementById('themeButton').textContent=light?'☾':'☀';
 }
-
-function renderHistory(){
-  const hist = lsGet(LS.hist, []);
-  if(!hist.length){
-    $('#main').innerHTML = `<div class="cs-empty" style="padding:60px 20px">История пуста</div>`;
-    return;
-  }
-  let html = `<div class="page-pad">`;
-  hist.slice().reverse().forEach(h=>{
-    const dt = new Date(h.ts);
-    const status = h.result==='win'?'Выигрыш':'Ожидание';
-    const cls = h.result==='win'?'win':'wait';
-    html += `<div class="hrow">
-      <div class="ht"><span>Ставка · ${fmt(h.stake)} ₽</span><span class="hstatus ${cls}">${status}</span></div>
-      <div class="hs">${dt.toLocaleString('ru-RU',{timeZone:MSK_TZ})} · коэф. ${h.coef.toFixed(2)} · выигрыш ${fmt(h.payout)} ₽</div>
-    </div>`;
-  });
-  html += `</div>`;
-  $('#main').innerHTML = html;
+function openGame(id){
+ const g=games.find(x=>x.id===id);
+ if(!g)return;
+ const [a,b]=g.teams;
+ document.getElementById('modalLeague').textContent=g.league+' • '+LEAGUES[g.key][1];
+ const statNames={
+  possessionPct:'Владение мячом',
+  totalShots:'Удары',
+  shotsOnTarget:'Удары в створ',
+  wonCorners:'Угловые',
+  foulsCommitted:'Фолы',
+  saves:'Сейвы',
+  rebounds:'Подборы',
+  assists:'Передачи',
+  steals:'Перехваты',
+  blocks:'Блоки'
+ };
+ let stats='';
+ const keys=new Set([...g.stats[0].map(x=>x.name),...g.stats[1].map(x=>x.name)]);
+ keys.forEach(k=>{
+  const x=g.stats[0].find(v=>v.name===k);
+  const y=g.stats[1].find(v=>v.name===k);
+  if(x||y)stats+=`<div class="stat-row"><b>${x?.displayValue||'–'}</b><span>${statNames[k]||k}</span><b>${y?.displayValue||'–'}</b></div>`;
+ });
+ document.getElementById('modalBody').innerHTML=`
+  <div class="modal-teams">
+   <div>${a.logo?`<img src="${a.logo}">`:''}<b>${a.name}</b></div>
+   <div>${b.logo?`<img src="${b.logo}">`:''}<b>${b.name}</b></div>
+  </div>
+  <h2 style="text-align:center">${a.score} : ${b.score}</h2>
+  <p class="muted" style="text-align:center">${g.status||moscowTime(g.date)+' МСК'}</p>
+  <div style="margin-top:20px">${stats||'<p class="muted">Подробная статистика для этого события пока недоступна.</p>'}</div>
+  <p class="muted" style="margin-top:18px">Стадион: ${g.venue||'Не указан'}</p>`;
+ document.getElementById('modal').classList.add('open');
 }
-
-// Quick amount handlers
-document.addEventListener('click', function(e){
-  const q = e.target.closest('.quick button');
-  if(!q) return;
-  const v = q.dataset.v;
-  const inp = $('#stakeInput');
-  if(!inp) return;
-  if(v==='all'){ inp.value = lsGet(LS.bal,0); }
-  else { inp.value = v; }
-  $$('.quick button').forEach(b=>b.classList.remove('set'));
-  q.classList.add('set');
-  updateTotals();
-});
-
-// ---------- INIT ----------
-function init(){
-  const savedTheme = lsGet(LS.theme, 'light');
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  $('#btnTheme').textContent = savedTheme==='dark'?'☀️':'🌙';
-
-  initBalance();
-  State.line = genLine();
-  renderSportsNav();
-  App.go('line');
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function toggleThemeInit(){
+ document.getElementById('themeButton').textContent=light?'☾':'☀';
 }
-init();
-})();
+document.getElementById('leagueButtons').innerHTML=Object.entries(LEAGUES).map(([k,v])=>
+ `<button onclick="setLeague('${k}')"><span class="sport-icon">${sportEmoji(v[0])}</span>${v[2]}</button>`
+).join('');
+function setLeague(k){
+ onlyFavorites=false;league=k;sport=LEAGUES[k][0];
+ render();
+}
+document.getElementById('search').addEventListener('input',()=>render());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function updateClock(){
+ document.getElementById('clock').textContent=moscowTime(Date.now())+' МСК';
+}
+toggleThemeInit();
+updateClock();
+setInterval(updateClock,1000);
+loadData();
+setInterval(()=>{if(selectedDate===moscowDate())loadData()},45000);
 </script>
 </body>
 </html>
