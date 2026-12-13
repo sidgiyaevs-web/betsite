@@ -1,830 +1,687 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d13">
-<title>PULSE — Sportsbook</title>
-<style>
-:root{
-  --bg:#090d13;--panel:#111821;--panel2:#151f2b;--panel3:#1b2735;
-  --line:#263444;--text:#f2f5f8;--muted:#8795a5;
-  --green:#19d68b;--green2:#0eaa6c;--red:#ff5268;
-  --yellow:#ffc857;--blue:#48a9ff;--radius:13px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;font-size:14px;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--green);outline-offset:2px
-}
-.app{min-height:100vh}
-.topbar{
-  height:66px;background:#0d141d;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:25px;padding:0 25px;
-  position:sticky;top:0;z-index:30
-}
-.logo{font-size:25px;font-weight:950;letter-spacing:2px;color:white}
-.logo span{color:var(--green)}
-.logo small{font-size:9px;display:block;letter-spacing:4px;color:var(--muted);margin-top:-2px}
-.main-nav{display:flex;gap:7px;align-items:center;flex:1}
-.nav-btn{
-  border:0;background:transparent;color:var(--muted);padding:11px 13px;
-  border-radius:8px;font-weight:700
-}
-.nav-btn:hover,.nav-btn.active{background:#1b2935;color:white}
-.nav-btn.active{box-shadow:inset 0 -2px var(--green)}
-.top-actions{display:flex;align-items:center;gap:10px}
-.balance{
-  background:#172a27;border:1px solid #245b48;border-radius:9px;
-  padding:9px 13px;color:var(--green);font-weight:850;white-space:nowrap
-}
-.balance small{display:block;color:#9eb8ad;font-size:9px;font-weight:600}
-.btn{
-  border:0;border-radius:8px;padding:10px 15px;font-weight:800;
-  color:#07130e;background:var(--green)
-}
-.btn:hover{background:#4be6aa}
-.btn.secondary{background:#263545;color:white}
-.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.btn.danger{background:#4a202a;color:#ff9eaa}
-.layout{
-  max-width:1600px;margin:auto;padding:20px;
-  display:grid;grid-template-columns:220px minmax(0,1fr) 330px;gap:16px
-}
-.sidebar,.rightbar{min-width:0}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--radius);overflow:hidden;margin-bottom:14px
-}
-.panel-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 15px;border-bottom:1px solid var(--line);
-  font-weight:850
-}
-.panel-body{padding:13px}
-.section-label{
-  color:var(--muted);font-size:10px;font-weight:900;
-  letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 9px
-}
-.sport-list{display:grid;gap:4px}
-.sport-btn{
-  display:flex;align-items:center;gap:10px;width:100%;padding:11px;
-  border:0;background:transparent;color:#aab6c3;text-align:left;
-  border-radius:8px;font-weight:700
-}
-.sport-btn:hover,.sport-btn.active{background:#1d302d;color:white}
-.sport-btn.active{box-shadow:inset 3px 0 var(--green)}
-.sport-icon{width:23px;text-align:center;font-size:17px}
-.sport-count{margin-left:auto;color:var(--muted);font-size:11px}
-.promo{
-  padding:15px;border-radius:11px;
-  background:linear-gradient(135deg,#123b30,#142b35);
-  border:1px solid #245a49
-}
-.promo strong{font-size:17px;color:var(--green)}
-.promo p{font-size:12px;color:#b8c8c2;line-height:1.5}
-.content{min-width:0}
-.hero{
-  padding:23px;border:1px solid #244c40;border-radius:14px;
-  background:radial-gradient(ellipse at 85% 20%,#174b3a 0,transparent 45%),
-             linear-gradient(110deg,#14251f,#111a24 70%);
-  margin-bottom:15px;position:relative;overflow:hidden
-}
-.hero-tag{color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px}
-.hero h1{font-size:27px;margin:9px 0 5px}
-.hero p{margin:0;color:#aabbb5;max-width:520px;line-height:1.5}
-.hero .hero-right{
-  position:absolute;right:25px;top:24px;text-align:right;color:#75d9ae;
-  font-size:11px;font-weight:800
-}
-.hero .hero-right b{display:block;font-size:35px;color:white}
-.toolbar{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px
-}
-.toolbar button{
-  padding:9px 13px;border:1px solid var(--line);border-radius:8px;
-  color:var(--muted);background:var(--panel);font-weight:750
-}
-.toolbar button.active{background:#17372e;border-color:#247653;color:var(--green)}
-.search{
-  margin-left:auto;min-width:170px;max-width:260px;flex:1;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  color:white;padding:10px 12px
-}
-.match-list{display:grid;gap:10px}
-.match{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;overflow:hidden;transition:.15s
-}
-.match:hover{border-color:#40576b}
-.match-top{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:11px 14px;background:#121c27;border-bottom:1px solid #202d3b
-}
-.league{color:#aab8c5;font-size:11px;font-weight:800}
-.live{color:var(--red);font-size:10px;font-weight:950;letter-spacing:1px}
-.match-time{color:var(--muted);font-size:11px}
-.match-main{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px, .9fr);
-  gap:15px;padding:14px
-}
-.teams{display:flex;flex-direction:column;justify-content:center;gap:12px}
-.team{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
-.team-badge{
-  width:29px;height:29px;border-radius:8px;display:grid;place-items:center;
-  background:#253344;color:#dce7f1;font-size:11px;font-weight:950
-}
-.team-score{margin-left:auto;font-size:18px;font-weight:950}
-.odds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-content:center}
-.odd{
-  min-width:0;background:#202d3b;border:1px solid #2b3c4e;
-  color:white;border-radius:8px;padding:9px 5px;text-align:center
-}
-.odd:hover{background:#254a3c;border-color:var(--green)}
-.odd.selected{background:#14563d;border-color:var(--green);color:#70ffc0}
-.odd small{display:block;color:#9eacba;font-size:10px;margin-bottom:4px}
-.odd b{font-size:14px}
-.match-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:9px 14px;border-top:1px solid #202d3b;color:var(--muted);font-size:11px
-}
-.text-btn{background:none;border:0;color:var(--green);font-weight:800}
-.empty{
-  text-align:center;padding:35px 15px;color:var(--muted);
-  background:var(--panel);border:1px dashed var(--line);border-radius:12px
-}
-.rightbar .panel{position:sticky;top:82px}
-.coupon-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px}
-.coupon-tab{
-  padding:9px 4px;border:1px solid var(--line);border-radius:7px;
-  background:#17212c;color:var(--muted);font-size:11px;font-weight:850
-}
-.coupon-tab.active{background:#174332;color:var(--green);border-color:#287e59}
-.coupon-content{padding:12px}
-.coupon-empty{text-align:center;padding:27px 8px;color:var(--muted);line-height:1.6}
-.coupon-item{
-  background:#192532;border:1px solid #2b3b4a;border-radius:9px;
-  padding:11px;margin-bottom:8px
-}
-.coupon-item-head{display:flex;justify-content:space-between;gap:8px}
-.coupon-item strong{font-size:12px}
-.coupon-item small{display:block;color:var(--muted);margin-top:5px}
-.remove-pick{background:none;border:0;color:var(--red);font-size:16px}
-.coupon-input{
-  width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;
-  background:#0d151e;color:white;margin:6px 0
-}
-.calc-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;color:var(--muted);font-size:12px}
-.calc-row b{color:white}
-.calc-row.total{border-top:1px solid var(--line);margin-top:5px;padding-top:12px}
-.calc-row.total b{color:var(--green);font-size:18px}
-.place-bet{width:100%;padding:13px;margin-top:8px}
-.footer{
-  border-top:1px solid var(--line);padding:20px;text-align:center;
-  color:#667586;font-size:11px;line-height:1.6
-}
-.page{display:none}.page.active{display:block}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px}
-.stat-card small{color:var(--muted);font-size:11px}
-.stat-card b{display:block;font-size:22px;margin-top:8px}
-.history-row{
-  display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;
-  border-bottom:1px solid var(--line)
-}
-.status{font-size:10px;font-weight:900;padding:5px 8px;border-radius:6px}
-.status.pending{background:#45371d;color:var(--yellow)}
-.status.won{background:#153d2d;color:var(--green)}
-.status.lost{background:#47232b;color:#ff8292}
-.modal-backdrop{
-  display:none;position:fixed;inset:0;background:#000b;z-index:80;
-  align-items:center;justify-content:center;padding:15px
-}
-.modal-backdrop.show{display:flex}
-.modal{
-  background:#111a24;border:1px solid var(--line);border-radius:15px;
-  width:min(650px,100%);max-height:90vh;overflow:auto
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px;border-bottom:1px solid var(--line)}
-.modal-body{padding:17px}
-.market-block{margin-bottom:17px}
-.market-title{font-weight:850;margin-bottom:9px}
-.market-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.market-option{
-  display:flex;justify-content:space-between;gap:8px;padding:12px;
-  background:#1b2936;border:1px solid var(--line);border-radius:8px;color:white
-}
-.market-option b{color:var(--green)}
-.toast{
-  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
-  opacity:0;pointer-events:none;background:#1a2c28;border:1px solid #28644c;
-  color:#b9ffdc;padding:12px 18px;border-radius:9px;z-index:100;
-  transition:.2s;font-weight:750
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.mobile-coupon{
-  display:none;position:fixed;bottom:12px;right:12px;z-index:50;
-  border:0;border-radius:50px;background:var(--green);color:#06140e;
-  padding:14px 19px;font-weight:950;box-shadow:0 5px 25px #0008
-}
-@media(max-width:1100px){
-  .layout{grid-template-columns:190px minmax(0,1fr)}
-  .rightbar{grid-column:1/-1}
-  .rightbar .panel{position:static}
-  .coupon-content{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-}
-@media(max-width:700px){
-  .topbar{height:58px;padding:0 12px;gap:12px}
-  .logo{font-size:21px}.logo small{font-size:8px}
-  .main-nav{display:none}.top-actions{margin-left:auto}
-  .balance{font-size:11px;padding:8px}
-  .top-actions .btn{padding:9px;font-size:11px}
-  .layout{display:block;padding:11px}
-  .sidebar{margin-bottom:12px}
-  .sidebar .panel:first-child{margin-bottom:10px}
-  .sport-list{display:flex;overflow-x:auto;padding:7px;gap:5px}
-  .sport-btn{white-space:nowrap;width:auto;padding:9px 11px}
-  .sport-count{display:none}
-  .sidebar .section-label,.sidebar .promo{display:none}
-  .hero{padding:17px}.hero h1{font-size:22px}
-  .hero .hero-right{right:12px;top:18px}.hero .hero-right b{font-size:24px}
-  .match-main{grid-template-columns:1fr;gap:12px}
-  .odds-grid{grid-template-columns:repeat(3,1fr)}
-  .rightbar{margin-top:13px}
-  .coupon-content{display:block}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .mobile-coupon{display:block}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>ELITE SPORTS INTELLIGENCE PRO MAX</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #111a2b;
+      --panel2: #172238;
+      --border: #263650;
+      --text: #edf3ff;
+      --muted: #91a1bb;
+      --blue: #42a5ff;
+      --cyan: #42e0d0;
+      --green: #38d996;
+      --yellow: #ffc857;
+      --red: #ff657a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, #14294b 0, transparent 35%),
+        radial-gradient(circle at 100% 20%, #102b38 0, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1200px, 94%);
+      margin: auto;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 13, 24, .8);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .status {
+      color: var(--yellow);
+      font-size: 12px;
+      border: 1px solid #66552b;
+      background: #302719;
+      padding: 8px 12px;
+      border-radius: 30px;
+    }
+
+    .hero {
+      padding: 45px 0 30px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 5vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .sports {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .sport {
+      padding: 17px 10px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      cursor: pointer;
+      color: var(--text);
+      transition: .2s;
+    }
+
+    .sport:hover, .sport.active {
+      border-color: var(--cyan);
+      background: #142a39;
+      transform: translateY(-2px);
+    }
+
+    .sport .emoji {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .sport strong {
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: rgba(17, 26, 43, .95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .panel h2 {
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b1322;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .analyze-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      color: #06121c;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      font-weight: 900;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .analyze-button:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .quick-actions button {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .quick-actions button:hover {
+      border-color: var(--blue);
+    }
+
+    .info-box {
+      margin-top: 17px;
+      padding: 13px;
+      border-radius: 9px;
+      background: #0c1928;
+      border: 1px solid #1e3d50;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .results {
+      margin-bottom: 35px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .result-header h2 {
+      font-size: 19px;
+    }
+
+    .result-content {
+      min-height: 180px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 35px 10px;
+      line-height: 1.7;
+    }
+
+    .result-card {
+      background: #0b1423;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .result-card h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .result-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-bottom: 10px;
+      background: #26354d;
+      color: #c9d9f5;
+    }
+
+    .tag.warning {
+      background: #382d18;
+      color: var(--yellow);
+    }
+
+    .tag.success {
+      background: #12392e;
+      color: var(--green);
+    }
+
+    .tag.danger {
+      background: #3a202b;
+      color: var(--red);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .market {
+      padding: 15px;
+      border-radius: 11px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .market strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .market span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+      padding: 25px 0 35px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      color: #65748c;
+      text-align: center;
+      font-size: 11px;
+      padding-bottom: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sports {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .market-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .market-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="logo">PULSE<span>.</span><small>SPORTSBOOK</small></div>
-  <nav class="main-nav">
-    <button class="nav-btn active" data-page="sports">Спорт</button>
-    <button class="nav-btn" data-page="live">LIVE</button>
-    <button class="nav-btn" data-page="history">Мои ставки</button>
-    <button class="nav-btn" data-page="stats">Статистика</button>
-  </nav>
-  <div class="top-actions">
-    <div class="balance"><small>МОЙ БАЛАНС</small><span id="balanceTop">50 000 ₽</span></div>
-    <button class="btn" id="bonusBtn">Бонус +</button>
+
+<header>
+  <div class="container header-content">
+    <div class="logo">ELITE <span>SPORTS INTELLIGENCE</span></div>
+    <div class="status">● ДЕМО-РЕЖИМ</div>
   </div>
 </header>
 
-<div class="layout">
-<aside class="sidebar">
-  <div class="panel">
-    <div class="panel-head">Виды спорта <span style="color:var(--green)">●</span></div>
-    <div class="sport-list" id="sportList">
-      <button class="sport-btn active" data-sport="all"><span class="sport-icon">🔥</span>Все события</button>
-      <button class="sport-btn" data-sport="soccer"><span class="sport-icon">⚽</span>Футбол</button>
-      <button class="sport-btn" data-sport="basketball"><span class="sport-icon">🏀</span>Баскетбол</button>
-      <button class="sport-btn" data-sport="icehockey"><span class="sport-icon">🏒</span>Хоккей</button>
-      <button class="sport-btn" data-sport="tennis"><span class="sport-icon">🎾</span>Теннис</button>
-      <button class="sport-btn" data-sport="americanfootball"><span class="sport-icon">🏈</span>Американский футбол</button>
-      <button class="sport-btn" data-sport="baseball"><span class="sport-icon">⚾</span>Бейсбол</button>
-      <button class="sport-btn" data-sport="esports"><span class="sport-icon">🎮</span>Киберспорт</button>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="panel-head">Быстрый доступ</div>
-    <div class="panel-body">
-      <button class="sport-btn" data-page="live">🔴 Сейчас в LIVE</button>
-      <button class="sport-btn" data-page="history">🎟 История купонов</button>
-      <button class="sport-btn" data-page="stats">📊 Моя статистика</button>
-    </div>
-  </div>
-  <div class="promo">
-    <strong>WELCOME BONUS</strong>
-    <p>Ежедневный виртуальный бонус. Получай игровые средства и тестируй стратегии без риска.</p>
-    <button class="btn" style="width:100%" id="bonusSide">Получить бонус</button>
-  </div>
-</aside>
+<main class="container">
 
-<main class="content">
-  <section class="page active" id="page-sports">
-    <div class="hero">
-      <div class="hero-tag">PULSE SPORTSBOOK / SEASON 2026</div>
-      <h1>ИГРА НАЧИНАЕТСЯ ЗДЕСЬ</h1>
-      <p>Спортивная линия, коэффициенты и виртуальные ставки в единой системе PULSE.</p>
-      <div class="hero-right">ИГРОВОЙ БАНК<b>50K</b>₽</div>
-    </div>
-    <div class="toolbar" id="filters">
-      <button class="active" data-filter="all">Все</button>
-      <button data-filter="live">🔴 LIVE</button>
-      <button data-filter="today">Сегодня</button>
-      <button data-filter="tomorrow">Завтра</button>
-      <input class="search" id="searchInput" placeholder="Поиск команды или лиги...">
-    </div>
-    <div id="matchList" class="match-list"></div>
+  <section class="hero">
+    <h1>SPORTS <span>INTELLIGENCE</span><br>PRO MAX</h1>
+    <p>
+      Аналитическая платформа для изучения спортивных событий,
+      статистики, игровых рынков, вероятностей и рисков.
+    </p>
   </section>
 
-  <section class="page" id="page-live">
-    <div class="panel">
-      <div class="panel-head">🔴 LIVE — события в игре</div>
-      <div class="panel-body"><div id="liveList" class="match-list"></div></div>
-    </div>
+  <section class="sports">
+    <button class="sport active" data-sport="Футбол">
+      <span class="emoji">⚽</span>
+      <strong>ФУТБОЛ</strong>
+    </button>
+
+    <button class="sport" data-sport="Баскетбол">
+      <span class="emoji">🏀</span>
+      <strong>БАСКЕТБОЛ</strong>
+    </button>
+
+    <button class="sport" data-sport="Хоккей">
+      <span class="emoji">🏒</span>
+      <strong>ХОККЕЙ</strong>
+    </button>
+
+    <button class="sport" data-sport="Теннис">
+      <span class="emoji">🎾</span>
+      <strong>ТЕННИС</strong>
+    </button>
   </section>
 
-  <section class="page" id="page-history">
-    <div class="panel">
-      <div class="panel-head">История ставок <button class="btn ghost" id="clearHistory">Очистить список</button></div>
-      <div id="historyList"></div>
-    </div>
-  </section>
+  <section class="layout">
 
-  <section class="page" id="page-stats">
     <div class="panel">
-      <div class="panel-head">Моя статистика</div>
-      <div class="panel-body">
-        <div class="stats-grid">
-          <div class="stat-card"><small>Всего купонов</small><b id="statBets">0</b></div>
-          <div class="stat-card"><small>Оборот</small><b id="statTurnover">0 ₽</b></div>
-          <div class="stat-card"><small>Чистый результат</small><b id="statProfit">0 ₽</b></div>
-          <div class="stat-card"><small>Средний коэффициент</small><b id="statOdds">—</b></div>
-        </div>
-        <div class="section-label">Статистика игрового счёта</div>
-        <div class="calc-row"><span>Текущий баланс</span><b id="statBalance">50 000 ₽</b></div>
-        <div class="calc-row"><span>Получено бонусов</span><b id="statBonuses">0 ₽</b></div>
-        <div class="calc-row"><span>Количество ставок</span><b id="statSelections">0</b></div>
+      <h2>01 / АНАЛИЗ СОБЫТИЯ</h2>
+
+      <div class="field">
+        <label for="match">Команды или участники</label>
+        <input id="match" type="text"
+          placeholder="Например: Реал Мадрид — Барселона">
       </div>
-    </div>
-  </section>
-</main>
 
-<aside class="rightbar" id="couponPanel">
-  <div class="panel">
-    <div class="panel-head">🎟 Купон <span id="pickCount" style="color:var(--green)">0</span></div>
-    <div class="coupon-tabs">
-      <button class="coupon-tab active" data-mode="single">Ординар</button>
-      <button class="coupon-tab" data-mode="express">Экспресс</button>
-      <button class="coupon-tab" data-mode="system">Система</button>
-    </div>
-    <div class="coupon-content">
-      <div>
-        <div id="couponPicks"><div class="coupon-empty">Выбери исход в линии.<br>Он появится здесь.</div></div>
-        <div id="systemOptions" style="display:none">
-          <label class="section-label">Система</label>
-          <select class="coupon-input" id="systemSize">
-            <option value="2">Система 2 из N</option>
-            <option value="3">Система 3 из N</option>
-            <option value="4">Система 4 из N</option>
+      <div class="two-columns">
+        <div class="field">
+          <label for="date">Дата матча</label>
+          <input id="date" type="date">
+        </div>
+
+        <div class="field">
+          <label for="market">Рынок</label>
+          <select id="market">
+            <option>Все доступные рынки</option>
+            <option>Победа / исход</option>
+            <option>Тоталы больше / меньше</option>
+            <option>Индивидуальные тоталы</option>
+            <option>Угловые</option>
+            <option>Ауты</option>
+            <option>Карточки</option>
+            <option>Удары</option>
+            <option>Броски и сейвы</option>
+            <option>Статистика игроков</option>
           </select>
         </div>
       </div>
-      <div>
-        <label class="section-label">Сумма ставки, ₽</label>
-        <input class="coupon-input" id="stakeInput" type="number" min="1" step="1" value="500">
-        <div class="toolbar" style="margin:5px 0">
-          <button class="stake-quick" data-stake="100">100</button>
-          <button class="stake-quick" data-stake="500">500</button>
-          <button class="stake-quick" data-stake="1000">1 000</button>
-          <button class="stake-quick" data-stake="5000">5 000</button>
-        </div>
-        <div class="calc-row"><span>Коэффициент</span><b id="totalOdds">—</b></div>
-        <div class="calc-row"><span>Сумма купона</span><b id="stakeLabel">500 ₽</b></div>
-        <div class="calc-row total"><span>Возможная выплата</span><b id="potentialWin">—</b></div>
-        <div class="calc-row"><span>Возможная прибыль</span><b id="potentialProfit">—</b></div>
-        <button class="btn place-bet" id="placeBet">ПОДТВЕРДИТЬ СТАВКУ</button>
-        <button class="btn ghost" style="width:100%;margin-top:7px" id="clearCoupon">Очистить купон</button>
-        <p style="font-size:10px;color:var(--muted);line-height:1.5">Только виртуальные ставки. Выплаты рассчитываются в демонстрационном игровом балансе.</p>
+
+      <div class="field">
+        <label for="odds">Коэффициент (если известен)</label>
+        <input id="odds" type="number" min="1.01"
+          step="0.01" placeholder="Например: 1.85">
+      </div>
+
+      <div class="field">
+        <label for="details">Дополнительный запрос</label>
+        <textarea id="details"
+          placeholder="Например: проверь составы, травмы, усталость, статистику и все рынки."></textarea>
+      </div>
+
+      <button class="analyze-button" id="analyze">
+        НАЧАТЬ АНАЛИЗ
+      </button>
+
+      <div class="info-box">
+        Важно: интерфейс пока работает в демонстрационном режиме.
+        Реальные матчи, коэффициенты и статистика не загружаются
+        автоматически без подключения источников данных.
       </div>
     </div>
-  </div>
-</aside>
-</div>
 
-<footer class="footer">
-  PULSE SPORTSBOOK — демонстрационный спортивный симулятор.<br>
-  Все средства виртуальные. Ставки не принимаются на реальные деньги.
+    <div class="panel">
+      <h2>02 / БЫСТРЫЕ КОМАНДЫ</h2>
+
+      <div class="quick-actions">
+        <button data-command="ПРОВЕРЬ ВСЕ РЫНКИ">Все рынки</button>
+        <button data-command="ТОТАЛ?">Тоталы</button>
+        <button data-command="АУТЫ?">Ауты</button>
+        <button data-command="УГЛОВЫЕ?">Угловые</button>
+        <button data-command="КАРТОЧКИ?">Карточки</button>
+        <button data-command="СОСТАВЫ">Составы</button>
+        <button data-command="СТАТИСТИКА ИГРОКА">Игроки</button>
+        <button data-command="ПЕРЕПРОВЕРЬ">Перепроверка</button>
+      </div>
+
+      <div class="info-box">
+        <strong>СИСТЕМА ПРИНЯТИЯ РЕШЕНИЙ</strong><br><br>
+        <span style="color:var(--green)">VALUE BET</span> —
+        потенциальное преимущество подтверждено данными.<br><br>
+        <span style="color:var(--yellow)">WATCHLIST</span> —
+        необходимо дождаться дополнительной информации.<br><br>
+        <span style="color:var(--red)">NO BET</span> —
+        недостаточно данных или отсутствует обоснованное преимущество.
+      </div>
+
+      <div class="info-box">
+        <strong>ПРИНЦИП РАБОТЫ</strong><br>
+        Сначала доказательства и качество данных.
+        Потом расчёты. Решение о ставке — только при наличии
+        достаточных оснований.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="results">
+    <div class="result-header">
+      <h2>03 / АНАЛИТИЧЕСКИЙ ОТЧЁТ</h2>
+      <span class="tag warning">ОЖИДАНИЕ ЗАПРОСА</span>
+    </div>
+
+    <div class="result-content" id="results">
+      <div class="empty">
+        <div style="font-size:35px;margin-bottom:12px">◈</div>
+        Выберите вид спорта и введите матч.<br>
+        Здесь будет отображаться аналитический отчёт.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-size:18px;margin-bottom:15px">
+      04 / МОДУЛИ АНАЛИТИКИ
+    </h2>
+
+    <div class="market-grid">
+      <div class="market">
+        <strong>📊 DATA ANALYSIS</strong>
+        <span>Статистика, форма, игровые показатели.</span>
+      </div>
+
+      <div class="market">
+        <strong>🧮 MATHEMATICAL MODEL</strong>
+        <span>Вероятности, модели, неопределённость.</span>
+      </div>
+
+      <div class="market">
+        <strong>💹 MARKET ANALYSIS</strong>
+        <span>Коэффициенты, маржа, EV и VALUE.</span>
+      </div>
+
+      <div class="market">
+        <strong>🛡 RISK CONTROL</strong>
+        <span>Риски, контрсценарии, NO BET.</span>
+      </div>
+
+      <div class="market">
+        <strong>🏥 TEAM STATUS</strong>
+        <span>Составы, травмы, дисквалификации.</span>
+      </div>
+
+      <div class="market">
+        <strong>📈 PERFORMANCE</strong>
+        <span>История прогнозов и оценка точности.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    Платформа не гарантирует выигрыш и не является финансовой рекомендацией.
+    Положительное математическое ожидание не гарантирует прибыль.
+    Не используйте заёмные или последние деньги для ставок.
+    <br><br>
+    Демонстрационная версия: реальные спортивные данные и ИИ-модель
+    требуют отдельного подключения.
+  </div>
+
+</main>
+
+<footer>
+  ELITE SPORTS INTELLIGENCE PRO MAX · VERSION 3.0
 </footer>
-</div>
 
-<button class="mobile-coupon" id="mobileCoupon">🎟 Купон <span id="mobilePickCount">0</span></button>
-<div class="modal-backdrop" id="eventModal">
-  <div class="modal">
-    <div class="modal-head"><strong id="modalTitle">Событие</strong><button class="btn ghost" id="closeModal">Закрыть ✕</button></div>
-    <div class="modal-body" id="modalMarkets"></div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
 <script>
-"use strict";
+  let selectedSport = "Футбол";
 
-/* PULSE SPORTSBOOK — локальное состояние */
-const DB_KEY = "pulse_sportsbook_v1";
-const START_BALANCE = 50000;
-const DAILY_BONUS = 5000;
+  const sportButtons = document.querySelectorAll(".sport");
+  const resultArea = document.getElementById("results");
+  const matchInput = document.getElementById("match");
+  const detailsInput = document.getElementById("details");
 
-const $ = id => document.getElementById(id);
-const money = n => new Intl.NumberFormat("ru-RU",{
-  maximumFractionDigits:2
-}).format(Number(n)||0) + " ₽";
-const fmt = n => Number(n).toFixed(2);
-
-const initialEvents = [
- {id:"f1",sport:"soccer",league:"Англия · Премьер-лига",home:"Manchester City",away:"Arsenal",time:"Сегодня, 20:30",live:false,score:"",markets:[
-  ["Исход матча",["П1","Ничья","П2"],[1.82,3.75,4.30]],
-  ["Двойной шанс",["1X","12","X2"],[1.22,1.28,1.95]],
-  ["Тотал матча",["Больше 2.5","Меньше 2.5"],[1.72,2.08]],
-  ["Обе забьют",["Да","Нет"],[1.68,2.12]],
-  ["Фора 1",["-1.5","+1.5"],[2.45,1.52]]
- ]},
- {id:"f2",sport:"soccer",league:"Испания · Ла Лига",home:"Real Madrid",away:"Barcelona",time:"Сегодня, 22:00",live:false,score:"",markets:[
-  ["Исход матча",["П1","Ничья","П2"],[2.10,3.60,3.10]],
-  ["Двойной шанс",["1X","12","X2"],[1.34,1.27,1.68]],
-  ["Тотал матча",["Больше 2.5","Меньше 2.5"],[1.55,2.35]],
-  ["Обе забьют",["Да","Нет"],[1.48,2.50]],
-  ["Индивидуальный тотал Реал",["Больше 1.5","Меньше 1.5"],[1.70,2.05]]
- ]},
- {id:"b1",sport:"basketball",league:"NBA · Регулярный чемпионат",home:"Boston Celtics",away:"Los Angeles Lakers",time:"Сегодня, 03:30",live:true,score:"84 : 79",markets:[
-  ["Победитель",["П1","П2"],[1.55,2.45]],
-  ["Фора",["Ф1 (-5.5)","Ф2 (+5.5)"],[1.90,1.90]],
-  ["Тотал очков",["Больше 221.5","Меньше 221.5"],[1.87,1.93]]
- ]},
- {id:"h1",sport:"icehockey",league:"NHL · Регулярный чемпионат",home:"New York Rangers",away:"Boston Bruins",time:"Завтра, 02:00",live:false,score:"",markets:[
-  ["Победитель с ОТ",["П1","П2"],[1.85,1.95]],
-  ["Исход (1X2)",["П1","X","П2"],[2.10,4.10,2.80]],
-  ["Тотал шайб",["Больше 5.5","Меньше 5.5"],[1.90,1.90]]
- ]},
- {id:"t1",sport:"tennis",league:"ATP · Турнир",home:"Carlos Alcaraz",away:"Jannik Sinner",time:"Завтра, 15:00",live:false,score:"",markets:[
-  ["Победитель",["П1","П2"],[1.78,2.05]],
-  ["Тотал сетов",["Больше 2.5","Меньше 2.5"],[2.20,1.62]],
-  ["Фора по геймам",["Ф1 (-2.5)","Ф2 (+2.5)"],[1.95,1.85]]
- ]},
- {id:"n1",sport:"americanfootball",league:"NFL · Регулярный чемпионат",home:"Kansas City Chiefs",away:"San Francisco 49ers",time:"Завтра, 21:00",live:false,score:"",markets:[
-  ["Победитель",["П1","П2"],[1.72,2.15]],
-  ["Фора",["Ф1 (-3.5)","Ф2 (+3.5)"],[1.90,1.90]],
-  ["Тотал очков",["Больше 44.5","Меньше 44.5"],[1.91,1.89]]
- ]},
- {id:"m1",sport:"baseball",league:"MLB · Регулярный чемпионат",home:"New York Yankees",away:"Boston Red Sox",time:"Завтра, 19:00",live:false,score:"",markets:[
-  ["Победитель",["П1","П2"],[1.80,2.05]],
-  ["Фора ранов",["Ф1 (-1.5)","Ф2 (+1.5)"],[2.15,1.70]],
-  ["Тотал ранов",["Больше 8.5","Меньше 8.5"],[1.95,1.85]]
- ]}
-];
-
-let state = {
- balance:START_BALANCE,
- bonusDate:"",
- bonuses:0,
- turnover:0,
- history:[],
- picks:[],
- mode:"single",
- sport:"all",
- filter:"all",
- events:initialEvents,
- apiKey:"",
- apiSport:"soccer_epl"
-};
-
-function loadState(){
- try{
-  const saved=JSON.parse(localStorage.getItem(DB_KEY)||"null");
-  if(saved) state={...state,...saved};
- }catch(e){console.warn("Не удалось загрузить сохранение",e)}
-}
-function saveState(){
- try{
-  localStorage.setItem(DB_KEY,JSON.stringify({
-   balance:state.balance,bonusDate:state.bonusDate,bonuses:state.bonuses,
-   turnover:state.turnover,history:state.history,picks:state.picks,
-   apiKey:state.apiKey
-  }));
- }catch(e){console.warn("Сохранение недоступно",e)}
-}
-function toast(message){
- const el=$("toast");el.textContent=message;el.classList.add("show");
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-function updateBalance(){
- $("balanceTop").textContent=money(state.balance);
- $("statBalance").textContent=money(state.balance);
- $("statBonuses").textContent=money(state.bonuses);
-}
-function getEvent(id){return state.events.find(e=>e.id===id)}
-function getPickKey(eventId,market,selection){
- return eventId+"|"+market+"|"+selection;
-}
-
-/* Навигация */
-function showPage(name){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=$("page-"+name);
- if(page)page.classList.add("active");
- document.querySelectorAll(".nav-btn").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===name);
- });
- if(name==="history")renderHistory();
- if(name==="stats")renderStats();
-}
-document.querySelectorAll("[data-page]").forEach(b=>{
- b.addEventListener("click",()=>showPage(b.dataset.page));
-});
-
-/* Выбор спорта и фильтров */
-document.querySelectorAll("[data-sport]").forEach(b=>{
- b.addEventListener("click",()=>{
-  state.sport=b.dataset.sport;
-  document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));
-  renderEvents();
- });
-});
-document.querySelectorAll("[data-filter]").forEach(b=>{
- b.addEventListener("click",()=>{
-  state.filter=b.dataset.filter;
-  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
-  renderEvents();
- });
-});
-$("searchInput").addEventListener("input",renderEvents);
-
-/* Линия матчей */
-function eventMatchesFilter(e){
- if(state.sport!=="all"&&e.sport!==state.sport)return false;
- if(state.filter==="live"&&!e.live)return false;
- if(state.filter==="today"&&!e.time.startsWith("Сегодня"))return false;
- if(state.filter==="tomorrow"&&!e.time.startsWith("Завтра"))return false;
- const q=$("searchInput").value.toLowerCase().trim();
- if(q&&!(e.home+" "+e.away+" "+e.league).toLowerCase().includes(q))return false;
- return true;
-}
-function isSelected(eventId,market,selection){
- return state.picks.some(p=>p.eventId===eventId&&p.market===market&&p.selection===selection);
-}
-function addPick(event,market,selection,odd){
- const existing=state.picks.findIndex(p=>p.eventId===event.id);
- const pick={
-  key:getPickKey(event.id,market,selection),
-  eventId:event.id,home:event.home,away:event.away,
-  league:event.league,market,selection,odd:Number(odd)
- };
- if(existing>=0){
-  if(state.picks[existing].key===pick.key)state.picks.splice(existing,1);
-  else state.picks[existing]=pick;
- }else state.picks.push(pick);
- if(state.mode==="single"&&state.picks.length>1)state.picks=[pick];
- saveState();renderEvents();renderCoupon();
-}
-function renderEvents(){
- const list=$("matchList");
- const events=state.events.filter(eventMatchesFilter);
- if(!events.length){
-  list.innerHTML='<div class="empty">Событий по выбранным фильтрам пока нет.</div>';
-  return;
- }
- list.innerHTML=events.map(e=>{
-  const first=e.markets[0];
-  const labels=first[1],odds=first[2];
-  return `<article class="match">
-   <div class="match-top">
-    <span class="league">${e.league}</span>
-    <span>${e.live?'<span class="live">● LIVE</span>':`<span class="match-time">${e.time}</span>`}</span>
-   </div>
-   <div class="match-main">
-    <div class="teams">
-     <div class="team"><span class="team-badge">${e.home.slice(0,2).toUpperCase()}</span>${e.home}
-      ${e.live?`<span class="team-score">${e.score.split(":")[0]||""}</span>`:""}
-     </div>
-     <div class="team"><span class="team-badge">${e.away.slice(0,2).toUpperCase()}</span>${e.away}
-      ${e.live?`<span class="team-score">${e.score.split(":")[1]||""}</span>`:""}
-     </div>
-    </div>
-    <div class="odds-grid">
-     ${labels.map((label,i)=>`
-      <button class="odd ${isSelected(e.id,first[0],label)?"selected":""}"
-       data-event="${e.id}" data-market="${first[0]}" data-selection="${label}" data-odd="${odds[i]}">
-       <small>${label}</small><b>${fmt(odds[i])}</b>
-      </button>`).join("")}
-    </div>
-   </div>
-   <div class="match-bottom">
-    <span>${e.markets.length} рынка · ${e.live?"Матч идёт":"Предстоящая встреча"}</span>
-    <button class="text-btn" data-open-event="${e.id}">Все рынки →</button>
-   </div>
-  </article>`;
- }).join("");
-
- list.querySelectorAll("[data-event]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   const e=getEvent(btn.dataset.event);
-   addPick(e,btn.dataset.market,btn.dataset.selection,btn.dataset.odd);
+  sportButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      sportButtons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      selectedSport = button.dataset.sport;
+    });
   });
- });
- list.querySelectorAll("[data-open-event]").forEach(btn=>{
-  btn.addEventListener("click",()=>openEvent(btn.dataset.openEvent));
- });
-}
 
-/* Страница LIVE */
-function renderLive(){
- const live=state.events.filter(e=>e.live);
- $("liveList").innerHTML=live.length?live.map(e=>`
-  <div class="match">
-   <div class="match-top"><span class="league">${e.league}</span><span class="live">● LIVE</span></div>
-   <div class="match-main"><div class="teams">
-    <div class="team">${e.home}<span class="team-score">${e.score.split(":")[0]}</span></div>
-    <div class="team">${e.away}<span class="team-score">${e.score.split(":")[1]}</span></div>
-   </div><button class="btn secondary" data-open-event="${e.id}">Рынки матча</button></div>
-  </div>`).join(""):'<div class="empty">Сейчас нет live-событий в демонстрационной линии.</div>';
- $("liveList").querySelectorAll("[data-open-event]").forEach(b=>b.onclick=()=>openEvent(b.dataset.openEvent));
-}
+  document.querySelectorAll(".quick-actions button").forEach(button => {
+    button.addEventListener("click", () => {
+      detailsInput.value = button.dataset.command;
+      document.getElementById("market").value =
+        button.dataset.command === "ТОТАЛ?"
+          ? "Тоталы больше / меньше"
+          : "Все доступные рынки";
+    });
+  });
 
-/* Подробная страница матча и рынки */
-function openEvent(id){
- const e=getEvent(id);if(!e)return;
- $("modalTitle").textContent=e.home+" — "+e.away;
- $("modalMarkets").innerHTML=e.markets.map((m,mi)=>`
-  <div class="market-block">
-   <div class="market-title">${m[0]}</div>
-   <div class="market-options">
-    ${m[1].map((selection,i)=>`
-     <button class="market-option" data-market-index="${mi}" data-selection-index="${i}">
-      <span>${selection}</span><b>${fmt(m[2][i])}</b>
-     </button>`).join("")}
-   </div>
-  </div>`).join("");
- $("modalMarkets").querySelectorAll("[data-market-index]").forEach(b=>{
-  b.onclick=()=>{
-   const m=e.markets[Number(b.dataset.marketIndex)];
-   const i=Number(b.dataset.selectionIndex);
-   addPick(e,m[0],m[1][i],m[2][i]);
-   $("eventModal").classList.remove("show");
-  };
- });
- $("eventModal").classList.add("show");
-}
-$("closeModal").onclick=()=>$("eventModal").classList.remove("show");
-$("eventModal").onclick=e=>{
- if(e.target===$("eventModal"))$("eventModal").classList.remove("show");
-};
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
 
-/* Режим купона */
-document.querySelectorAll("[data-mode]").forEach(b=>{
- b.onclick=()=>{
-  state.mode=b.dataset.mode;
-  document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));
-  $("systemOptions").style.display=state.mode==="system"?"block":"none";
-  renderCoupon();
- };
-});
-document.querySelectorAll(".stake-quick").forEach(b=>{
- b.onclick=()=>{$("stakeInput").value=b.dataset.stake;renderCoupon()};
-});
-$("stakeInput").addEventListener("input",renderCoupon);
-$("systemSize").addEventListener("change",renderCoupon);
+  document.getElementById("analyze").addEventListener("click", () => {
+    const match = matchInput.value.trim();
+    const date = document.getElementById("date").value;
+    const market = document.getElementById("market").value;
+    const odds = document.getElementById("odds").value;
+    const details = detailsInput.value.trim();
 
-function combinations(items,k){
- if(k===0)return [[]];
- if(items.length<k)return [];
- const [first,...rest]=items;
- return combinations(rest,k-1).map(c=>[first,...c]).concat(combinations(rest,k));
-}
-function calculateCoupon(){
- const stake=Math.max(0,Number($("stakeInput").value)||0);
- const picks=state.picks;
- if(!picks.length)return {stake,odds:0,payout:0,profit:0};
- if(state.mode==="single"){
-  return {stake,odds:picks[0].odd,payout:stake*picks[0].odd,profit:stake*(picks[0].odd-1)};
- }
- if(state.mode==="express"){
-  const odds=picks.reduce((v,p)=>v*p.odd,1);
-  return {stake,odds,payout:stake*odds,profit:stake*(odds-1)};
- }
- const k=Number($("systemSize").value);
- const combos=combinations(picks,k);
- if(!combos.length)return {stake,odds:0,payout:0,profit:0};
- const eachStake=stake/combos.length;
- const payout=combos.reduce((sum,c)=>sum+eachStake*c.reduce((v,p)=>v*p.odd,1),0);
- return {stake,odds:payout/stake,payout,profit:payout-stake};
-}
-function renderCoupon(){
- $("pickCount").textContent=state.picks.length;
- $("mobilePickCount").textContent=state.picks.length;
- $("couponPicks").innerHTML=state.picks.length?state.picks.map(p=>`
-  <div class="coupon-item">
-   <div class="coupon-item-head"><strong>${p.home} — ${p.away}</strong>
-    <button class="remove-pick" data-remove="${p.key}">×</button></div>
-   <small>${p.market}: ${p.selection}</small>
-   <div style="display:flex;justify-content:space-between;margin-top:9px">
-    <span style="color:var(--muted);font-size:11px">Коэффициент</span>
-    <b style="color:var(--green)">${fmt(p.odd)}</b>
-   </div>
-  </div>`).join(""):'<div class="coupon-empty">Выбери исход в линии.<br>Он появится здесь.</div>';
- $("couponPicks").querySelectorAll("[data-remove]").forEach(b=>{
-  b.onclick=()=>{
-   state.picks=state.picks.filter(p=>p.key!==b.dataset.remove);
-   saveState();renderCoupon();renderEvents();
-  };
- });
- const c=calculateCoupon();
- $("totalOdds").textContent=c.odds?fmt(c.odds):"—";
- $("stakeLabel").textContent=money(c.stake);
- $("potentialWin").textContent=c.payout?money(c.payout):"—";
- $("potentialProfit").textContent=c.profit?money(c.profit):"—";
- $("placeBet").disabled=!state.picks.length||!c.stake||c.stake>state.balance||
-  (state.mode==="system"&&state.picks.length<Number($("systemSize").value));
- $("placeBet").style.opacity=$("placeBet").disabled?".45":"1";
-}
-$("clearCoupon").onclick=()=>{
- state.picks=[];saveState();renderCoupon();renderEvents();
-};
-$("mobileCoupon").onclick=()=>{
- $("couponPanel").scrollIntoView({behavior:"smooth",block:"start"});
-};
+    if (!match) {
+      alert("Введите команды или участников матча.");
+      matchInput.focus();
+      return;
+    }
 
-/* Подтверждение виртуальной ставки */
-$("placeBet").onclick=()=>{
- const c=calculateCoupon();
- if(!state.picks.length)return toast("Добавь исходы в купон");
- if(c.stake<=0)return toast("Укажи сумму ставки");
- if(c.stake>state.balance)return toast("Недостаточно средств на балансе");
- if(state.mode==="system"&&state.picks.length<Number($("systemSize").value))
-  return toast("Недостаточно исходов для системы");
- const ticket={
-  id:"P"+Date.now().toString().slice(-9),
-  date:new Date().toLocaleString("ru-RU"),
-  mode:state.mode,
-  picks:state.picks.map(p=>({...p})),
-  stake:c.stake,odds:c.odds,payout:c.payout,
-  status:"pending",result:null
- };
- state.balance-=c.stake;
- state.turnover+=c.stake;
- state.history.unshift(ticket);
- state.picks=[];
- saveState();updateBalance();renderCoupon();renderEvents();renderHistory();renderStats();
- toast("Виртуальная ставка принята · "+ticket.id);
-};
+    const safeMatch = escapeHTML(match);
+    const safeDate = escapeHTML(date || "Не указана");
+    const safeMarket = escapeHTML(market);
+    const safeOdds = escapeHTML(odds || "Не указаны");
+    const safeDetails = escapeHTML(details || "Дополнительных условий нет.");
 
-/* Бонус */
-function claimBonus(){
- const today=new Date().toISOString().slice(0,10);
- if(state.bonusDate===today)return toast("Сегодня бонус уже получен");
- state.balance+=DAILY_BONUS;
- state.bonuses+=DAILY_BONUS;
- state.bonusDate=today;
- saveState();updateBalance();renderStats();
- toast("Бонус +"+money(DAILY_BONUS)+" начислен!");
-}
-$("bonusBtn").onclick=claimBonus;
-$("bonusSide").onclick=claimBonus;
+    resultArea.innerHTML = `
+      <div class="result-card">
+        <span class="tag warning">ДЕМО-РЕЖИМ · NO BET</span>
+        <h3>${safeMatch}</h3>
+        <p>
+          <strong>Вид спорта:</strong> ${escapeHTML(selectedSport)}<br>
+          <strong>Дата:</strong> ${safeDate}<br>
+          <strong>Рынок:</strong> ${safeMarket}<br>
+          <strong>Коэффициент:</strong> ${safeOdds}
+        </p>
+      </div>
 
-/* История и статистика */
-function renderHistory(){
- const list=$("historyList");
- if(!state.history.length){
-  list.innerHTML='<div class="empty">У тебя пока нет ставок. Сделай первый виртуальный купон.</div>';
-  return;
- }
- list.innerHTML=state.history.map(t=>`
-  <div class="history-row">
-   <div>
-    <strong>${t.mode==="single"?"Ординар":t.mode==="express"?"Экспресс":"Система"}</strong>
-    <div style="font-size:11px;color:var(--muted);margin-top:5px">${t.date} · ${t.id}</div>
-    <div style="font-size:12px;margin-top:8px">${t.picks.map(p=>p.home+" — "+p.away+" ("+p.selection+")").join("<br>")}</div>
-    <div style="font-size:11px;color:var(--muted);margin-top:8px">Ставка: ${money(t.stake)} · Коэффициент: ${fmt(t.odds)}</div>
-   </div>
-   <div style="text-align:right">
-    <span class="status ${t.status}">${t.status==="pending"?"Ожидает":t.status==="won"?"Выигрыш":"Проигрыш"}</span>
-    <div style="font-weight:900;margin-top:9px">${money(t.payout)}</div>
-   </div>
-  </div>`).join("");
-}
-$("clearHistory").onclick=()=>{
- if(!confirm("Удалить историю купонов?"))return;
- state.history=[];saveState();renderHistory();renderStats();
-};
-function renderStats(){
- $("statBets").textContent=state.history.length;
- $("statTurnover").textContent=money(state.turnover);
- const settled=state.history.filter(t=>t.status!=="pending");
- const profit=settled.reduce((s,t)=>s+(t.status==="won"?t.payout-t.stake:-t.stake),0);
- $("statProfit").textContent=money(profit);
- const avg=state.history.length?state.history.reduce((s,t)=>s+t.odds,0)/state.history.length:0;
- $("statOdds").textContent=avg?fmt(avg):"—";
- $("statSelections").textContent=state.history.reduce((s,t)=>s+t.picks.length,0);
- updateBalance();
-}
+      <div class="result-card">
+        <h3>ЗАПРОС ПРИНЯТ</h3>
+        <p>${safeDetails}</p>
+      </div>
 
-/* Инициализация */
-loadState();
-updateBalance();
-renderEvents();
-renderLive();
-renderCoupon();
-renderHistory();
-renderStats();
+      <div class="result-card">
+        <h3>ПРОВЕРКА ДОСТОВЕРНОСТИ</h3>
+        <p>
+          Актуальные составы: не проверены.<br>
+          Травмы и дисквалификации: не проверены.<br>
+          Статистика команд: не загружена.<br>
+          Букмекерские линии: не проверены.<br>
+          Математические расчёты: не выполнены.
+        </p>
+      </div>
+
+      <div class="result-card">
+        <span class="tag danger">NO BET</span>
+        <h3>РЕШЕНИЕ СИСТЕМЫ</h3>
+        <p>
+          Недостаточно проверенных данных для обоснованного прогноза.
+          Выдумывать вероятность, EV или рекомендацию нельзя.
+          Для полноценного анализа необходимо подключить реальные
+          спортивные источники и математическую модель.
+        </p>
+      </div>
+    `;
+  });
 </script>
+
 </body>
 </html>
